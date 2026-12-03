@@ -9,7 +9,7 @@
 <meta property="og:title" content="Preston Hawkins Kavanagh · The Fall Line">
 <meta property="og:description" content="Builder, photographer, future economist. Ride the line through the projects.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070b'/%3E%3Cpath d='M6 9 C14 11 10 18 18 20 S24 25 26 25' stroke='%239ad6ff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='25' r='2.6' fill='%23ffb44d'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -709,7 +709,7 @@ caseX.onclick=closeCase; addEventListener('keydown',e=>{ if(e.key==='Escape') cl
 /* ================= live 3D: a trail map you ski down (v8) ================= */
 const canvas=document.getElementById('gl');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-let DPR_MAX=Math.min(devicePixelRatio,2), dpr=Math.min(devicePixelRatio,1.5); renderer.setPixelRatio(dpr); renderer.setSize(innerWidth,innerHeight);
+let DPR_MAX=Math.min(devicePixelRatio,1.5), dpr=Math.min(devicePixelRatio,1.25); renderer.setPixelRatio(dpr); renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.3; renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene(); scene.background=new THREE.Color('#060a12');
@@ -1181,8 +1181,8 @@ const qCur=new THREE.Quaternion(), qT=new THREE.Quaternion(), mtx=new THREE.Matr
 let snowBoost=0, leanS=0, pitchHike=0, trickTxt='', hsFrame=0, pitchS=0, turnS=0, lastSg=0, plantSide='L', plantAt=-99; const A={};
 
 let _ft=performance.now(), _fn=0, _fs=performance.now();
-function adapt(){ const now=performance.now(); _fn++; if(now-_fs>2000){ const fps=_fn*1000/(now-_fs); _fn=0; _fs=now;
-    let nd=dpr; if(fps<32&&dpr>1) nd=Math.max(1,dpr-.25); else if(fps>56&&dpr<DPR_MAX) nd=Math.min(DPR_MAX,dpr+.25);
+function adapt(){ const now=performance.now(); _fn++; if(now-_fs>1000){ const fps=_fn*1000/(now-_fs); _fn=0; _fs=now;
+    let nd=dpr; if(fps<50&&dpr>.75){ nd=Math.max(.75,dpr-.25); DPR_MAX=nd; } else if(fps>58&&dpr<DPR_MAX) nd=Math.min(DPR_MAX,dpr+.25);
     if(nd!==dpr){ dpr=nd; renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr); renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); } } }
 function frame(){ adapt();
   const Lt=LofPx(scrollY);
