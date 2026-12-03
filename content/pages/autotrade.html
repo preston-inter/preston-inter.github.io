@@ -1,0 +1,72 @@
+<div class="c-hero"><div class="mark"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M5 32 L14 24 L20 28 L30 14 L39 18" stroke="#9ad6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="14" r="3.5" fill="#ffb44d"/></svg></div><div>
+  <div class="c-kick">Case study · Team project · I built the engine</div><h1>AutoTrade</h1>
+  <p>A paper-first trading engine that watches the stocks and crypto you choose, works out what kind of market it's in, lets 25 strategies compete for a call, and explains every decision in plain English, including the times it decides not to trade.</p>
+  <div class="c-links"><span style="font:500 13px var(--mono);color:var(--mute);padding:8px 0">Open-source release · coming</span></div></div></div>
+<div class="c-stats"><div><strong>Jun 2026</strong><span>first commit</span></div><div><strong>25</strong><span>strategies competing</span></div><div><strong>10</strong><span>market regimes it detects</span></div><div><strong>3</strong><span>versions: desktop, web, engine</span></div></div>
+
+<div class="c-sec" data-nav="Why"><h2>Why I built it</h2><p class="sub">Most trading bots are black boxes: they buy or sell and never say why. I'm interested in markets because of economics, not gambling, so I wanted an engine that shows its reasoning, says no when nothing fits, and only trusts what has actually worked.</p></div>
+<div class="c-sec" data-nav="Decisions"><h2>Decisions that shaped it</h2><p class="sub">What I'd point to if someone asked how it thinks.</p>
+<div class="dec">
+ <div><b>01 · Read the market first</b><h3>Regime, then strategy.</h3><p>A strategy that works in a strong trend loses money in a choppy one. So the engine first decides what kind of market it's in, and only the strategies built for that market get a vote.</p><span>Trade-off: fewer signals, but better-matched ones.</span></div>
+ <div><b>02 · “No trade” is an answer</b><h3>Standing down counts.</h3><p>HOLD and AVOID are shown as correct outcomes with a reason, not as failures. Experimental strategies abstain completely when they don't have the data they need.</p><span>Trade-off: it often does nothing, which is the point.</span></div>
+ <div><b>03 · Separate the brain</b><h3>Engine apart from the app.</h3><p>After building it twice, once for Windows and once for the web, I cut the engine into its own codebase. Now any front end can use it, and it can be open-sourced on its own.</p><span>Trade-off: a third rewrite, but the last one.</span></div>
+ <div><b>04 · Learning, with limits</b><h3>Bounded and earned.</h3><p>Each strategy's weight moves with its real results, but only between 0.5× and 1.5×, and only fully after 20 trades. A lucky streak can't take over.</p><span>Trade-off: slower to adapt, much harder to fool.</span></div>
+</div></div>
+<div class="c-sec" data-nav="How it decides"><h2>How a decision is made</h2><p class="sub">Every few minutes, for every symbol you watch. The highlighted steps are the engine I wrote.</p>
+<div class="flow">
+ <div><b>01</b><strong>Market data</strong><span>Real quotes and candles from licensed providers, cached and rate-limited</span></div>
+ <div class="me"><b>02</b><strong>Read the regime</strong><span>Strong trend, ranging, volatile, breakout setup, risk-off…</span></div>
+ <div class="me"><b>03</b><strong>Strategies compete</strong><span>Only those suited to the regime score the setup, 0–100</span></div>
+ <div class="me"><b>04</b><strong>Decide</strong><span>Best score × your learned weight → BUY, SELL, HOLD or AVOID, with a reason</span></div>
+ <div class="me"><b>05</b><strong>Risk gate</strong><span>Eight checks, position sizing, stop and target, kill switch</span></div>
+ <div class="me"><b>06</b><strong>Trade & learn</strong><span>Paper trade at real prices; the result re-weights the strategy</span></div>
+</div></div>
+
+<div class="c-sec two" data-nav="Strategies">
+ <div><h2>The strategies</h2><p class="sub">Grouped the way the engine uses them.</p>
+  <h4 class="c-kick" style="margin:0 0 8px">Core</h4><div class="chipsx" style="margin-bottom:14px"><span>Trend breakout</span><span>Pullback continuation</span><span>Mean reversion</span><span>Crypto momentum</span></div>
+  <h4 class="c-kick" style="margin:0 0 8px">Regime-aware</h4><div class="chipsx" style="margin-bottom:14px"><span>Trend following</span><span>Momentum</span><span>Mean reversion v2</span><span>Breakout</span><span>Pullback in trend</span><span>Market-regime overlay</span></div>
+  <h4 class="c-kick" style="margin:0 0 8px">Experimental · abstain without data</h4><div class="chipsx" style="margin-bottom:14px"><span class="ex">News / event</span><span class="ex">Sentiment</span><span class="ex">Pairs / stat-arb</span><span class="ex">VWAP intraday</span></div>
+  <h4 class="c-kick" style="margin:0 0 8px">Crypto engine</h4><div class="chipsx"><span>BTC/ETH leader</span><span>Funding rate</span><span>Liquidation risk</span><span>On-chain flow</span><span>Crypto breakout</span><span>Liquidity</span><span>Crypto mean reversion</span><span>Crypto momentum</span><span>Crypto news</span><span>Crypto trend</span></div>
+ </div>
+ <div><h2>One strategy, explained</h2><p class="sub">Trend breakout scores a setup like this. Below 40, it stays quiet.</p>
+  <table class="score"><tr><td>+25</td><td>The bigger-timeframe trend is clearly up or down</td></tr><tr><td>+15</td><td>The trend is strong (ADX ≥ 20)</td></tr><tr><td>+20</td><td>Volume is 1.2× its average</td></tr><tr><td>+15</td><td>MACD agrees with the direction</td></tr><tr><td>+25</td><td>Price breaks resistance (or support, for a short)</td></tr><tr class="tot"><td>100</td><td>Maximum score, then multiplied by what this strategy has earned for you</td></tr></table>
+ </div>
+</div>
+
+<div class="c-sec two" data-nav="Risk">
+ <div><h2>The risk gate</h2><p class="sub">In this order. Any “no” and the trade doesn't happen, and the app says why.</p>
+  <ol class="checks"><li>Bot switched off? Stop everything (kill switch)</li><li>Is this actually a buy or sell?</li><li>Does it have a price, stop and target?</li><li>No shorting crypto</li><li>Stocks only inside trading hours</li><li>Under your maximum number of open trades</li><li>Not past today's maximum loss</li><li>Size it: risk a set % of equity, capped by max trade size</li></ol></div>
+ <div><h2>Learning, honestly</h2><p class="sub">No predictions. Each strategy earns a weight from its real results for you.</p>
+  <div class="fc"><ul><li><b style="color:var(--ink)">Starts at 1.0</b> with no history</li><li>Moves toward strategies that actually win, away from ones that don't</li><li>Bounded between <b style="color:var(--ink)">0.5×</b> and <b style="color:var(--ink)">1.5×</b>, and only trusted fully after 20 trades</li><li>Separate weights for stocks and crypto</li></ul></div>
+  <p class="note2">weight = clamp(1 + min(trades, 20)/20 × (win rate − 0.5), 0.5, 1.5)</p></div>
+</div>
+
+<div class="c-sec" data-nav="The app"><h2>The app</h2><p class="sub">A native desktop app with six views: Overview, Watchlist, Decisions, Trades, Strategies, Settings. Standing down is shown as a correct outcome, never as a failure.</p>
+ <div class="app"><div class="bar"><i></i><i></i><i></i></div><div class="body"><nav><div>Overview</div><div>Watchlist</div><div class="on">Decisions</div><div>Trades</div><div>Strategies</div><div>Settings</div></nav>
+  <div class="rows">
+   <div class="r"><span>NVDA · 1h</span><span class="pill buy">BUY</span><span>Trend breakout: closed above resistance on 2× volume, MACD up</span><span class="conf">74%</span></div>
+   <div class="r"><span>BTC/USD · 15m</span><span class="pill hold">AVOID</span><span>Bearish setup on crypto: staying out (long-only)</span><span class="conf">—</span></div>
+   <div class="r"><span>AAPL · 1h</span><span class="pill hold">HOLD</span><span>No strategy suited to a ranging market cleared the bar</span><span class="conf">38%</span></div>
+   <div class="r"><span>TSLA · 15m</span><span class="pill sell">SELL</span><span>Mean reversion: RSI 74 into resistance, bearish engulfing</span><span class="conf">66%</span></div>
+  </div></div></div>
+ <p class="note2">Illustration of the Decisions view; example rows, not real trades.</p></div>
+
+<div class="c-sec" data-nav="Timeline"><h2>Timeline</h2><p class="sub">Three codebases, one engine that kept getting better.</p>
+<div class="tl">
+ <div><div class="d">Jun 14, 2026</div><div class="h">Quantara: the first build</div><div class="b">A Windows desktop app on a secure Node API, with Abdullah. Login, subscription gate, watchlist, the first decision and risk engines, and paper trading on real data.</div></div>
+ <div><div class="d">Jun 24</div><div class="h">AutoTrade goes web</div><div class="b">A Next.js website with a separate engine package: Abdullah on the website, me on the algorithm and the background scan worker. The v2 strategy engine starts here: market regimes first, then strategies.</div></div>
+ <div><div class="d">Sep 5</div><div class="h">A clean engine</div><div class="b">I cut the engine, backend and docs into their own repository, so the brain could move to any front end.</div></div>
+ <div><div class="d">Sep 8</div><div class="h">Regime-first engine + native app <span class="v">25 strategies</span></div><div class="b">Adopted the v2 engine with a full decision log for every call, and built the six-view desktop app on top.</div></div>
+ <div class="next"><div class="d">Next</div><div class="h">Open source</div><div class="b">Releasing the engine publicly so anyone can read how every decision is made.</div></div>
+</div></div>
+
+<div class="c-sec" data-nav="Team"><h2>Who did what</h2>
+ <div class="role"><div class="me"><b>Me</b><p>The trading engine: regimes, strategies, decisions, risk and learning. The backend API, data providers and background scan worker.</p></div><div><b>Abdullah Sultan</b><p>The website and app interface.</p></div><div><b>Connor Torres</b><p>Legal checks and keeping the team working together.</p></div></div></div>
+
+<div class="c-sec two">
+ <div><h2>Rules it follows</h2><ul class="checks" style="list-style:none"><li>Paper trading by default, on real market data, never random prices</li><li>Live trading only ever through a licensed broker</li><li>Every decision explained, including “no trade”</li><li>“Learning” means real results, never market predictions</li></ul></div>
+ <div><h2>Built with</h2><div class="chipsx"><span>TypeScript</span><span>Node.js</span><span>Fastify</span><span>PostgreSQL · Prisma</span><span>Electron · React</span><span>Next.js</span><span>Alpaca market data</span><span>Argon2id · rotating tokens</span></div></div>
+</div>
+<div class="c-sec" data-nav="Learned"><h2>What I learned</h2>
+<div class="learn"><div><b>Knowing when not to act.</b><p>The hardest part wasn't finding trades. It was making the engine confident enough to skip them.</p></div><div><b>Build the core to be moved.</b><p>Rewriting for each platform taught me to keep the logic separate from the screens.</p></div><div><b>Working in a team</b><p>Splitting the engine, the website and the legal side made us faster, as long as we agreed on how the parts talk to each other.</p></div></div></div>
