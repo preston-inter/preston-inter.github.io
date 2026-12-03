@@ -20,6 +20,7 @@ const ESSAYS=await (await fetch('content/essays.json')).json();
 
 /* ---------- stops ---------- */
 const PHOTOS=['DSC01665','DSC01462','DSC01692','DSC01389','DSC01680','DSC01022','DSC01690','DSC01406','DSC01663'];
+const CASES={};
 const CHECKPOINTS=await (await fetch('content/checkpoints.json')).json();
 for(const c of CHECKPOINTS) if(c.page) CASES[c.page]=await (await fetch('content/pages/'+c.page+'.html')).text();
 // the checkpoint list (content/checkpoints.json) in the shape the scene code uses
@@ -55,7 +56,7 @@ P(640,6780); P(880,7010); P(1200,7180,'now');
 // the future
 P(1700,7330); P(2300,7420); P(2800,7300); P(3080,7080,'g1'); P(3250,6880); P(3450,6680,'g2'); P(3600,6480); P(3720,6260,'g3'); P(3800,6080); P(3880,5920,'g4'); P(3900,5860);
 /* ---------- case studies ---------- */
-const CASES={};
+
 const caseEl=document.getElementById('case'), caseBody=document.getElementById('caseBody');
 const caseX=document.createElement('button'); caseX.className='cx'; caseX.textContent='BACK TO THE LINE ✕'; caseX.style.display='none'; document.body.append(caseX);
 function openCase(k){ caseBody.innerHTML=CASES[k];
