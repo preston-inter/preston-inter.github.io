@@ -378,3 +378,7 @@ body{letter-spacing:-.005em}
 
 /* projects nested in a checkpoint */
 .essay.proj .pt{color:var(--mute);font-size:13px;line-height:1.45;margin-top:3px}
+/* "Made with Claude" credit on case studies */
+.c-credit{margin-top:22px;border:1px solid rgba(154,214,255,.22);background:rgba(154,214,255,.05);border-radius:14px;padding:14px 18px}
+.c-credit b{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--track)}
+.c-credit p{margin:6px 0 0;color:var(--ink);font-size:14.5px;line-height:1.5}

@@ -20,12 +20,12 @@
   "kicker": "Built · Harbor for Mac",
   "icon": "assets/harbor-logo.png",
   "title": "Your Mac, minus the clutter.",
-  "text": "An all-in-one Mac utility I designed, built and ship on my own: 14 releases in its first month.",
+  "text": "An all-in-one Mac utility I designed and ship, coded with Claude: 14 releases in its first month.",
   "tags": [
    "Oct 2026 →",
    "v1.6.3",
    "Swift · SwiftUI",
-   "solo"
+   "with Claude"
   ],
   "details": "",
   "page": "harbor",
@@ -38,7 +38,7 @@
   "group": "What I’ve built",
   "kicker": "Built · AutoTrade",
   "title": "A trading engine that explains every call.",
-  "text": "A paper-first trading engine I designed and built, with Connor Torres and Abdullah Sultan. 25 strategies, 10 market regimes, a reason behind every decision.",
+  "text": "A paper-first trading engine I designed and coded with Claude, in a team with Connor Torres and Abdullah Sultan. 25 strategies, 10 market regimes, a reason behind every decision.",
   "tags": [
    "Jun 2026 →",
    "TypeScript",
@@ -48,6 +48,34 @@
   "page": "autotrade",
   "scene": "ridge",
   "side": "left"
+ },
+ {
+  "id": "web",
+  "status": "done",
+  "group": "What I’ve built",
+  "kicker": "Built · Website design",
+  "icon": "",
+  "title": "Websites, starting with this one.",
+  "text": "I design websites, starting with my own: a 3D night run down a mountain, coded with Claude. I want to turn this into a business.",
+  "tags": [
+   "Dec 2026 →",
+   "three.js",
+   "with Claude"
+  ],
+  "details": "",
+  "projects": [
+   {
+    "title": "The Fall Line",
+    "kicker": "Dec 2026",
+    "status": "live",
+    "text": "This site: a 3D night run down a mountain. Every stop is something I’ve done.",
+    "page": "fallline"
+   }
+  ],
+  "essays": [],
+  "page": "",
+  "scene": "",
+  "side": "right"
  },
  {
   "id": "writing",
@@ -100,6 +128,26 @@
   "details": "<h4>Making the call</h4><ul><li class=\"row\"><span>2022–24</span><span><b>Level 1 hockey referee</b> (Hockey Canada) and <b>junior softball umpire</b>. Three years of running games and making calls under pressure.</span></li></ul>\n     <h4>Teaching</h4><ul><li class=\"row\"><span>2024–25</span><span><b>Swim instructor, my own lessons.</b> Private and small-group lessons, up to four kids aged about 4 to 13. I set the prices, group sizes and lesson plans, and families drove 30 to 50 minutes to come.</span></li></ul>\n     <h4>Learning to lead</h4><ul><li class=\"row\"><span>Aug 2025</span><span><b>Harvard Leadership Camp</b> at AIS-R. Harvard students ran sessions on leadership through goals, games and team challenges, and I pitched ideas to solve real problems.</span></li></ul>\n     <h4>Certified</h4><ul><li class=\"row\"><span>2024</span><span>Lifesaving Society Lifeguard, Swim Instructor, and CPR-C / First Aid</span></li></ul>\n     <h4>Volunteering</h4><ul><li class=\"row\"><span>2020–25</span><span>Community recreation events like Canada Day and Winter Carnival, refereeing at my high school, and tree planting at AIS-R</span></li></ul>",
   "scene": "kicker",
   "side": "right"
+ },
+ {
+  "id": "build",
+  "status": "done",
+  "group": "How I work",
+  "kicker": "How I build · With Claude",
+  "icon": "",
+  "title": "I bring the idea. Claude writes the code.",
+  "text": "Everything here was coded with Claude, an AI model. The ideas, the design, the decisions, the testing and the troubleshooting are mine.",
+  "tags": [
+   "Claude",
+   "AI-assisted"
+  ],
+  "details": "<h4>My part</h4><ul><li>The idea, and what it should do and why</li><li>Design: how it looks, feels and moves</li><li>The subject knowledge: Macs, markets, economics</li><li>Testing it, finding what’s wrong, deciding the fix</li></ul><h4>Claude’s part</h4><ul><li>Writing most of the code, from my direction</li></ul>",
+  "essays": [],
+  "projects": [],
+  "page": "",
+  "pageLabel": "",
+  "scene": "",
+  "side": "left"
  },
  {
   "id": "focus",

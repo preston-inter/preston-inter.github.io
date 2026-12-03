@@ -1,0 +1,18 @@
+<div class="c-hero"><div class="mark"><img src="favicon-192.png" alt="" style="width:44px;height:44px;border-radius:10px"></div><div>
+  <div class="c-kick">Case study · Website design</div><h1>The Fall Line</h1>
+  <p>This site. A night run down a mountain: the dashed line is the direct route, and the glowing track is the one I actually took. Every stop on the way down is something I've done; the climb back up is what's next.</p>
+  <div class="c-links"><a class="pri" href="https://github.com/preston-inter/preston-inter.github.io" target="_blank" rel="noopener">Source on GitHub ↗</a></div></div></div>
+<div class="c-stats"><div><strong>Dec 2026</strong><span>designed and launched</span></div><div><strong>23</strong><span>design versions before launch</span></div><div><strong>40 → 3</strong><span>slow frames in Safari, after the rework</span></div><div><strong>3D</strong><span>three.js, live in the browser</span></div></div>
+<div class="c-credit"><b>Made with Claude</b><p>The idea, the design, the decisions, the subject knowledge and the troubleshooting are mine. Most of the code was written by Claude, an AI model, working from my direction.</p></div>
+
+<div class="c-sec" data-nav="Why"><h2>Why a mountain</h2><p class="sub">I’ve skied since I was 4. A résumé makes a path look like a straight line down the hill. Mine wanders, and the detours are the interesting part, so the site shows both: the dashed direct route, and the track I actually took.</p></div>
+
+<div class="c-sec" data-nav="Decisions"><h2>Decisions that shaped it</h2><p class="sub">The choices that mattered more than any single effect.</p>
+<div class="dec">
+ <div><b>01 · One idea, all the way through</b><h3>The run is the résumé.</h3><p>Each project gets a piece of the mountain: Harbor is a giant screen on the deck, AutoTrade's equity curve is a ridge you ride, the move to Riyadh is a jump.</p><span>Trade-off: much more work than a page of cards, and harder on phones.</span></div>
+ <div><b>02 · Night Skiing</b><h3>Two colours that mean something.</h3><p>Glacier blue for the track, floodlight amber for "you". Everything else stays dark so those two read instantly.</p><span>Trade-off: a dark site has to be careful about contrast.</span></div>
+ <div><b>03 · Fast everywhere</b><h3>Render only what changes.</h3><p>The first version lagged on iPhone Safari. The rework cut the lights from 9 to 5, made glow and shadows cheaper, drew the vignette on the GPU, and stops rendering when nothing moves.</p><span>Trade-off: some softness in the glow, which nobody notices at speed.</span></div>
+ <div><b>04 · Easy to change</b><h3>A list, not hand-placed code.</h3><p>Every stop comes from one list. Reorder it, add a stop or a goal, and the run rebuilds itself, scenery and all.</p><span>Trade-off: a rewrite of how the route is built, before adding anything new.</span></div>
+</div></div>
+
+<div class="c-sec" data-nav="Built with"><h2>Built with</h2><p class="sub">Plain HTML, CSS and JavaScript, three.js for the 3D, hosted free on GitHub Pages. No framework and no build step.</p></div>
