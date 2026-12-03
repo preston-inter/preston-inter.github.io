@@ -21,40 +21,71 @@ const ESSAYS=await (await fetch('content/essays.json')).json();
 /* ---------- stops ---------- */
 const PHOTOS=['DSC01665','DSC01462','DSC01692','DSC01389','DSC01680','DSC01022','DSC01690','DSC01406','DSC01663'];
 const CASES={};
-const CHECKPOINTS=await (await fetch('content/checkpoints.json')).json();
+const DRAFT=new URLSearchParams(location.search).has('draft');   // ?draft previews the editor's unsaved draft
+const CHECKPOINTS=await (await fetch(DRAFT?'content/draft/checkpoints.json':'content/checkpoints.json',{cache:'no-cache'})).json();
+const SID_FOG=(CHECKPOINTS.find(c=>c.scene==='fog'&&c.status!=='goal')||{}).id;
 for(const c of CHECKPOINTS) if(c.page) CASES[c.page]=await (await fetch('content/pages/'+c.page+'.html')).text();
 // the checkpoint list (content/checkpoints.json) in the shape the scene code uses
 const essayRow=k=>`<button class="essay" data-essay="${k}"><div class="tag${ESSAYS[k].own?' own':''}">${ESSAYS[k].tag} · ${ESSAYS[k].status}</div><div class="t">${ESSAYS[k].t}<span>READ →</span></div></button>`;
 const STOPS=CHECKPOINTS.map((c,i)=>({id:c.id, n:String(i+1).padStart(2,'0'), side:c.side, k:(c.icon?`<img src="${c.icon}" alt="">`:'')+c.kicker, t:c.title, p:c.text, m:c.tags||[],
-  d:(c.essays||[]).map(essayRow).join('')+(c.details||''), case:c.page, goal:c.status==='goal'||undefined, focus:c.scene==='fog'||undefined, shots:c.scene==='photos'||undefined}));
+  d:(c.essays||[]).map(essayRow).join('')+(c.details||''), case:c.page, goal:c.status==='goal'||undefined, focus:c.id===SID_FOG||undefined, shots:c.scene==='photos'||undefined, essays:!!(c.essays&&c.essays.length), group:c.group||''}));
 const S=id=>STOPS.find(s=>s.id===id);
 
 /* ---------- route ---------- */
-const WW=2400, WH=9300, START=[1200,260], FALL_END=[1200,7150];
-const SCR={x0:900,x1:2100,y0:1500,y1:2240}, NOTCH=[1500,1500];
-const CH={x0:440,x1:1960,y0:2720,y1:3130};
-const OTT=[480,4330], RUH=[1940,4330];
-const W=[], stopAt={}, chartPts=[]; let iNow=0;
-const P=(x,y,id)=>{W.push([x,y]); if(id) stopAt[id]=[x,y]; if(id==='now') iNow=W.length-1;};
-
-P(...START); P(1150,560); P(900,860); P(700,1150,'about');
-P(780,1330); P(1150,1380); P(1000,1620); P(900,1860); P(1040,2040); P(1150,2080);
-P(1850,2080); P(1990,2140); P(2060,2260); P(1820,2380,'harbor');
-P(1200,2440); P(760,2480); P(360,2620); P(330,2860);
-for(let i=0;i<=26;i++){const t=i/26; const x=CH.x0+(CH.x1-CH.x0)*t; const y=CH.y1-70 - t*230 + 38*Math.sin(t*14) + 18*Math.sin(t*31+1); P(x,y, i===26?'autotrade':null); chartPts.push([x,y]);}
-P(2130,2990); P(2060,3320); P(1620,3560); P(1250,3640,'writing');
-P(800,3680); P(420,3740); P(270,3980); P(300,4230); P(...OTT);
-const C=[(OTT[0]+RUH[0])/2, 3830];
-P(1210,4330); P(RUH[0],RUH[1],'homes');
-P(2110,4520); P(1990,4690); P(1300,4760); P(1000,4880); P(900,4960,'lead');
-P(780,5060); P(780,5560); P(930,5640);
-// uneven turns into the focus stop: never the same twice
-(()=>{let y=5700; const amps=[150,90,190,110,60,170,80]; const gaps=[70,48,86,56,40,74,62]; amps.forEach((a,i)=>{ P(1240+(i%2?1:-1)*a + (r()-.5)*30, y); y+=gaps[i]; });})();
-P(1240,6230,'focus');
-P(1390,6360); P(1150,6470); P(800,6520); P(700,6650,'shots');
-P(640,6780); P(880,7010); P(1200,7180,'now');
-// the future
-P(1700,7330); P(2300,7420); P(2800,7300); P(3080,7080,'g1'); P(3250,6880); P(3450,6680,'g2'); P(3600,6480); P(3720,6260,'g3'); P(3800,6080); P(3880,5920,'g4'); P(3900,5860);
+/* ---------- route: built from the checkpoint list ----------
+   Each stretch of the run is a segment, drawn at the place it was first designed and
+   shifted down to wherever its checkpoint falls in the list. Scenery segments (iMac,
+   chart ridge, flight, kicker, rail + focus fog) each belong to one checkpoint and move
+   with it; checkpoints without scenery get a plain run. Goals are spaced along the climb. */
+const START=[1200,260];
+const CH0={x0:440,x1:1960,y0:2720,y1:3130}, chartY=t=>CH0.y1-70 - t*230 + 38*Math.sin(t*14) + 18*Math.sin(t*31+1);
+const SEGS={
+ 'run-a':{y0:260, pts:[[1150,560],[900,860],[700,1150]]},
+ imac:{y0:1150, pts:[[780,1330],[1150,1380],[1000,1620],[900,1860],[1040,2040],[1150,2080],[1850,2080],[1990,2140],[2060,2260],[1820,2380]]},
+ ridge:{y0:2380, pts:[[1200,2440],[760,2480],[360,2620],[330,2860]], chart:true},
+ 'run-b':{y0:chartY(1), pts:[[2130,2990],[2060,3320],[1620,3560],[1250,3640]]},
+ flight:{y0:3640, pts:[[800,3680],[420,3740],[270,3980],[300,4230],[480,4330],[1210,4330],[1940,4330]]},
+ kicker:{y0:4330, pts:[[2110,4520],[1990,4690],[1300,4760],[1000,4880],[900,4960]]},
+ fog:{y0:4960, pts:[[780,5060],[780,5560],[930,5640]], fogTurns:true},
+ 'run-c':{y0:6230, pts:[[1390,6360],[1150,6470],[800,6520],[700,6650]]},
+ lodge:{y0:6650, pts:[[640,6780],[880,7010],[1200,7180]]},
+};
+const SCENERY=['imac','ridge','flight','kicker','fog'], RUNS=['run-a','run-b','run-c'];
+const DESC=CHECKPOINTS.filter(c=>c.status!=='goal'), GOALS=CHECKPOINTS.filter(c=>c.status==='goal');
+{ const ni=DESC.findIndex(c=>c.status==='now'); if(ni>=0&&ni!==DESC.length-1) DESC.push(DESC.splice(ni,1)[0]); }
+const SID={};   // scene -> the checkpoint id that carries it
+for(const c of DESC){ const k=c.status==='now'?'lodge':c.scene; if(SEGS[k]&&!RUNS.includes(k)&&!SID[k]) SID[k]=c.id; }
+for(const k of SCENERY) if(!SID[k]){ const c=DESC.find(c=>c.status!=='now'&&!Object.values(SID).includes(c.id)); if(c) SID[k]=c.id; }   // every piece of scenery needs a home
+const W=[], stopAt={}, chartPts=[], OFF={}; let iNow=0;
+const P=(x,y,id)=>{W.push([x,y]); if(id) stopAt[id]=[x,y];};
+P(...START);
+{ let cur=START.slice(), runN=0;
+  for(const c of DESC){
+    let key=Object.keys(SID).find(k=>SID[k]===c.id) || RUNS[runN++%3];
+    const sg=SEGS[key], oy=cur[1]-sg.y0; if(!RUNS.includes(key)) OFF[key]=oy;
+    const f=sg.pts[0]; if(Math.abs(f[0]-cur[0])>650) P((f[0]+cur[0])/2, (cur[1]+f[1]+oy)/2);   // ease long traverses between stretches
+    const last=sg.chart||sg.fogTurns?-1:sg.pts.length-1;
+    sg.pts.forEach((p,i)=>P(p[0],p[1]+oy,i===last?c.id:null));
+    if(sg.chart) for(let i=0;i<=26;i++){ const t=i/26, x=CH0.x0+(CH0.x1-CH0.x0)*t, y=chartY(t)+oy; P(x,y,i===26?c.id:null); chartPts.push([x,y]); }
+    if(sg.fogTurns){ // uneven turns into the focus stop: never the same twice
+      let y=5700+oy; const amps=[150,90,190,110,60,170,80]; const gaps=[70,48,86,56,40,74,62]; amps.forEach((a,i)=>{ P(1240+(i%2?1:-1)*a + (r()-.5)*30, y); y+=gaps[i]; });
+      P(1240,6230+oy,c.id); }
+    if(c.status==='now') iNow=W.length-1;
+    cur=stopAt[c.id].slice(); } }
+const DN=OFF.lodge||0, O=k=>OFF[k]||0;   // DN: how much longer the run is than the original
+const WW=2400, WH=9300+DN, FALL_END=[1200,7150+DN];
+const SCR={x0:900,x1:2100,y0:1500+O('imac'),y1:2240+O('imac')}, NOTCH=[1500,1500+O('imac')];
+const CH={x0:CH0.x0,x1:CH0.x1,y0:CH0.y0+O('ridge'),y1:CH0.y1+O('ridge')};
+const OTT=[480,4330+O('flight')], RUH=[1940,4330+O('flight')];
+const C=[(OTT[0]+RUH[0])/2, 3830+O('flight')];
+// the future: the climb, with the goals spaced along it
+{ const CL=[[1700,7330],[2300,7420],[2800,7300],[3080,7080,1],[3250,6880],[3450,6680,1],[3600,6480],[3720,6260,1],[3800,6080],[3880,5920,1],[3900,5860]].map(p=>[p[0],p[1]+DN,p[2]]);
+  if(GOALS.length===4){ let k=0; CL.forEach(p=>P(p[0],p[1],p[2]?GOALS[k++].id:null)); }
+  else { const arc=[0]; for(let i=1;i<CL.length;i++) arc.push(arc[i-1]+Math.hypot(CL[i][0]-CL[i-1][0],CL[i][1]-CL[i-1][1]));
+    const at=a=>{ let i=1; while(i<CL.length-1&&arc[i]<a) i++; const t=(a-arc[i-1])/(arc[i]-arc[i-1]); return [lerp(CL[i-1][0],CL[i][0],t),lerp(CL[i-1][1],CL[i][1],t)]; };
+    const a0=arc[3], a1=arc[9], n=GOALS.length, items=CL.map((p,i)=>({a:arc[i],p,id:null})).filter(q=>!q.p[2]);
+    GOALS.forEach((g,j)=>{ const a=n===1?a1:a0+(a1-a0)*j/(n-1); items.push({a,p:at(a),id:g.id}); });
+    items.sort((x,y)=>x.a-y.a).forEach(q=>P(q.p[0],q.p[1],q.id)); } }
 /* ---------- case studies ---------- */
 
 const caseEl=document.getElementById('case'), caseBody=document.getElementById('caseBody');
@@ -108,19 +139,19 @@ function chartRidge(px,py){
 }
 function shape(px,py){
   const dx=(px-1200)/100;
-  let t=1-(py+400)/7900, h;
+  let t=1-(py+400)/(7900+DN), h;
   if(t>1) h=44-Math.pow((-(py+400))/100,2)*.4; else h=44*Math.pow(clamp(t,0,1),1.1);
   h*=1-.5*Math.pow(Math.min(Math.abs(dx)/27,1.5),2);
   h=Math.max(h,0);
   h=Math.max(h,peakH(px,py));
   h=Math.max(h,32*Math.exp(-(((px+2700)/1300)**2+((py-2200)/2600)**2)));
-  h-=2.6*Math.exp(-(((px-1210)/240)**2))*sm(3700,4050,py)*(1-sm(4420,4620,py));   // gully under the big jump
+  { const of=O('flight'); h-=2.6*Math.exp(-(((px-1210)/240)**2))*sm(3700+of,4050+of,py)*(1-sm(4420+of,4620+of,py)); }   // gully under the big jump
   return h;
 }
 const hash2=(i,j)=>{ const h=Math.sin(i*127.1+j*311.7)*43758.5453; return h-Math.floor(h); };
 const vnoise=(x,y)=>{ const i=Math.floor(x), j=Math.floor(y), fx=x-i, fy=y-j, ux=fx*fx*(3-2*fx), uy=fy*fy*(3-2*fy);
   return lerp(lerp(hash2(i,j),hash2(i+1,j),ux),lerp(hash2(i,j+1),hash2(i+1,j+1),ux),uy)*2-1; };
-function peakH(px,py){ const dx=(px-3900)/1350, dy=(py-5900)/1700, r2=dx*dx+dy*dy, e=Math.exp(-r2);
+function peakH(px,py){ py-=DN; const dx=(px-3900)/1350, dy=(py-5900)/1700, r2=dx*dx+dy*dy, e=Math.exp(-r2);
   const sh1=Math.exp(-(((px-3250)/700)**2+((py-6250)/800)**2)), sh2=Math.exp(-(((px-4550)/650)**2+((py-6350)/900)**2));
   const base=Math.max(36*Math.pow(e,1.25), 23*sh1, 19*sh2), env=Math.max(e,sh1*.8,sh2*.8); if(env<.01) return 0;
   let pk=base; const rn=1-Math.abs(vnoise(px/260+11,py/260+4)), rn2=1-Math.abs(vnoise(px/110+3,py/110+17)), rn3=1-Math.abs(vnoise(px/48+9,py/48+2));
@@ -133,14 +164,14 @@ function H(px,py){ const s=shape(px,py); return s+noise(px,py)*(s>1?1:.3)+chartR
 const heightAt=(x,z)=>H(PX(x),PY(z));
 
 { // terrain: smooth shaded, fine grid
-  const X0=-48,X1=52,Z0=-20,Z1=102,S=.5; const nx=Math.round((X1-X0)/S), nz=Math.round((Z1-Z0)/S);
+  const X0=-48,X1=52,Z0=-20,Z1=102+Math.ceil(DN/100),S=.5; const nx=Math.round((X1-X0)/S), nz=Math.round((Z1-Z0)/S);
   const pos=new Float32Array((nx+1)*(nz+1)*3), idx=[];
   for(let j=0;j<=nz;j++) for(let i=0;i<=nx;i++){ const x=X0+i*S, z=Z0+j*S, k=(j*(nx+1)+i)*3; pos[k]=x; pos[k+1]=heightAt(x,z); pos[k+2]=z; }
   for(let j=0;j<nz;j++) for(let i=0;i<nx;i++){ const a=j*(nx+1)+i, b=a+1, c=a+nx+2, d=a+nx+1; idx.push(a,d,b, b,d,c); }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
   const nrm=g.attributes.normal, col=new Float32Array(pos.length);
   for(let v=0;v<pos.length/3;v++){ const ny=nrm.getY(v), hy=pos[v*3+1]; const rock=Math.max(sm(.66,.48,ny), sm(.78,.64,ny)*sm(30,40,hy)), valley=sm(5,0,hy);
-    const pxv=PX(pos[v*3]), pyv=PY(pos[v*3+2]); const onPk=sm(.05,.4,Math.exp(-(((pxv-3900)/1350)**2+((pyv-5900)/1700)**2))); const patch=sm(.15,.55,vnoise(pxv/90+5,pyv/90+1)); const rock2=rock*(1-.55*patch*onPk*sm(.5,.62,ny)); const sn=[.86,.9,.96], rk=[.22+.06*onPk*vnoise(pxv/40,pyv/40),.23+.04*onPk,.27]; col[v*3]=sn[0]*(1-rock2)+rk[0]*rock2-valley*.05; col[v*3+1]=sn[1]*(1-rock2)+rk[1]*rock2-valley*.02; col[v*3+2]=sn[2]*(1-rock2)+rk[2]*rock2; }
+    const pxv=PX(pos[v*3]), pyv=PY(pos[v*3+2]); const onPk=sm(.05,.4,Math.exp(-(((pxv-3900)/1350)**2+((pyv-DN-5900)/1700)**2))); const patch=sm(.15,.55,vnoise(pxv/90+5,pyv/90+1)); const rock2=rock*(1-.55*patch*onPk*sm(.5,.62,ny)); const sn=[.86,.9,.96], rk=[.22+.06*onPk*vnoise(pxv/40,pyv/40),.23+.04*onPk,.27]; col[v*3]=sn[0]*(1-rock2)+rk[0]*rock2-valley*.05; col[v*3+1]=sn[1]*(1-rock2)+rk[1]*rock2-valley*.02; col[v*3+2]=sn[2]*(1-rock2)+rk[2]*rock2; }
   g.setAttribute('color',new THREE.BufferAttribute(col,3));
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9})); m.receiveShadow=true; scene.add(m);
 }
@@ -158,10 +189,10 @@ const straighten=(a,b)=>{ const A=flatPts[a].clone(), B=flatPts[b].clone(); for(
 const iNowS=idxPx(...W[iNow]);
 // features, each straight so the skier rides them cleanly
 const F={};
-F.deck0=idxPx(1150,2080); F.deck1=idxPx(1850,2080); straighten(F.deck0-24,F.deck1+10);
+F.deck0=idxPx(1150,2080+O('imac')); F.deck1=idxPx(1850,2080+O('imac')); straighten(F.deck0-24,F.deck1+10);
 F.jLip=idxPx(...OTT); F.jLand=idxPx(...RUH); F.j0=F.jLip-34; straighten(F.j0-8,F.jLand+6);
-F.k0=idxPx(1920,4702); F.kLip=F.k0+26; F.kLand=F.kLip+46; straighten(F.k0-6,F.kLand+8);
-F.r0=idxPx(780,5270); F.r1=idxPx(780,5510); straighten(F.r0-24,F.r1+10);
+F.k0=idxPx(1920,4702+O('kicker')); F.kLip=F.k0+26; F.kLand=F.kLip+46; straighten(F.k0-6,F.kLand+8);
+F.r0=idxPx(780,5270+O('fog')); F.r1=idxPx(780,5510+O('fog')); straighten(F.r0-24,F.r1+10);
 const g0=flatPts.map(p=>heightAt(p.x,p.z));
 // base line: the snow, smoothed so the skier glides instead of bumping
 let y=g0.map(v=>v+.1);
@@ -345,7 +376,7 @@ SIG.forEach(([k,,,, ,c])=>{ const [px,py]=chartPts[k]; const x=LX(px), z=LZ(py)-
     const wick=new THREE.Mesh(new THREE.BoxGeometry(.03,h+.5,.03),up?upM:dnM); wick.position.copy(body.position); cg.add(wick); scene.add(cg); REVEAL.push([cg,Lof(bx,by)-.3,.6]); }
 }
 /* lodge at "Now": off the line, cleared, lit */
-const LODGE={x:LX(stopAt.now[0])-6.5, z:LZ(stopAt.now[1])+1.5};
+const LODGE={x:LX(stopAt[SID.lodge][0])-6.5, z:LZ(stopAt[SID.lodge][1])+1.5};
 { const parts=[[0,0,3.6],[4.8,1.4,2.6]]; const clear=()=>{ let mn=1e9; for(let i=Math.max(0,iNowS-260);i<Math.min(NP,iNowS+260);i++){ const q=flatPts[i]; for(const [dx,dz,r] of parts){ mn=Math.min(mn,Math.hypot(q.x-(LODGE.x+dx),q.z-(LODGE.z+dz))-r); } } return mn; };
   for(let k=0;k<40&&clear()<1.6;k++){ LODGE.x-=.35; LODGE.z+=.12; } }
 { const wallM=new THREE.MeshStandardMaterial({color:0x5a3f2e,flatShading:true,roughness:.9}), roofM=new THREE.MeshStandardMaterial({color:0xdfe6ef,flatShading:true}), winM=new THREE.MeshBasicMaterial({color:0xffc477});
@@ -363,7 +394,7 @@ flatPts.forEach((p,i)=>{ if(i%2) return; for(let a=-3;a<=3;a++) for(let b=-3;b<=
 const blockRect=(x0,x1,z0,z1)=>{ for(let x=x0;x<=x1;x+=.6) for(let z=z0;z<=z1;z+=.6) block.add(ck(x,z)); };
 blockRect(LAPTOP.x0-5,LAPTOP.x1+5,LAPTOP.z-7,LAPTOP.z+6);
 blockRect(LODGE.x-5,LODGE.x+10,LODGE.z-4,LODGE.z+7);
-blockRect(LX(1250),LX(3200),LZ(7050),LZ(7450)+7);
+blockRect(LX(1250),LX(3200),LZ(7050+DN),LZ(7450+DN)+7);
 blockRect(pts3[F.j0].x-6,pts3[F.jLand].x+6,pts3[F.jLip].z-5,pts3[F.jLip].z+6);
 blockRect(LX(CH.x0)-2,LX(CH.x1)+2,LZ(CH.y0)-1.5,LZ(CH.y1)+1.5);
 { const foliage=new THREE.ConeGeometry(1,1,12,2); foliage.translate(0,.5,0);
@@ -470,7 +501,7 @@ function project(v){ tmpV.copy(v).project(camera); return {x:(tmpV.x+1)/2*innerW
 { const x=LX(START[0])+.5, z=LZ(START[1])+7; label(x,z,'the direct route','dim',heightAt(x,z)+.4,[0,9]); }
 const LDeck0=Lidx(F.deck0), LDeck1=Lidx(F.deck1);
 
-const LC0=Lof(CH.x0,chartPts[0][1]), LC1=Lof(...stopAt.autotrade);
+const LC0=Lof(CH.x0,chartPts[0][1]), LC1=Lof(...stopAt[SID.ridge]);
 { const x=LX((CH.x0+CH.x1)/2), z=LZ(CH.y0)-1.2; label(x,z,'<b>AutoTrade · ride the account</b><span>the ridge is the equity curve · illustrative</span>','big',heightAt(x,z)+4.6,[LC0-10,LC1-4]); }
 SIG.forEach(([k,a,t,b,d,c])=>{ const [px,py]=chartPts[k]; const x=LX(px), z=LZ(py)-.9; const Lk=cum[idxPx(px,py)]; label(x+.45,z,`<b class="${c===0xff7a7a?'down':'up'}">${a} · ${t}</b><span>${b}</span><span>${d}</span>`,'sig',heightAt(x,z)+2.6,[Lk-2.6,Math.min(Lk+1.4,LC1-3)]); });
 const LJ0=Lidx(F.j0), LJL=Lidx(F.jLip), LJE=Lidx(F.jLand);
@@ -480,10 +511,10 @@ label(pts3[F.jLand].x-1.4,pts3[F.jLand].z,'<b>Riyadh</b><span>landing</span>','c
 const LK0=Lidx(F.k0), LKL=Lidx(F.kLip), LKE=Lidx(F.kLand), LR0=Lidx(F.r0), LR1=Lidx(F.r1), LRp=Lidx(F.r0-6), LRo=Lidx(F.r1+12);
 const trick=document.createElement('div'); trick.className='lbl trick'; labelsEl.append(trick);
 
-const FOC=S('focus'); FOC.L=Lof(...stopAt.focus);
+const FOC=S(SID.fog); FOC.L=Lof(...stopAt[SID.fog]);
 const fogStart=FOC.L-17, fogPeak=FOC.L-4, fogClear=FOC.L+.6;
 label(LODGE.x+1,LODGE.z-1,'<b>Base lodge</b>','dim',heightAt(LODGE.x,LODGE.z)+5.4,[LA-5,LA+7]);
-{ const x=LX(stopAt.now[0])+8, z=LZ(stopAt.now[1]); label(x,z,'skis off · the climb is the plan','acc',heightAt(x,z)+1.8,[LA-3,LA+16]); }
+{ const x=LX(stopAt[SID.lodge][0])+8, z=LZ(stopAt[SID.lodge][1]); label(x,z,'skis off · the climb is the plan','acc',heightAt(x,z)+1.8,[LA-3,LA+16]); }
 
 /* ---------- stops ---------- */
 const panels=document.getElementById('panels'), spacer=document.getElementById('spacer');
@@ -500,7 +531,7 @@ STOPS.forEach(s=>{
   const pn=document.createElement('div'); pn.className='panel'+(s.goal?' goalp':'');
   const frames=s.shots?'<div class="frames">'+PHOTOS.map(f=>`<img data-src="assets/${f}.jpg" alt="Hockey photo by Shots by PHK" decoding="async">`).join('')+'</div>':'';
   pn.innerHTML=`<div class="k">${s.n} · ${s.k}</div><h3>${s.t}</h3><p>${s.p}</p>${frames}<div class="meta">${s.m.map(x=>`<span>${x}</span>`).join('')}</div>
-    <div class="detail"><div>${s.d}</div></div><button class="more${s.case?' case':''}">${s.case?'OPEN CASE STUDY':(s.id==='writing'?'ESSAYS':'MORE')}</button>`;
+    <div class="detail"><div>${s.d}</div></div><button class="more${s.case?' case':''}">${s.case?'OPEN CASE STUDY':(s.essays?'ESSAYS':'MORE')}</button>`;
   const btn=pn.querySelector('.more'); btn.onclick= s.case ? ()=>openCase(s.case) : ()=>{ s.open=!s.open; };
   pn.querySelectorAll('[data-essay]').forEach(b=>b.onclick=()=>openReader(b.dataset.essay));
   panels.append(pn); s.pn=pn; s.btn=btn; s.open=false;
@@ -515,9 +546,9 @@ function openReader(k){const e=ESSAYS[k]; const K=['hockey','beef','facebook'], 
 const closeReader=()=>reader.classList.remove('on');
 document.getElementById('readerX').onclick=closeReader; reader.onclick=e=>{if(e.target===reader)closeReader();}; addEventListener('keydown',e=>{if(e.key==='Escape')closeReader();});
 { const art=s=>`<article id="l-${s.id}"><div class="ak">${s.n} · ${s.k.replace(/<img[^>]*>/,'')}</div><h2>${s.t}</h2><p class="lp">${s.p}</p><div class="lm">${s.m.join(' · ')}</div><div class="detail">${s.d}</div>${s.case?`<button class="more case" data-case="${s.case}">OPEN CASE STUDY</button>`:''}</article>`;
-  const G=[['Who I am',['about','homes']],['What I’ve built',['harbor','autotrade']],['Writing',['writing']],['Leadership',['lead']],['How I work',['focus','shots']],['Now and next',['now']]];
+  const G=[]; STOPS.filter(s=>!s.goal).forEach(s=>{ const g=s.group||'More'; let e=G.find(x=>x[0]===g); if(!e) G.push(e=[g,[]]); e[1].push(s.id); });
   const goals=STOPS.filter(s=>s.goal);
-  const goalsArt=`<article id="l-goals" class="goals"><div class="ak">10–13 · The plan</div><h2>Where the line goes.</h2><p class="lp">The dashed part of the route. A plan, not a promise.</p><div class="detail"><ul>${goals.map(g=>`<li class="row"><span>${g.k}</span><span><b>${g.t}</b>${g.p}</span></li>`).join('')}</ul></div></article>`;
+  const goalsArt=`<article id="l-goals" class="goals"><div class="ak">${goals.length?goals[0].n+(goals.length>1?"–"+goals[goals.length-1].n:""):""} · The plan</div><h2>Where the line goes.</h2><p class="lp">The dashed part of the route. A plan, not a promise.</p><div class="detail"><ul>${goals.map(g=>`<li class="row"><span>${g.k}</span><span><b>${g.t}</b>${g.p}</span></li>`).join('')}</ul></div></article>`;
   document.getElementById('listIn').innerHTML=`<header class="lhead"><div class="kick">High school student · Builder · Photographer · Future economist</div><h1>Preston Hawkins Kavanagh</h1><p class="lede">I grew up in a small town outside Ottawa and live in Riyadh now. I build software, write about economics and shoot sports, and I’m heading toward international economics and policy. This is the plain reading version of the mountain.</p><nav class="toc">${G.map(([g,ids])=>`<button data-go="l-${ids[0]}">${g}</button>`).join('')}<button data-go="l-contact">Contact</button></nav></header>`+G.map(([g,ids])=>`<div class="grp">${g}</div>`+ids.map(id=>art(S(id))).join('')+(g==='Now and next'?goalsArt:'')).join(''); }
 document.querySelectorAll('#list [data-case]').forEach(b=>b.onclick=()=>openCase(b.dataset.case));
 document.querySelectorAll('#list [data-essay]').forEach(b=>b.onclick=()=>openReader(b.dataset.essay));
@@ -698,7 +729,7 @@ function frame(){ const _now=performance.now();
     if(q.ok) s.ring.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px) translate(-50%,-50%)`;
     const pn=s.pn, o=clamp((s.w-.25)/.5,0,1);
     pn.style.opacity=(o*(1-ss(endE))).toFixed(3); pn.classList.toggle('live',o>.5); const op=s.open&&o>.5; pn.classList.toggle('open',op);
-    if(!s.case) s.btn.textContent=op?'LESS':(s.id==='writing'?'ESSAYS':'MORE');
+    if(!s.case) s.btn.textContent=op?'LESS':(s.essays?'ESSAYS':'MORE');
     if(o<=0||!q.ok) return;
     const w=pn.offsetWidth;
     let x=wide?(s.side==='right'?q.x+34:q.x-34-w):12;

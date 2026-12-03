@@ -2,7 +2,7 @@
  {
   "id": "about",
   "status": "done",
-  "side": "left",
+  "group": "Who I am",
   "kicker": "Who I am",
   "title": "A small town outside Ottawa, then Riyadh.",
   "text": "Grew up in a small town outside Ottawa, moved to Riyadh in 2025, and I’m finishing high school at Blyth Academy Online.",
@@ -10,13 +10,15 @@
    "English · fluent",
    "French · conversational"
   ],
-  "details": "<h4>School</h4><ul><li class=\"row\"><span>2023–25</span><span>High school in Ottawa</span></li><li class=\"row\"><span>2025–26</span><span>American International School of Riyadh: IB Economics, IB Global Politics</span></li><li class=\"row\"><span>2026–27</span><span>Blyth Academy Online, Grade 12</span></li></ul>\n     <h4>Outside school</h4><ul><li>Skiing since I was 4, golf since 6, hockey on and off the ice</li><li>Interested in global economics, law and international relations</li></ul>"
+  "details": "<h4>School</h4><ul><li class=\"row\"><span>2023–25</span><span>High school in Ottawa</span></li><li class=\"row\"><span>2025–26</span><span>American International School of Riyadh: IB Economics, IB Global Politics</span></li><li class=\"row\"><span>2026–27</span><span>Blyth Academy Online, Grade 12</span></li></ul>\n     <h4>Outside school</h4><ul><li>Skiing since I was 4, golf since 6, hockey on and off the ice</li><li>Interested in global economics, law and international relations</li></ul>",
+  "side": "left"
  },
  {
   "id": "harbor",
   "status": "done",
-  "side": "right",
+  "group": "What I’ve built",
   "kicker": "Built · Harbor for Mac",
+  "icon": "assets/harbor-logo.png",
   "title": "Your Mac, minus the clutter.",
   "text": "An all-in-one Mac utility I designed, built and ship on my own: 14 releases in its first month.",
   "tags": [
@@ -26,14 +28,14 @@
    "solo"
   ],
   "details": "",
-  "icon": "assets/harbor-logo.png",
   "page": "harbor",
-  "scene": "imac"
+  "scene": "imac",
+  "side": "right"
  },
  {
   "id": "autotrade",
   "status": "done",
-  "side": "left",
+  "group": "What I’ve built",
   "kicker": "Built · AutoTrade",
   "title": "A trading engine that explains every call.",
   "text": "A paper-first trading engine I designed and built, with Connor Torres and Abdullah Sultan. 25 strategies, 10 market regimes, a reason behind every decision.",
@@ -44,12 +46,13 @@
   ],
   "details": "",
   "page": "autotrade",
-  "scene": "ridge"
+  "scene": "ridge",
+  "side": "left"
  },
  {
   "id": "writing",
   "status": "done",
-  "side": "right",
+  "group": "Writing",
   "kicker": "Writing · Economics",
   "title": "Questions I keep asking.",
   "text": "Economics essays: some assigned in Grade 12 Economics, one a question of my own. Open one to read the main ideas.",
@@ -63,12 +66,13 @@
    "hockey",
    "beef",
    "facebook"
-  ]
+  ],
+  "side": "right"
  },
  {
   "id": "homes",
   "status": "done",
-  "side": "left",
+  "group": "Who I am",
   "kicker": "Two homes",
   "title": "9,800 km between them.",
   "text": "Ottawa winters, Riyadh summers. Two school systems and two time zones since 2025.",
@@ -77,12 +81,13 @@
    "Riyadh"
   ],
   "details": "<ul><li>Moved from a small town outside Ottawa to Riyadh in 2025</li><li>Went from Ontario school to an international IB school, then back to an Ontario diploma online</li><li>Golf twice a week in Riyadh; ski hills near Ottawa in winter</li></ul>",
-  "scene": "flight"
+  "scene": "flight",
+  "side": "left"
  },
  {
   "id": "lead",
   "status": "done",
-  "side": "right",
+  "group": "Leadership",
   "kicker": "Leadership",
   "title": "Making the call.",
   "text": "Three years of running games as a referee and umpire, and a year running my own swim lessons.",
@@ -92,12 +97,14 @@
    "swim instructor",
    "lifeguard"
   ],
-  "details": "<h4>Making the call</h4><ul><li class=\"row\"><span>2022–24</span><span><b>Level 1 hockey referee</b> (Hockey Canada) and <b>junior softball umpire</b>. Three years of running games and making calls under pressure.</span></li></ul>\n     <h4>Teaching</h4><ul><li class=\"row\"><span>2024–25</span><span><b>Swim instructor, my own lessons.</b> Private and small-group lessons, up to four kids aged about 4 to 13. I set the prices, group sizes and lesson plans, and families drove 30 to 50 minutes to come.</span></li></ul>\n     <h4>Learning to lead</h4><ul><li class=\"row\"><span>Aug 2025</span><span><b>Harvard Leadership Camp</b> at AIS-R. Harvard students ran sessions on leadership through goals, games and team challenges, and I pitched ideas to solve real problems.</span></li></ul>\n     <h4>Certified</h4><ul><li class=\"row\"><span>2024</span><span>Lifesaving Society Lifeguard, Swim Instructor, and CPR-C / First Aid</span></li></ul>\n     <h4>Volunteering</h4><ul><li class=\"row\"><span>2020–25</span><span>Community recreation events like Canada Day and Winter Carnival, refereeing at my high school, and tree planting at AIS-R</span></li></ul>"
+  "details": "<h4>Making the call</h4><ul><li class=\"row\"><span>2022–24</span><span><b>Level 1 hockey referee</b> (Hockey Canada) and <b>junior softball umpire</b>. Three years of running games and making calls under pressure.</span></li></ul>\n     <h4>Teaching</h4><ul><li class=\"row\"><span>2024–25</span><span><b>Swim instructor, my own lessons.</b> Private and small-group lessons, up to four kids aged about 4 to 13. I set the prices, group sizes and lesson plans, and families drove 30 to 50 minutes to come.</span></li></ul>\n     <h4>Learning to lead</h4><ul><li class=\"row\"><span>Aug 2025</span><span><b>Harvard Leadership Camp</b> at AIS-R. Harvard students ran sessions on leadership through goals, games and team challenges, and I pitched ideas to solve real problems.</span></li></ul>\n     <h4>Certified</h4><ul><li class=\"row\"><span>2024</span><span>Lifesaving Society Lifeguard, Swim Instructor, and CPR-C / First Aid</span></li></ul>\n     <h4>Volunteering</h4><ul><li class=\"row\"><span>2020–25</span><span>Community recreation events like Canada Day and Winter Carnival, refereeing at my high school, and tree planting at AIS-R</span></li></ul>",
+  "scene": "kicker",
+  "side": "right"
  },
  {
   "id": "focus",
   "status": "done",
-  "side": "right",
+  "group": "How I work",
   "kicker": "How I think",
   "title": "Focus doesn’t come naturally.",
   "text": "So I chase things I actually care about. When I’m interested, focus stops being a fight, and that’s how I end up building.",
@@ -105,12 +112,13 @@
    "why I build"
   ],
   "details": "<p>My mind jumps around. I used to see that as the problem. Now it’s how I find things: a question at a hockey game becomes an economics essay, a frustration with my Mac becomes an app.</p>\n     <h4>What works for me</h4><ul><li>Building things I care about, so the focus comes on its own</li><li>Short sprints, then a break</li><li>Writing ideas down before they disappear</li></ul>",
-  "scene": "fog"
+  "scene": "fog",
+  "side": "right"
  },
  {
   "id": "shots",
   "status": "done",
-  "side": "right",
+  "group": "How I work",
   "kicker": "Shots by PHK",
   "title": "Sports, from the glass.",
   "text": "Sports photo and video in Ottawa. Hockey now; skiing, golf and more video next.",
@@ -119,12 +127,13 @@
    "photo + video"
   ],
   "details": "<h4>What I shoot</h4><ul><li>Game photos and highlight reels for teams, players and parents</li><li>Ice, snow, grass and court: hockey, skiing, golf, basketball</li></ul><h4>Also: art</h4><ul><li class=\"row\"><span>2026</span><span><b>Golf, a performance piece</b> at AIS-R. Two people on a putting mat against a black background, about the repetition of practice and slow improvement, in golf and in life. Shown at the school’s end-of-year exhibition; my teacher called it “creative, thoughtful… especially memorable.”</span></li></ul><a class=\"btn\" href=\"https://instagram.com/shotsbyphk\" target=\"_blank\" rel=\"noopener\">Book a shoot on Instagram →</a>",
-  "scene": "photos"
+  "scene": "photos",
+  "side": "right"
  },
  {
   "id": "now",
   "status": "now",
-  "side": "right",
+  "group": "Now and next",
   "kicker": "Now",
   "title": "Grade 12, and choosing a direction.",
   "text": "Finishing high school online, applying to university for economics, and still building.",
@@ -132,54 +141,55 @@
    "2026–27"
   ],
   "details": "<ul><li>Grade 12 at Blyth Academy Online</li><li>Applying for economics, with UBC’s international economics program as my first choice</li><li>The dashed line from here is the plan, not the promise</li></ul>",
-  "scene": "lodge"
+  "scene": "lodge",
+  "side": "right"
  },
  {
   "id": "g1",
   "status": "goal",
-  "side": "left",
   "kicker": "Next · 2027",
   "title": "UBC, International Economics.",
   "text": "The Bachelor of International Economics: trade, development and global markets.",
   "tags": [
    "goal"
   ],
-  "details": "<ul><li>Studying how countries trade, grow and set policy</li><li>Keep building and shooting on the side</li></ul>"
+  "details": "<ul><li>Studying how countries trade, grow and set policy</li><li>Keep building and shooting on the side</li></ul>",
+  "side": "left"
  },
  {
   "id": "g2",
   "status": "goal",
-  "side": "right",
   "kicker": "Then",
   "title": "A master’s in economics.",
   "text": "Going deeper on international and monetary economics.",
   "tags": [
    "goal"
   ],
-  "details": "<ul><li>The step most policy careers need</li></ul>"
+  "details": "<ul><li>The step most policy careers need</li></ul>",
+  "side": "right"
  },
  {
   "id": "g3",
   "status": "goal",
-  "side": "left",
   "kicker": "Maybe",
   "title": "A doctorate.",
   "text": "If research turns out to be where I’m most useful.",
   "tags": [
    "goal"
   ],
-  "details": "<ul><li>An open door, not a fixed plan</li></ul>"
+  "details": "<ul><li>An open door, not a fixed plan</li></ul>",
+  "side": "left"
  },
  {
   "id": "g4",
   "status": "goal",
-  "side": "right",
   "kicker": "The aim",
   "title": "International policy.",
   "text": "Working where economic decisions are made: the IMF, the Bank of Canada, or the Government of Canada.",
   "tags": [
    "goal"
   ],
-  "details": "<ul><li>International policy-making, trade and central-bank decisions</li><li>Wherever the line actually takes me</li></ul>"
+  "details": "<ul><li>International policy-making, trade and central-bank decisions</li><li>Wherever the line actually takes me</li></ul>",
+  "side": "right"
  }
 ]
