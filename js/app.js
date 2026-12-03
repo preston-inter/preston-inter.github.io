@@ -24,11 +24,14 @@ const CASES={};
 const DRAFT=new URLSearchParams(location.search).has('draft');   // ?draft previews the editor's unsaved draft
 const CHECKPOINTS=await (await fetch(DRAFT?'content/draft/checkpoints.json':'content/checkpoints.json',{cache:'no-cache'})).json();
 const SID_FOG=(CHECKPOINTS.find(c=>c.scene==='fog'&&c.status!=='goal')||{}).id;
-for(const c of CHECKPOINTS) if(c.page) CASES[c.page]=await (await fetch('content/pages/'+c.page+'.html')).text();
+// detail pages: a checkpoint, or a project nested inside one, can each have a page (content/pages/<page>.html)
+{ const want=new Set(); for(const c of CHECKPOINTS){ if(c.page) want.add(c.page); for(const pr of c.projects||[]) if(pr.page) want.add(pr.page); }
+  await Promise.all([...want].map(async k=>{ let r=DRAFT?await fetch('content/draft/pages/'+k+'.html'):null; if(!r||!r.ok) r=await fetch('content/pages/'+k+'.html'); if(r.ok) CASES[k]=await r.text(); })); }
 // the checkpoint list (content/checkpoints.json) in the shape the scene code uses
 const essayRow=k=>`<button class="essay" data-essay="${k}"><div class="tag${ESSAYS[k].own?' own':''}">${ESSAYS[k].tag} · ${ESSAYS[k].status}</div><div class="t">${ESSAYS[k].t}<span>READ →</span></div></button>`;
+const projRow=pr=>`<${pr.page?'button':'div'} class="essay proj${pr.page?'':' soon'}"${pr.page?` data-page="${pr.page}"`:''}><div class="tag">${pr.kicker||'Project'}${pr.status?' · '+pr.status:''}</div><div class="t">${pr.title}<span>${pr.page?'OPEN →':''}</span></div>${pr.text?`<div class="pt">${pr.text}</div>`:''}</${pr.page?'button':'div'}>`;
 const STOPS=CHECKPOINTS.map((c,i)=>({id:c.id, n:String(i+1).padStart(2,'0'), side:c.side, k:(c.icon?`<img src="${c.icon}" alt="">`:'')+c.kicker, t:c.title, p:c.text, m:c.tags||[],
-  d:(c.essays||[]).map(essayRow).join('')+(c.details||''), case:c.page, goal:c.status==='goal'||undefined, focus:c.id===SID_FOG||undefined, shots:c.scene==='photos'||undefined, essays:!!(c.essays&&c.essays.length), group:c.group||''}));
+  d:(c.essays||[]).map(essayRow).join('')+(c.projects||[]).map(projRow).join('')+(c.details||''), case:CASES[c.page]?c.page:undefined, caseLabel:(c.pageLabel||'Open case study').toUpperCase(), goal:c.status==='goal'||undefined, focus:c.id===SID_FOG||undefined, shots:c.scene==='photos'||undefined, essays:!!(c.essays&&c.essays.length), group:c.group||''}));
 const S=id=>STOPS.find(s=>s.id===id);
 
 /* ---------- route ---------- */
@@ -90,13 +93,15 @@ const C=[(OTT[0]+RUH[0])/2, 3830+O('flight')];
 
 const caseEl=document.getElementById('case'), caseBody=document.getElementById('caseBody');
 const caseX=document.createElement('button'); caseX.className='cx'; caseX.textContent='BACK TO THE LINE ✕'; caseX.style.display='none'; document.body.append(caseX);
-function openCase(k){ caseBody.innerHTML=CASES[k];
-  { const secs=[...caseBody.querySelectorAll('[data-nav]')]; const nav=document.createElement('nav'); nav.className='c-nav';
+const caseStack=[];
+function openCase(k,nested){ if(!CASES[k]) return; if(!nested) caseStack.length=0; caseStack.push(k); caseBody.innerHTML=CASES[k]; caseX.textContent=caseStack.length>1?'← BACK':'BACK TO THE LINE ✕';
+  caseBody.querySelectorAll('[data-page]').forEach(b=>b.onclick=e=>{ e.preventDefault(); openCase(b.dataset.page,true); });
+  { const secs=[...caseBody.querySelectorAll('[data-nav]')]; caseEl.onscroll=null; if(secs.length>1){ const nav=document.createElement('nav'); nav.className='c-nav';
     nav.innerHTML=secs.map((x,j)=>`<button data-j="${j}">${x.dataset.nav}</button>`).join('');
     nav.querySelectorAll('button').forEach(b=>b.onclick=()=>secs[+b.dataset.j].scrollIntoView({behavior:'smooth',block:'start'}));
-    caseBody.querySelector('.c-stats').after(nav);
-    const btns=[...nav.children]; caseEl.onscroll=()=>{ let a=0; secs.forEach((x,j)=>{ if(x.getBoundingClientRect().top<160) a=j; }); if(caseEl.scrollTop+caseEl.clientHeight>=caseEl.scrollHeight-4) a=secs.length-1; btns.forEach((b,j)=>b.classList.toggle('on',j===a)); }; caseEl.onscroll(); } caseEl.scrollTop=0; caseEl.classList.add('on'); caseX.style.display='block'; document.documentElement.style.overflow='hidden'; }
-function closeCase(){ caseEl.classList.remove('on'); caseX.style.display='none'; document.documentElement.style.overflow=''; }
+    (caseBody.querySelector('.c-stats')||caseBody.querySelector('.c-hero')||caseBody.firstElementChild).after(nav);
+    const btns=[...nav.children]; caseEl.onscroll=()=>{ let a=0; secs.forEach((x,j)=>{ if(x.getBoundingClientRect().top<160) a=j; }); if(caseEl.scrollTop+caseEl.clientHeight>=caseEl.scrollHeight-4) a=secs.length-1; btns.forEach((b,j)=>b.classList.toggle('on',j===a)); }; caseEl.onscroll(); } } caseEl.scrollTop=0; caseEl.classList.add('on'); caseX.style.display='block'; document.documentElement.style.overflow='hidden'; }
+function closeCase(){ if(caseStack.length>1){ caseStack.pop(); const k=caseStack.pop(); return openCase(k,true); } caseStack.length=0; caseEl.classList.remove('on'); caseX.style.display='none'; document.documentElement.style.overflow=''; }
 caseX.onclick=closeCase; addEventListener('keydown',e=>{ if(e.key==='Escape') closeCase(); });
 
 /* ================= live 3D: a trail map you ski down (v8) ================= */
@@ -531,9 +536,10 @@ STOPS.forEach(s=>{
   const pn=document.createElement('div'); pn.className='panel'+(s.goal?' goalp':'');
   const frames=s.shots?'<div class="frames">'+PHOTOS.map(f=>`<img data-src="assets/${f}.jpg" alt="Hockey photo by Shots by PHK" decoding="async">`).join('')+'</div>':'';
   pn.innerHTML=`<div class="k">${s.n} · ${s.k}</div><h3>${s.t}</h3><p>${s.p}</p>${frames}<div class="meta">${s.m.map(x=>`<span>${x}</span>`).join('')}</div>
-    <div class="detail"><div>${s.d}</div></div><button class="more${s.case?' case':''}">${s.case?'OPEN CASE STUDY':(s.essays?'ESSAYS':'MORE')}</button>`;
+    <div class="detail"><div>${s.d}</div></div><button class="more${s.case?' case':''}">${s.case?s.caseLabel:(s.essays?'ESSAYS':'MORE')}</button>`;
   const btn=pn.querySelector('.more'); btn.onclick= s.case ? ()=>openCase(s.case) : ()=>{ s.open=!s.open; };
   pn.querySelectorAll('[data-essay]').forEach(b=>b.onclick=()=>openReader(b.dataset.essay));
+  pn.querySelectorAll('.detail [data-page]').forEach(b=>b.onclick=()=>openCase(b.dataset.page));
   panels.append(pn); s.pn=pn; s.btn=btn; s.open=false;
 });
 
@@ -545,12 +551,13 @@ function openReader(k){const e=ESSAYS[k]; const K=['hockey','beef','facebook'], 
   rb.querySelectorAll('.rnav button').forEach(b=>b.onclick=()=>openReader(b.dataset.e)); rb.closest('.doc').scrollTop=0; reader.classList.add('on');}
 const closeReader=()=>reader.classList.remove('on');
 document.getElementById('readerX').onclick=closeReader; reader.onclick=e=>{if(e.target===reader)closeReader();}; addEventListener('keydown',e=>{if(e.key==='Escape')closeReader();});
-{ const art=s=>`<article id="l-${s.id}"><div class="ak">${s.n} · ${s.k.replace(/<img[^>]*>/,'')}</div><h2>${s.t}</h2><p class="lp">${s.p}</p><div class="lm">${s.m.join(' · ')}</div><div class="detail">${s.d}</div>${s.case?`<button class="more case" data-case="${s.case}">OPEN CASE STUDY</button>`:''}</article>`;
+{ const art=s=>`<article id="l-${s.id}"><div class="ak">${s.n} · ${s.k.replace(/<img[^>]*>/,'')}</div><h2>${s.t}</h2><p class="lp">${s.p}</p><div class="lm">${s.m.join(' · ')}</div><div class="detail">${s.d}</div>${s.case?`<button class="more case" data-case="${s.case}">${s.caseLabel}</button>`:''}</article>`;
   const G=[]; STOPS.filter(s=>!s.goal).forEach(s=>{ const g=s.group||'More'; let e=G.find(x=>x[0]===g); if(!e) G.push(e=[g,[]]); e[1].push(s.id); });
   const goals=STOPS.filter(s=>s.goal);
   const goalsArt=`<article id="l-goals" class="goals"><div class="ak">${goals.length?goals[0].n+(goals.length>1?"–"+goals[goals.length-1].n:""):""} · The plan</div><h2>Where the line goes.</h2><p class="lp">The dashed part of the route. A plan, not a promise.</p><div class="detail"><ul>${goals.map(g=>`<li class="row"><span>${g.k}</span><span><b>${g.t}</b>${g.p}</span></li>`).join('')}</ul></div></article>`;
   document.getElementById('listIn').innerHTML=`<header class="lhead"><div class="kick">High school student · Builder · Photographer · Future economist</div><h1>Preston Hawkins Kavanagh</h1><p class="lede">I grew up in a small town outside Ottawa and live in Riyadh now. I build software, write about economics and shoot sports, and I’m heading toward international economics and policy. This is the plain reading version of the mountain.</p><nav class="toc">${G.map(([g,ids])=>`<button data-go="l-${ids[0]}">${g}</button>`).join('')}<button data-go="l-contact">Contact</button></nav></header>`+G.map(([g,ids])=>`<div class="grp">${g}</div>`+ids.map(id=>art(S(id))).join('')+(g==='Now and next'?goalsArt:'')).join(''); }
 document.querySelectorAll('#list [data-case]').forEach(b=>b.onclick=()=>openCase(b.dataset.case));
+document.querySelectorAll('#list .detail [data-page]').forEach(b=>b.onclick=()=>openCase(b.dataset.page));
 document.querySelectorAll('#list [data-essay]').forEach(b=>b.onclick=()=>openReader(b.dataset.essay));
 const list=document.getElementById('list'), lb=document.getElementById('listBtn');
 document.getElementById('listIn').insertAdjacentHTML('beforeend','<div class="grp">Contact</div><article id="l-contact"><h2>Find me here.</h2><p class="lp">No public email yet. Message me on Instagram, or find the projects below.</p><div class="links" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px">'+[...document.querySelectorAll('#end .links a')].map(a=>a.outerHTML).join('')+'</div></article>');

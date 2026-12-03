@@ -375,3 +375,6 @@ body{letter-spacing:-.005em}
  .frames::-webkit-scrollbar{display:none}
  .frames img{flex:0 0 auto;width:92px;height:115px;aspect-ratio:auto;object-fit:cover;scroll-snap-align:start;border-radius:8px}
 }
+
+/* projects nested in a checkpoint */
+.essay.proj .pt{color:var(--mute);font-size:13px;line-height:1.45;margin-top:3px}
