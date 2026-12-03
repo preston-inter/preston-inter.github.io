@@ -545,7 +545,7 @@ STOPS.forEach(s=>{
 
 /* reader */
 const reader=document.getElementById('reader'), rb=document.getElementById('readerBody');
-function openReader(k){const e=ESSAYS[k]; const K=['hockey','beef','facebook'], ix=K.indexOf(k), pv=K[(ix+2)%3], nx=K[(ix+1)%3];
+function openReader(k){const e=ESSAYS[k]; const K=Object.keys(ESSAYS), ix=K.indexOf(k), pv=K[(ix+K.length-1)%K.length], nx=K[(ix+1)%K.length];
   rb.innerHTML=`<div class="rk" style="color:${e.own?'var(--lamp)':'var(--track)'}">${e.tag} · ${e.status}</div><h2>${e.t}</h2>${e.dek?`<p class="dek">${e.dek}</p>`:''}${e.ans?`<div class="ans"><span>Short answer</span>${e.ans}</div>`:''}${e.body}<h4>Economics I used</h4><div class="chips">${e.chips.map(c=>`<span>${c}</span>`).join('')}</div><div class="note">${e.note}</div>
    <nav class="rnav"><button data-e="${pv}">← ${ESSAYS[pv].t}</button><button data-e="${nx}">${ESSAYS[nx].t} →</button></nav>`;
   rb.querySelectorAll('.rnav button').forEach(b=>b.onclick=()=>openReader(b.dataset.e)); rb.closest('.doc').scrollTop=0; reader.classList.add('on');}
