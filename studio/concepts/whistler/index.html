@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whistler Blackcomb · Unofficial concept by PHK Studio</title>
+<meta name="description" content="An unofficial concept site by PHK Studio. Not affiliated with or endorsed by Whistler Blackcomb or Vail Resorts.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#bf2c37">
+<link rel="icon" href="../../../favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="whistler.css?v=2">
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="labels" aria-hidden="true">
+  <div class="lbl" data-k="blackcomb"><b>Blackcomb</b><small>2,284 m top of lifts</small></div>
+  <div class="lbl" data-k="whistler"><b>Whistler</b><small>Peak · 2,182 m</small></div>
+  <div class="lbl" data-k="p2p"><b>Peak 2 Peak</b><small>Roundhouse ↔ Rendezvous</small></div>
+  <div class="lbl" data-k="village"><b>Whistler Village</b><small>675 m</small></div>
+  <div class="lbl" data-k="creek"><b>Creekside</b></div>
+  <div class="lbl" data-k="tusk"><b>Black Tusk</b></div>
+  <div class="lbl" data-k="roundhouse"><b>Roundhouse Lodge</b><small>1,850 m</small></div>
+  <div class="lbl" data-k="rendezvous"><b>Rendezvous Lodge</b><small>1,860 m</small></div>
+  <div class="lbl" data-k="glacier"><b>Horstman Glacier</b></div>
+</div>
+
+<div class="topgrp" id="topgrp">
+  <div class="promo"><span><b>Unofficial concept</b> · A redesign idea by PHK Studio. Not affiliated with Whistler Blackcomb or Vail Resorts.</span><a href="../../#contact">Want a site like this? →</a><button type="button" aria-label="Hide notice" id="promoX">×</button></div>
+  <header class="hdr">
+    <a class="wm" href="#hero" aria-label="Whistler Blackcomb home"><b>Whistler</b><span>Blackcomb</span></a>
+    <nav class="nav">
+      <a href="#story">Explore<br>the Resort</a><a href="#mountain">The<br>Mountain</a><a href="#book">Tickets<br>&amp; Passes</a><a href="#book">Rentals</a><a href="#book">Lessons</a><a href="#acts">Lodging<br>&amp; Offers</a>
+    </nav>
+    <div class="util">
+      <span class="wx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 17z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 20.5v.01M12 21.5v.01M15 20.5v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>−4<sup>°C</sup></span>
+      <a href="#mountain" aria-label="Trail map"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+      <a href="../../#contact" class="sign"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg>Sign In</a>
+    </div>
+  </header>
+</div>
+
+<main>
+  <!-- HERO: the live mountain -->
+  <section class="hero" id="hero">
+    <div class="hcard">
+      <div class="hk">Open daily 8:30 AM – 3:30 PM</div>
+      <h2>18 cm of fresh snow!</h2>
+      <p>Overnight snow on both mountains and the alpine is open. Check the snow report and get up early.</p>
+      <a class="btn dark" href="#mountain">See snow report</a>
+    </div>
+    <div class="hcopy">
+      <div class="hk w">British Columbia, Canada</div>
+      <h1>Two mountains.<br>One village.</h1>
+      <a class="scrollcue" href="#story"><i></i>Scroll to ski the mountain</a>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="book" id="book">
+    <div class="bwrap">
+      <div class="bl">
+        <h2 class="red">Plan your winter at Whistler Blackcomb</h2>
+        <p>Lift tickets, lodging, lessons and rentals for both mountains, booked in one place.</p>
+      </div>
+      <div class="br">
+        <div class="tabs" role="tablist">
+          <button class="on" type="button"><svg viewBox="0 0 32 32"><rect x="8" y="4" width="16" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="13" r="3" fill="currentColor"/><path d="M11 22h10" stroke="currentColor" stroke-width="2"/></svg>Passes</button>
+          <button type="button"><svg viewBox="0 0 32 32"><rect x="5" y="10" width="22" height="17" rx="2" fill="currentColor"/><path d="M12 10V6h8v4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Lodging</button>
+          <button type="button"><svg viewBox="0 0 32 32"><rect x="5" y="7" width="14" height="20" rx="1.5" fill="currentColor" transform="rotate(-8 12 17)"/><rect x="13" y="6" width="14" height="20" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(6 20 16)"/></svg>Lift Tickets</button>
+          <button type="button"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 22l6-8 4 5 3-3 5 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Snow School</button>
+          <button type="button"><svg viewBox="0 0 32 32"><path d="M8 4l16 24M24 4L8 28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 10h8M19 10h8" stroke="currentColor" stroke-width="2"/></svg>Rentals</button>
+        </div>
+        <div class="choose">
+          <div><label for="act">Choose your activity</label>
+            <select id="act"><option>Whistler Blackcomb Day Ticket</option><option>Multi-Day Ticket</option><option>Season Pass</option><option>PEAK 2 PEAK Sightseeing</option></select></div>
+          <a class="btn yellow" href="../../#custom">Buy tickets</a>
+        </div>
+        <a class="lk" href="#mountain">Don't know which ticket? ›</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE DESCENT -->
+  <div id="story">
+    <section class="beat"><div class="card">
+      <div class="ck">Whistler Mountain</div>
+      <h2>Drop in from the Peak</h2>
+      <p>Start at the top of Whistler, 2,182 m up, and ski the alpine down to Roundhouse Lodge, where the PEAK 2 PEAK is waiting.</p>
+    </div></section>
+
+    <section class="beat right"><div class="card">
+      <div class="ck">Did you know</div>
+      <h2>Largest ski resort in North America</h2>
+      <div class="stats4">
+        <div><b>8,171</b><span>acres of terrain</span></div>
+        <div><b>200+</b><span>marked runs</span></div>
+        <div><b>16</b><span>alpine bowls</span></div>
+        <div><b>3</b><span>glaciers</span></div>
+      </div>
+    </div></section>
+
+    <section class="beat"><div class="card">
+      <div class="ck">Sightseeing</div>
+      <h2>The PEAK 2 PEAK Gondola</h2>
+      <p>The world's highest and longest continuous lift system, linking Roundhouse Lodge on Whistler with Rendezvous Lodge on Blackcomb, high above Fitzsimmons Creek.</p>
+      <a class="btn dark" href="../../#custom">Sightseeing tickets</a>
+    </div></section>
+
+    <section class="beat right"><div class="card">
+      <div class="ck">Tree skiing</div>
+      <h2>Into the trees</h2>
+      <p>Below the alpine, runs cut white lines through snow-loaded forest. The wind drops, the light goes gold, and the village is waiting at the bottom.</p>
+    </div></section>
+
+    <section class="beat"><div class="card">
+      <div class="ck">Après</div>
+      <h2>Last run. First round.</h2>
+      <p>Whistler Village sits at the base of both mountains. Ski in, walk everywhere, and stay out while the lights come on.</p>
+      <a class="btn dark" href="#acts">Explore the village</a>
+    </div></section>
+  </div>
+
+  <!-- INTERACTIVE TRAIL MAP -->
+  <section id="mountain" aria-label="Interactive trail map">
+    <div class="panel">
+      <div class="ck">Live mountain · sample data</div>
+      <h2>Interactive trail map</h2>
+      <p class="sm">Every run and lift in its real place. Drag to spin, pinch to zoom, hover a run or lift to see its name.</p>
+      <div class="grp"><span>View</span>
+        <div class="seg" id="focus"><button class="on" data-f="both">Both</button><button data-f="whistler">Whistler</button><button data-f="blackcomb">Blackcomb</button><button data-f="village">Village</button></div>
+        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
+      <div class="grp"><span>Runs</span>
+        <div class="seg" id="lvl"><button class="on" data-l="all">All</button><button data-l="green"><i class="g"></i>Easiest</button><button data-l="blue"><i class="b"></i>Intermediate</button><button data-l="black"><i class="x"></i>Expert</button></div></div>
+      <div class="grp"><span>Conditions</span>
+        <div class="seg" id="cond"><button class="on" data-c="bluebird">Bluebird</button><button data-c="powder">Powder day</button><button data-c="wind">Wind hold</button></div></div>
+      <div class="grp"><span>Time of day <b id="clock">12:30</b></span><input type="range" id="time" min="0" max="100" value="45" aria-label="Time of day"></div>
+      <dl class="status">
+        <div><dt>New snow</dt><dd id="sSnow">18 cm</dd></div>
+        <div><dt>Lifts open</dt><dd id="sLifts">24 / 27</dd></div>
+        <div><dt>Peak 2 Peak</dt><dd id="sP2P">Open</dd></div>
+      </dl>
+      <p class="osm">Runs, lifts and buildings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+    </div>
+    <div class="hint">Drag to spin · pinch to zoom · hover a run or lift</div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="acts" id="acts">
+    <h2 class="red center">Winter activities</h2>
+    <div class="sub">Something for everyone at Whistler Blackcomb. <a href="../../#custom">See all winter activities ›</a></div>
+    <div class="rule"><i></i><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 14 L14 3 L21 9 L27 5 L38 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><i></i></div>
+    <div class="car" id="car">
+      <button class="arr l" type="button" aria-label="Previous">‹</button>
+      <div class="track" id="track">
+        <a class="act" href="../../#custom" data-shot="p2p"><div class="img"></div><div class="t"><h3>PEAK 2 PEAK Gondola</h3><p>Ride between the two mountains in a cabin high above the valley.</p><span>Discover more ›</span></div></a>
+        <a class="act" href="../../#custom" data-shot="bowls"><div class="img"></div><div class="t"><h3>Alpine bowls</h3><p>Sixteen of them, from wide-open groomers to steep chutes.</p><span>Discover more ›</span></div></a>
+        <a class="act on" href="../../#custom" data-shot="glacier"><div class="img"></div><div class="t"><h3>Glacier skiing</h3><p>Ride up to Blackcomb's glaciers for snow that lasts all season.</p><span>Discover more ›</span></div></a>
+        <a class="act" href="../../#custom" data-shot="village"><div class="img"></div><div class="t"><h3>Après in the village</h3><p>The lights come on, the patios fill up, and nobody's driving.</p><span>Discover more ›</span></div></a>
+        <a class="act" href="../../#custom" data-shot="dawn"><div class="img"></div><div class="t"><h3>First tracks</h3><p>Up before the crowds for breakfast at the top and an untouched run.</p><span>Discover more ›</span></div></a>
+      </div>
+      <button class="arr r" type="button" aria-label="Next">›</button>
+    </div>
+    <div class="cnt" id="cnt">3 / 5</div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="stats">
+    <div class="swrap">
+      <div class="ck dark">Whistler Blackcomb resort</div>
+      <h2 class="red">Mountain statistics</h2>
+      <div class="sgrid">
+        <div><span>Highest lift-accessed elevation</span><b>2,284 m</b></div>
+        <div><span>Base elevation</span><b>675 m</b></div>
+        <div><span>Skiable terrain</span><b>8,171 acres</b></div>
+        <div><span>Lifts</span><b>34</b></div>
+        <div><span>Average snowfall</span><b>1,072 cm</b></div>
+        <div><span>Trails</span><b>200+</b></div>
+      </div>
+      <div class="terrain">
+        <div class="tb"><i style="flex:20;background:#22a45d"></i><i style="flex:35;background:#1f6fd1"></i><i style="flex:25;background:#222"></i><i style="flex:20;background-image:repeating-linear-gradient(45deg,#222 0 6px,#444 6px 12px)"></i></div>
+        <div class="tl"><span style="flex:20">Easiest 20%</span><span style="flex:35">More difficult 35%</span><span style="flex:25">Most difficult 25%</span><span style="flex:20">Experts only 20%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="fcols">
+      <div><h4>Explore the resort</h4><a href="#story">The descent</a><a href="#mountain">Trail map</a><a href="#acts">Winter activities</a></div>
+      <div><h4>Plan your trip</h4><a href="#book">Lift tickets</a><a href="#book">Lodging</a><a href="#book">Lessons &amp; rentals</a></div>
+      <div><h4>About this concept</h4><a href="../../">PHK Studio</a><a href="../../#custom">Custom websites</a><a href="../../#contact">Make a site like this</a></div>
+    </div>
+    <p class="legal"><b>Unofficial concept by PHK Studio.</b> This page is a design study. It is not affiliated with, endorsed by or connected to Whistler Blackcomb or Vail Resorts, and it uses no official logos, photos or maps. The names are used only to say what the concept is about. Mountain statistics are from the resort's public mountain information page. Conditions and opening hours are sample data. The land is built from public elevation data (Terrain Tiles on AWS Open Data, including data from Natural Resources Canada and NASA SRTM). Runs, lifts, buildings, forest and glaciers are from OpenStreetMap, © OpenStreetMap contributors, available under the Open Database License. All 3D models on this page are original work. Buttons lead to PHK Studio.</p>
+  </footer>
+</main>
+
+<div class="tip" id="tip"></div>
+
+<script>
+// header turns solid red once you leave the top, like the resort's own site
+const tg = document.getElementById('topgrp');
+addEventListener('scroll', () => tg.classList.toggle('solid', scrollY > 40), { passive: true });
+document.getElementById('promoX').onclick = () => tg.classList.add('nopromo');
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="whistler.js?v=5"></script>
+</body>
+</html>

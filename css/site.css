@@ -216,7 +216,7 @@ table.score tr.tot td{color:var(--ink);font-weight:600}
   -webkit-mask:none;mix-blend-mode:normal;opacity:var(--o,1)}
 #labels{position:fixed;inset:0;z-index:4;pointer-events:none}
 #labels .ring{position:absolute;left:0;top:0;margin:0;pointer-events:auto;transition:opacity .5s, background .6s, border-color .6s, color .6s, box-shadow .6s}
-.lbl{position:absolute;left:0;top:0;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap;transition:opacity .7s;text-align:center;text-shadow:0 1px 8px #000}
+.lbl{position:absolute;left:0;top:0;opacity:0;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap;transition:opacity .7s;text-align:center;text-shadow:0 1px 8px #000}
 .lbl b{display:block;color:var(--track);font-weight:600}
 .lbl span{display:block;font-size:10px;color:var(--mute);margin-top:2px}
 .lbl.big{font-size:13px;color:var(--ink)} .lbl.big img{width:20px;height:20px;border-radius:5px;vertical-align:-5px;margin-right:6px}
@@ -382,3 +382,33 @@ body{letter-spacing:-.005em}
 .c-credit{margin-top:22px;border:1px solid rgba(154,214,255,.22);background:rgba(154,214,255,.05);border-radius:14px;padding:14px 18px}
 .c-credit b{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--track)}
 .c-credit p{margin:6px 0 0;color:var(--ink);font-size:14.5px;line-height:1.5}
+
+/* ---- house style: base colour on overscroll, never wider than the screen ---- */
+html{overscroll-behavior-x:none;overflow-x:clip}
+body{overflow-x:clip}
+:focus-visible{outline:2px solid var(--track);outline-offset:3px;border-radius:6px}
+
+/* ---- Start a site (PHK Studio) ---- */
+#startBtn{position:fixed;top:12px;right:118px;z-index:7;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--lamp);border-radius:99px;padding:8px 14px;text-decoration:none;box-shadow:0 0 0 1px rgba(255,180,77,.3),0 6px 24px rgba(255,180,77,.18);transition:transform .2s,box-shadow .2s}
+#startBtn:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,180,77,.5),0 8px 30px rgba(255,180,77,.3)}
+#end .startEnd{display:block;margin:0 0 10px;padding:12px 14px;border-radius:10px;background:rgba(255,180,77,.1);border:1px solid rgba(255,180,77,.35);color:var(--ink);text-decoration:none;font:600 15px var(--sans)}
+#end .startEnd span{display:block;font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lamp);margin-bottom:3px}
+#end .startEnd:hover{background:rgba(255,180,77,.16)}
+.essay.proj .pi{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:0 0 8px;border:1px solid rgba(232,237,243,.08);background:#0b0e13}
+a.essay.proj{text-decoration:none;color:inherit}
+@media (max-width:560px){ #startBtn{top:10px;right:auto;left:12px;padding:7px 12px} }
+
+/* ---- no WebGL: the plain reading version is the site ---- */
+.no-3d #stage,.no-3d #labels,.no-3d #snow,.no-3d #haze,.no-3d #goggles,.no-3d #panels,.no-3d #meter,.no-3d #hero,.no-3d #spacer,.no-3d #end,.no-3d #loading,.no-3d #listBtn{display:none!important}
+.no-3d #list{display:block;position:static;min-height:100vh}
+.no-3d #list a{color:var(--track)}
+#list .essay.proj .pi{max-width:340px}
+#panels .essay.proj .pi{aspect-ratio:auto;height:110px}
+/* an opened panel never grows past the screen: its details scroll inside it */
+.panel.open .detail > div{max-height:calc(100vh - 290px);max-height:calc(100dvh - 290px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(232,237,243,.25) transparent;padding-right:4px}
+@media (max-width:760px){ .panel.open .detail > div{max-height:calc(100dvh - 420px)} }
+.panel.open .detail > div{-webkit-mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);padding-top:6px;padding-bottom:12px}
+
+/* ---- phones: rings stay hidden until placed; the name fits inside the screen ---- */
+#labels .ring{opacity:0}
+@media (max-width:560px){ #hero .name{font-size:clamp(30px,10.4vw,44px);padding:0 16px} }

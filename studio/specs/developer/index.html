@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-spec="developer" data-kind="developer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sam Okafor · Software engineer</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#ff5a1f;--bg:#0c0c0f;--ink:#f2f2ef;--body:#b5b5bd;--mute:#76767f;--line:rgba(242,242,239,.1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+header.top{position:fixed;inset:0 0 auto;z-index:10;background:linear-gradient(var(--bg),rgba(12,12,15,0));}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;font:13px "JetBrains Mono"}
+header.top a{text-decoration:none;color:var(--body);margin-left:22px}
+header.top a:hover,header.top a.on{color:var(--accent)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:8px;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+
+.hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:56px}
+.hero .wrap{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.hi{font:14px "JetBrains Mono";color:var(--mute)}
+.hero h1{font:600 clamp(32px,3.6vw,50px)/1.05 "Space Grotesk";letter-spacing:-.035em;margin:12px 0 16px}
+.hero h1 span{color:var(--accent)}
+.lede{font-size:18px;color:var(--body);max-width:30em;margin:0}
+.term{background:rgba(22,22,28,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;font:13.5px/1.75 "JetBrains Mono";overflow:hidden}
+.term .bar{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#3a3a44}
+.term pre{margin:0;padding:16px 20px 20px;white-space:pre-wrap;min-height:160px;color:#e6e6e6}
+.term .tp{color:var(--accent)}.term .tg{color:#86efac}
+.cur{display:inline-block;width:9px;height:17px;background:#e6e6e6;vertical-align:-3px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+
+section{min-height:100vh;padding:120px 0;display:flex;align-items:center}
+section>.wrap{width:100%}
+.col{max-width:560px}
+.lab{font:500 13px "JetBrains Mono";color:var(--mute);margin:0 0 18px}
+.lab::before{content:"// ";color:var(--accent)}
+h2{font:600 clamp(34px,4.4vw,56px)/1 "Space Grotesk";letter-spacing:-.04em;margin:0 0 30px}
+
+.proj{display:grid;gap:12px}
+.p{background:rgba(22,22,28,.8);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:6px 20px;text-decoration:none;transition:border-color .2s,transform .2s}
+.p:hover{border-color:var(--accent);transform:translateX(4px)}
+.p h3{margin:0;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.p h3 small{font:500 11px "JetBrains Mono";color:var(--accent);border:1px solid currentColor;border-radius:99px;padding:2px 8px}
+.p .yr{font:13px "JetBrains Mono";color:var(--mute)}
+.p p{grid-column:1/-1;margin:0;color:var(--body)}
+.p .st{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.p .st span{font:12px "JetBrains Mono";background:rgba(255,255,255,.05);border-radius:6px;padding:3px 8px;color:var(--body)}
+.p .num{grid-column:1/-1;display:flex;gap:28px;margin-top:6px;font:13px "JetBrains Mono";color:var(--mute)}
+.p .num b{color:var(--ink);font-weight:500}
+
+.exp div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.exp span{font:13px "JetBrains Mono";color:var(--mute);padding-top:3px}
+.exp h4{margin:0;font-size:18px}.exp p{margin:2px 0 0;color:var(--body);font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{font:14px "JetBrains Mono";border:1px solid var(--line);background:rgba(22,22,28,.8);border-radius:8px;padding:8px 12px}
+.stack span.k{border-color:var(--accent);color:var(--accent)}
+.posts a{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px}
+.posts a:hover{color:var(--accent)}
+.posts span{font:13px "JetBrains Mono";color:var(--mute);white-space:nowrap}
+.end{text-align:center;justify-content:center}
+.end .col{max-width:none}
+.end h2{font-size:clamp(40px,6vw,76px);margin-top:40vh}
+.end a.mail{font:500 22px "JetBrains Mono";color:var(--accent);text-decoration:none;border-bottom:2px solid currentColor}
+.end .links{display:flex;gap:22px;justify-content:center;margin-top:30px;font:14px "JetBrains Mono";color:var(--body)}
+.no-3d #gl{display:none}
+
+@media (max-width:780px){
+  .hero .wrap{grid-template-columns:1fr}
+  .exp div{grid-template-columns:1fr;gap:2px}
+  header.top nav{display:none}
+  section{align-items:flex-end}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap"><span data-t="status"><span class="dot"></span>Open to internships · Summer</span><nav id="tnav"><a href="#work">work</a><a href="#experience">experience</a><a href="#stack">stack</a><a href="#writing">writing</a><a href="#contact">contact</a></nav></div></header>
+<main>
+<div class="hero" data-shape="name" id="top"><div class="wrap">
+  <div><div class="hi">hi, I'm <span data-brand>Sam Okafor</span> 👋</div>
+    <h1 data-t="h1">I build tools that make slow things <span>fast</span>.</h1>
+    <p class="lede" data-t="lede">Computer science student and software engineer. Developer tools, small fast apps, and fixing the thing everyone else has learned to live with.</p></div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i></div><pre id="t"></pre></div>
+</div></div>
+
+<section id="work" data-shape="sphere"><div class="wrap"><div class="col">
+  <div class="lab">selected work</div><h2>Things I've shipped.</h2>
+  <div class="proj" data-t="work">
+    <a class="p" href="#"><h3>Quickdiff <small>open source</small></h3><span class="yr">2026</span><p>A visual diff for JSON and YAML that shows what actually changed.</p>
+      <div class="st"><span>Rust</span><span>WASM</span><span>TypeScript</span></div><div class="num"><span><b>1.2k</b> stars</span><span><b>40</b> contributors</span></div></a>
+    <a class="p" href="#"><h3>Shelf <small>shipped</small></h3><span class="yr">2025</span><p>A tiny reading-list app for iPhone. Save anything, read it offline.</p>
+      <div class="st"><span>Swift</span><span>SwiftUI</span><span>CloudKit</span></div><div class="num"><span><b>3,000</b> downloads</span><span><b>4.8★</b> rating</span></div></a>
+    <a class="p" href="#"><h3>Busline <small>hackathon win</small></h3><span class="yr">2025</span><p>Bus arrival predictions that beat the city's own app by 2 minutes. Built in 36 hours.</p>
+      <div class="st"><span>Python</span><span>FastAPI</span><span>React</span></div><div class="num"><span><b>1st</b> of 64 teams</span></div></a>
+  </div>
+</div></div></section>
+
+<section id="experience" data-shape="helix"><div class="wrap"><div class="col">
+  <div class="lab">experience</div><h2>Where I've been.</h2>
+  <div class="exp" data-t="exp">
+    <div><span>2026 · summer</span><div><h4>Software intern, a fintech company</h4><p>Cut test-suite time from 14 to 4 minutes; shipped an export used by 20k customers.</p></div></div>
+    <div><span>2025 – now</span><div><h4>Teaching assistant, Intro to Programming</h4><p>Office hours and labs for 120 first-years.</p></div></div>
+    <div><span>2024</span><div><h4>Freelance web developer</h4><p>Sites for four local businesses, all still running.</p></div></div>
+  </div>
+</div></div></section>
+
+<section id="stack" data-shape="cube"><div class="wrap"><div class="col">
+  <div class="lab">tools i reach for</div><h2>Built with.</h2>
+  <div class="stack" data-t="stack"><span class="k">TypeScript</span><span class="k">Rust</span><span class="k">Swift</span><span>Python</span><span>React</span><span>Postgres</span><span>SQLite</span><span>Docker</span><span>Git</span><span>Figma</span></div>
+</div></div></section>
+
+<section id="writing" data-shape="wave"><div class="wrap"><div class="col">
+  <div class="lab">writing</div><h2>Notes from the work.</h2>
+  <div class="posts" data-t="posts">
+    <a href="#">How I made a test suite 3× faster without touching a test<span>Oct 2026</span></a>
+    <a href="#">The case for boring databases<span>Jun 2026</span></a>
+    <a href="#">What I learned shipping my first iOS app<span>Feb 2026</span></a>
+  </div>
+</div></div></section>
+
+<section class="end" id="contact" data-shape="hello"><div class="wrap"><div class="col">
+  <h2 data-t="end">Let's build something.</h2>
+  <a class="mail" href="#contact">hello@yourname.dev</a>
+  <div class="links"><span>GitHub ↗</span><span>LinkedIn ↗</span><span>Résumé (PDF) ↗</span></div>
+</div></div></section>
+</main>
+
+<script>
+(() => {
+  const name = () => (document.querySelector('[data-brand]').textContent || 'me').trim().split(' ')[0].toLowerCase();
+  const th = () => window.PHKSpec?.theme?.term || ['engineer, student, tinkerer', '→ building quickdiff v2\n→ learning compilers\n→ looking for a summer internship'];
+  const lines = () => [['tp', '$ '], ['', 'whoami\n'], ['tg', name() + ' — ' + th()[0] + '\n'], ['tp', '$ '], ['', 'cat now.txt\n'],
+    ['', th()[1] + '\n'], ['tp', '$ ']];
+  const t = document.getElementById('t'); let li = 0, ci = 0, html = '', run = 0;
+  addEventListener('spec:theme', () => { run++; li = ci = 0; html = ''; const r = run; setTimeout(() => r === run && tick(r), 300); });
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function tick(r = run) {
+    if (r !== run) return;
+    const L = lines();
+    if (li >= L.length) { t.innerHTML = html + '<span class="cur"></span>'; return; }
+    const [cls, txt] = L[li];
+    if (cls) { html += `<span class="${cls}">${esc(txt)}</span>`; li++; setTimeout(() => tick(r), cls === 'tg' ? 250 : 120); }
+    else { ci++; t.innerHTML = html + esc(txt.slice(0, ci)) + '<span class="cur"></span>';
+      if (ci >= txt.length) { html += esc(txt); li++; ci = 0; setTimeout(() => tick(r), 380); } else setTimeout(() => tick(r), 32 + Math.random() * 40); }
+  }
+  setTimeout(() => tick(0), 900);
+})();
+</script>
+<script src="themes.js"></script>
+<script src="../spec-kit.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import { THREE, stage, accent, on, brand, clamp, lerp, damp, narrow, thumb, rng } from '../spec-3d.js';
+
+const S = stage(document.getElementById('gl'), { fov: 40 });
+const sections = [...document.querySelectorAll('[data-shape]')];
+const navLinks = [...document.querySelectorAll('#tnav a')];
+
+if (S) {
+  const { scene, camera, renderer } = S;
+  const N = thumb ? 3000 : narrow() ? 4200 : 7500;
+  const R = rng(9);
+  const from = new Float32Array(N * 3), to = new Float32Array(N * 3), rnd = new Float32Array(N), dly = new Float32Array(N);
+  for (let i = 0; i < N; i++) { rnd[i] = R(); dly[i] = R(); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+  geo.setAttribute('aFrom', new THREE.BufferAttribute(from, 3));
+  geo.setAttribute('aTo', new THREE.BufferAttribute(to, 3));
+  geo.setAttribute('aRand', new THREE.BufferAttribute(rnd, 1));
+  geo.setAttribute('aDelay', new THREE.BufferAttribute(dly, 1));
+  geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 50);
+  const U = { uProg: { value: 1 }, uTime: { value: 0 }, uColor: { value: accent('#ff5a1f') }, uSize: { value: thumb ? 2.4 : 1.6 },
+    uPx: { value: renderer.getPixelRatio() }, uMouse: { value: new THREE.Vector3(99, 99, 0) }, uWave: { value: 0 } };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute vec3 aFrom, aTo; attribute float aRand, aDelay;
+      uniform float uProg,uTime,uSize,uPx,uWave; uniform vec3 uMouse; varying float vA, vR;
+      void main(){
+        float k=clamp((uProg-aDelay*.35)/.65,0.,1.); k=k*k*(3.-2.*k);
+        vec3 p=mix(aFrom,aTo,k);
+        float tr=sin(3.14159*k);
+        p+=vec3(sin(aRand*40.+uTime),cos(aRand*31.+uTime*.8),sin(aRand*23.))*tr*.9;
+        p+=vec3(sin(uTime*.7+aRand*20.),cos(uTime*.6+aRand*17.),cos(uTime*.5+aRand*9.))*.035;
+        p.y+=sin(p.x*.75+uTime*1.3)*cos(p.z*.9+uTime*.9)*.5*uWave;
+        vec4 wp=modelMatrix*vec4(p,1.);
+        vec2 d=wp.xy-uMouse.xy; float dist=length(d);
+        wp.xy+=normalize(d+1e-4)*max(0.,1.5-dist)*.75;
+        vec4 mv=viewMatrix*wp;
+        gl_Position=projectionMatrix*mv;
+        gl_PointSize=uSize*(.55+aRand*.9)*uPx*(14./-mv.z);
+        vA=.45+.55*aRand; vR=aRand;
+      }`,
+    fragmentShader: `uniform vec3 uColor; varying float vA, vR;
+      void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard;
+        float a=smoothstep(.5,.05,d)*vA; vec3 c=mix(uColor,vec3(1.,.95,.9),step(.86,vR)*.8);
+        gl_FragColor=vec4(c*a,a);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const pts = new THREE.Points(geo, mat); scene.add(pts);
+  camera.position.set(0, 0, 14);
+
+  /* ---- shapes (local space, centred on 0) ---- */
+  function textShape(str) {
+    const c = document.createElement('canvas'), W = 1400, H = 360; c.width = W; c.height = H;
+    const g = c.getContext('2d'); let size = 300;
+    g.font = `700 ${size}px "Space Grotesk", system-ui, sans-serif`;
+    while (g.measureText(str).width > W * .94 && size > 40) { size -= 10; g.font = `700 ${size}px "Space Grotesk", system-ui, sans-serif`; }
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(str, W / 2, H / 2);
+    const data = g.getImageData(0, 0, W, H).data, hits = [];
+    for (let y = 0; y < H; y += 3) for (let x = 0; x < W; x += 3) if (data[(y * W + x) * 4 + 3] > 128) hits.push(x, y);
+    const out = new Float32Array(N * 3), span = narrow() ? 8.2 : 14, sc = span / W;
+    const n = hits.length / 2 || 1;
+    for (let i = 0; i < N; i++) {
+      const j = Math.floor(R() * n) * 2;
+      out[i * 3] = (hits[j] - W / 2) * sc + (R() - .5) * .03;
+      out[i * 3 + 1] = -(hits[j + 1] - H / 2) * sc + (R() - .5) * .03;
+      out[i * 3 + 2] = (R() - .5) * .35;
+    }
+    return out;
+  }
+  function sphere() {
+    const out = new Float32Array(N * 3), r = 3.3, ga = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = ga * i;
+      const j = 1 + (R() - .5) * .04; out.set([Math.cos(th) * rr * r * j, y * r * j, Math.sin(th) * rr * r * j], i * 3); }
+    return out;
+  }
+  function helix() {
+    const out = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const tt = R(), a = tt * Math.PI * 7, y = (tt - .5) * 8.5, kind = R();
+      if (kind < .8) { const s = kind < .4 ? 0 : Math.PI; out.set([Math.cos(a + s) * 1.8 + (R() - .5) * .08, y, Math.sin(a + s) * 1.8 + (R() - .5) * .08], i * 3); }
+      else { const step = Math.round(tt * 40) / 40, aa = step * Math.PI * 7, f = R() * 2 - 1;
+        out.set([Math.cos(aa) * 1.8 * f, (step - .5) * 8.5, Math.sin(aa) * 1.8 * f], i * 3); }
+    }
+    return out;
+  }
+  function cube() {
+    const out = new Float32Array(N * 3), h = 2.4, G = 4;
+    for (let i = 0; i < N; i++) {
+      const face = Math.floor(R() * 6), axis = face >> 1, sign = face & 1 ? 1 : -1;
+      let u = R() * 2 - 1, v = R() * 2 - 1;
+      if (R() < .5) u = Math.round(u * G / 2) / (G / 2); else v = Math.round(v * G / 2) / (G / 2);
+      const p = [0, 0, 0]; p[axis] = sign * h; p[(axis + 1) % 3] = u * h; p[(axis + 2) % 3] = v * h;
+      out.set(p, i * 3);
+    }
+    return out;
+  }
+  function wave() {
+    const out = new Float32Array(N * 3), cols = Math.round(Math.sqrt(N * 2)), rows = Math.ceil(N / cols);
+    for (let i = 0; i < N; i++) { const cx = i % cols, cy = Math.floor(i / cols);
+      out.set([(cx / cols - .5) * 18, -2.2, (cy / rows - .5) * 9 - 1], i * 3); }
+    return out;
+  }
+  const first = () => (brand() || 'Sam').split(/\s+/)[0];
+  const SHAPES = {
+    name: { make: () => textShape(first()), x: 0, y: 1.6, spin: 0 },
+    sphere: { make: sphere, x: 4.2, y: 0, spin: .25 },
+    helix: { make: helix, x: 4.4, y: 0, spin: .35 },
+    cube: { make: cube, x: 4.2, y: 0, spin: .3 },
+    wave: { make: wave, x: 0, y: 0, spin: 0, wave: 1 },
+    hello: { make: () => textShape('hello.'), x: 0, y: 1.2, spin: 0 },
+  };
+  const cache = {};
+  const get = k => cache[k] || (cache[k] = SHAPES[k].make());
+
+  let cur = null, rotY = 0;
+  function morphTo(k, force) {
+    if (k === cur && !force) return;
+    // freeze where every particle is right now, then head for the new shape
+    const p = U.uProg.value;
+    for (let i = 0; i < N; i++) {
+      let e = clamp((p - dly[i] * .35) / .65); e = e * e * (3 - 2 * e);
+      for (let c = 0; c < 3; c++) from[i * 3 + c] = lerp(from[i * 3 + c], to[i * 3 + c], e);
+    }
+    to.set(get(k));
+    geo.attributes.aFrom.needsUpdate = geo.attributes.aTo.needsUpdate = true;
+    U.uProg.value = 0; cur = k; S.kick();
+  }
+  // start scattered, then gather into the name
+  for (let i = 0; i < N; i++) { from[i * 3] = (R() - .5) * 30; from[i * 3 + 1] = (R() - .5) * 18; from[i * 3 + 2] = (R() - .5) * 10; }
+  to.set(from); U.uProg.value = 1;
+  const start = () => morphTo('name', true);
+  (document.fonts && document.fonts.load ? document.fonts.load('700 100px "Space Grotesk"').catch(() => {}) : Promise.resolve()).then(() => setTimeout(start, 150));
+
+  on('brand', () => { delete cache.name; if (cur === 'name') morphTo('name', true); });
+  on('accent', () => { U.uColor.value.copy(accent('#ff5a1f')); S.kick(); });
+  S.onResize(() => { U.uPx.value = renderer.getPixelRatio(); delete cache.name; delete cache.hello; if (cur === 'name' || cur === 'hello') morphTo(cur, true); });
+
+  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), ray = new THREE.Raycaster(), hit = new THREE.Vector3();
+  S.frame(({ t, dt, mouse }) => {
+    // which section is centred on screen?
+    let active = 'name', id = '';
+    for (const s of sections) { const r = s.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) { active = s.dataset.shape; id = s.id; } }
+    if (cur && active !== cur) morphTo(active);
+    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+
+    U.uProg.value = Math.min(1, U.uProg.value + dt / 1.7);
+    U.uTime.value = t;
+    const sh = SHAPES[cur || 'name'];
+    const wide = !narrow();
+    pts.position.x = damp(pts.position.x, wide ? sh.x : 0, 3, dt);
+    pts.position.y = damp(pts.position.y, wide ? sh.y : sh.y + 1.2, 3, dt);
+    U.uWave.value = damp(U.uWave.value, sh.wave || 0, 3, dt);
+    if (sh.spin) rotY += dt * sh.spin; else rotY = damp(rotY, Math.round(rotY / (Math.PI * 2)) * Math.PI * 2, 3, dt);
+    pts.rotation.y = rotY + mouse.x * .15;
+    pts.rotation.x = sh.spin ? -mouse.y * .15 + .15 : -mouse.y * .08;
+    ray.setFromCamera(mouse, camera);
+    if (S.pointer.inside && ray.ray.intersectPlane(plane, hit)) U.uMouse.value.copy(hit); else U.uMouse.value.set(99, 99, 0);
+  });
+}
+</script>
+</body>
+</html>

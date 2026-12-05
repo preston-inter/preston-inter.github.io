@@ -12,7 +12,12 @@
 <link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="icon" href="favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=8">
+<script>/* no WebGL, ?plain, or the 3D fails to load: show the plain reading version */
+(function(){var d=document.documentElement,c;try{c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))d.classList.add('no-3d')}catch(e){d.classList.add('no-3d')}
+if(/[?&]plain\b/.test(location.search))d.classList.add('no-3d');
+var fail=function(){if(document.getElementById('loading'))d.classList.add('no-3d')};
+addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')fail()},true);addEventListener('unhandledrejection',fail);setTimeout(fail,30000)})();</script>
 </head>
 <body>
 <div id="spacer"></div>
@@ -34,9 +39,15 @@
   </div>
 </div>
 
+<a id="startBtn" href="studio/#contact">Start a site</a>
 <button id="listBtn">LIST VIEW</button>
-<div id="list"><div class="in" id="listIn"></div></div>
-<div id="end"><div class="k">The line, so far</div><h2>Still climbing.</h2><p>If you’re hiring, running a program, or want photos or video, here’s where to find me.</p>
+<div id="list"><div class="in" id="listIn">
+  <header class="lhead"><div class="kick">High school student · Builder · Photographer · Future economist</div><h1>Preston Hawkins Kavanagh</h1><p class="lede">I grew up in a small town outside Ottawa and live in Riyadh now. I build software, write about economics and shoot sports, and I’m heading toward international economics and policy.</p></header>
+  <article><h2>What I’ve built</h2><p class="lp"><a href="https://harborformac.com">Harbor</a>, an all-in-one Mac utility I designed and ship. AutoTrade, a paper-first trading engine built in a team. <a href="studio/">PHK Studio</a>, where I design 3D websites. All coded with Claude.</p></article>
+  <article><h2>Find me</h2><p class="lp"><a href="https://instagram.com/preston.inter">Instagram @preston.inter</a> · <a href="https://instagram.com/shotsbyphk">Shots by PHK</a> · <a href="https://github.com/preston-inter">GitHub</a></p></article>
+</div></div>
+<div id="end"><div class="k">The line, so far</div><h2>Still climbing.</h2><p>If you’re hiring, running a program, want photos or video, or want a website like this one, here’s where to find me.</p>
+<a class="startEnd" href="studio/#contact"><span>PHK Studio</span>Start a site with me →</a>
 <div class="links">
   <a href="https://instagram.com/preston.inter" target="_blank" rel="noopener"><span>Instagram</span>@preston.inter</a>
   <a href="https://instagram.com/shotsbyphk" target="_blank" rel="noopener"><span>Shots by PHK</span>@shotsbyphk</a>
@@ -46,6 +57,6 @@
 <div id="case"><div class="sheet" id="caseBody"></div></div>
 <div id="reader"><div class="doc"><button class="x" id="readerX">CLOSE ✕</button><div id="readerBody"></div></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="js/app.js?v=5"></script>
+<script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>

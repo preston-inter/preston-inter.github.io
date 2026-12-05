@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-spec="collection" data-kind="person">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor Haddad</title>
+<meta name="robots" content="noindex">
+<!-- The Collection: a CV portfolio you explore instead of scroll. Someone's life as objects on a museum display
+     table: a framed photo of home, a robot, a lifebuoy, a stack of books. Hover and an object lifts off its plinth;
+     pick it and it floats up to you, turning, with its story beside it. The last two are still under glass: the plan.
+     Below the table, the same CV as a plain list. Objects modelled in Blender (tools/studio/build_collection.py).
+     Written by Claude (Anthropic) for PHK Studio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#d6a03a;--ink:#f3ece0;--paper:#16110d;--card:#f6f0e4;--cink:#221a14;--body:#5a4f45;--mute:#a1907c;--line:rgba(243,236,224,.14)}
+*{box-sizing:border-box}
+html{background:var(--paper);overscroll-behavior-x:none}
+body{margin:0;color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#2a2019;-webkit-user-select:none;user-select:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no-3d .stage{height:auto;min-height:0;background:var(--paper)}
+.no-3d #gl,.no-3d .labels,.no-3d .hint{display:none}
+
+header{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(16px,3vw,40px);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{font:600 24px "Cormorant Garamond";text-decoration:none;letter-spacing:.01em}
+.pillbtn{all:unset;cursor:pointer;font:600 13px Inter;padding:9px 15px;border-radius:99px;border:1px solid rgba(243,236,224,.35);background:rgba(22,17,13,.45);backdrop-filter:blur(6px)}
+.pillbtn:hover{background:rgba(22,17,13,.75)}
+.pillbtn:focus-visible,.label:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.intro{position:absolute;left:0;right:0;top:clamp(74px,11vh,110px);z-index:4;text-align:center;padding:0 20px;transition:opacity .5s,transform .5s;pointer-events:none}
+.intro .tag{font:600 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.intro h1{font:500 clamp(46px,6vw,86px)/.95 "Cormorant Garamond";margin:0 0 10px;letter-spacing:-.01em}
+.intro p{margin:0 auto;max-width:34em;color:rgba(243,236,224,.78)}
+.focus .intro{opacity:0;transform:translateY(-12px)}
+
+.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;font:500 13px Inter;color:rgba(243,236,224,.8);white-space:nowrap;transition:opacity .4s;letter-spacing:.02em}
+.focus .hint{opacity:0}
+
+/* museum labels under each plinth: the buttons */
+.labels{position:absolute;inset:0;z-index:3;pointer-events:none}
+.label{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;border:0;text-align:left;padding:7px 11px 7px 9px;border-radius:3px;display:flex;gap:9px;align-items:baseline;
+  background:var(--card);color:var(--cink);box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap;transform:translate(-50%,0);transition:opacity .3s,transform .25s}
+.label b{font:600 16px "Cormorant Garamond";color:var(--accent)}
+.label span{font:600 12px Inter;letter-spacing:.02em}
+.label.plan{background:rgba(246,240,228,.55);outline:1px dashed var(--cink);outline-offset:-4px}
+.label:hover,.label.hov{transform:translate(-50%,-3px)}
+.label.off{opacity:0;pointer-events:none}
+
+.card{position:absolute;z-index:5;right:clamp(14px,4vw,64px);top:50%;width:min(430px,calc(100% - 28px));max-height:calc(100% - 130px);overflow:auto;
+  background:var(--card);color:var(--cink);border-radius:4px;padding:28px 28px 20px;box-shadow:0 40px 90px rgba(0,0,0,.5);
+  transform:translate(30px,-50%);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);-webkit-user-select:text;user-select:text}
+.focus .card{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.card .top{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;font:600 11px Inter;letter-spacing:.18em;text-transform:uppercase;color:#8c7a66}
+.card .n{font:600 30px/1 "Cormorant Garamond";color:var(--accent);letter-spacing:0}
+.card .st{margin-left:auto;padding:3px 8px;border:1px solid rgba(34,26,20,.2);border-radius:2px;letter-spacing:.12em}
+.card .st.now{background:var(--cink);color:var(--card);border-color:var(--cink)}
+.card .st.next{border-style:dashed}
+.card .obj{font:italic 500 17px "Cormorant Garamond";color:#8c7a66;margin:0 0 14px}
+.card h2{font:600 clamp(28px,2.6vw,36px)/1.05 "Cormorant Garamond";margin:0 0 10px}
+.card p{margin:0 0 14px;color:var(--body)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tags span{font:600 11.5px Inter;padding:4px 9px;border-radius:2px;background:rgba(34,26,20,.07)}
+.more h4{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:#8c7a66;margin:14px 0 6px}
+.more ul{list-style:none;padding:0;margin:6px 0;font-size:14.5px;color:var(--body)}
+.more li{padding:6px 0;border-bottom:1px solid rgba(34,26,20,.1)}
+.more li::before{content:'—';color:var(--accent);margin-right:9px}
+.more li.row{display:flex;gap:12px}.more li.row::before{content:none}
+.more li.row span:first-child{flex:none;width:70px;font-weight:600;color:#8c7a66}
+.nav{display:flex;gap:8px;margin-top:16px}
+.nav button{all:unset;cursor:pointer;font:600 13px Inter;padding:10px 14px;border-radius:2px;border:1px solid rgba(34,26,20,.2)}
+.nav button.p{background:var(--cink);color:var(--card);border-color:var(--cink);margin-left:auto}
+.nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.classic{max-width:900px;margin:0 auto;padding:100px 22px 40px}
+.classic>h2{font:500 clamp(38px,4.4vw,58px)/1 "Cormorant Garamond";margin:0 0 8px}
+.classic>p{color:var(--mute);margin:0 0 36px}
+.entry{display:grid;grid-template-columns:160px 1fr;gap:22px;padding:28px 0;border-top:1px solid var(--line)}
+.entry .k{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:8px}
+.entry .k em{display:block;font-style:normal;color:var(--accent);margin-top:4px}
+.entry h3{font:600 28px/1.1 "Cormorant Garamond";margin:0 0 6px}
+.entry p{margin:0 0 10px;color:rgba(243,236,224,.75)}
+.entry .tags span{background:rgba(243,236,224,.08)}
+.entry .more ul{color:rgba(243,236,224,.7)}.entry .more li{border-color:var(--line)}
+.contact{max-width:900px;margin:0 auto;padding:70px 22px 120px}
+.contact h2{font:500 clamp(44px,5.4vw,72px)/1 "Cormorant Garamond";margin:0 0 12px}
+.contact p{color:rgba(243,236,224,.75);margin:0 0 26px;max-width:32em}
+.btn{display:inline-block;font:600 14px Inter;text-decoration:none;padding:13px 20px;border-radius:2px;border:1px solid var(--line);margin:0 6px 8px 0}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#16110d}
+footer{display:flex;justify-content:space-between;padding:24px 22px 90px;max-width:900px;margin:0 auto;color:var(--mute);font-size:13px}
+
+@media (max-width:760px){
+  .card{right:10px;left:10px;width:auto;top:auto;bottom:10px;max-height:56%;transform:translate(0,30px)}
+  .focus .card{transform:none}
+  .label{padding:5px 8px}.label span{display:none}
+  .entry{grid-template-columns:1fr;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){.card,.intro{transition:none}}
+</style>
+</head>
+<body>
+<section class="stage" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <header>
+    <a class="logo" href="#top" data-brand>Noor Haddad</a>
+    <a class="pillbtn" href="#classic">☰ List view</a>
+  </header>
+  <div class="intro">
+    <div class="tag" data-t="tag"></div>
+    <h1 data-brand>Noor Haddad</h1>
+    <p data-t="lead"></p>
+  </div>
+  <div class="labels" id="labels"></div>
+  <div class="hint">Pick an object to take a closer look · ← → to browse</div>
+  <article class="card" id="card" aria-live="polite">
+    <div class="top"><span class="n" id="cN">1</span><span id="cK"></span><span class="st" id="cS"></span></div>
+    <p class="obj" id="cO"></p>
+    <h2 id="cH"></h2><p id="cP"></p><div class="tags" id="cG"></div><div class="more" id="cD"></div>
+    <div class="nav"><button type="button" id="back">Put it back</button><button type="button" class="p" id="next">Next object →</button></div>
+  </article>
+</section>
+
+<section class="classic" id="classic">
+  <h2>The catalogue</h2>
+  <p>Everything on the table, as a plain list.</p>
+  <div id="list"></div>
+</section>
+<section class="contact" id="contact">
+  <h2 data-t="contact"></h2>
+  <p data-t="contactp"></p>
+  <a class="btn p" href="#contact">hello@yourname.com</a><a class="btn" href="#contact">Résumé (PDF) ↓</a><a class="btn" href="#contact">LinkedIn ↗</a>
+</section>
+<footer><span>© <span data-brand>Noor Haddad</span></span><span>Built with PHK Studio</span></footer>
+
+<script>
+(() => {
+  const list = document.getElementById('list'), lab = document.getElementById('labels');
+  const st = i => i < 5 ? 'done' : i === 5 ? 'now' : 'next', name = { done: 'Done', now: 'Now', next: 'Next' };
+  for (let i = 1; i <= 8; i++) {
+    const s = st(i - 1);
+    list.insertAdjacentHTML('beforeend', `<article class="entry" id="e${i}" data-s="${s}"><div class="k"><span data-t="s${i}k"></span><em>${name[s]}</em></div>
+      <div><h3 data-t="s${i}h"></h3><p data-t="s${i}p"></p><div class="tags" data-t="s${i}g"></div><div class="more" data-t="s${i}d"></div></div></article>`);
+    lab.insertAdjacentHTML('beforeend', `<button type="button" class="label ${s === 'next' ? 'plan' : ''}" data-i="${i - 1}"><b>${['I','II','III','IV','V','VI','VII','VIII'][i - 1]}</b><span data-t="s${i}n"></span></button>`);
+  }
+})();
+</script>
+<script src="../cv-themes.js"></script>
+<script>window.PHK_THEMES = PHK_CV('Noor Haddad', ['#d6a03a', '#4fb38a', '#d0605a']);
+  // this design's own opening line for each version, and which object stands for each part of the story (draft copy)
+  const objs = {
+    highschool: [['frame', 'A photo of home'], ['robot', 'The team robot, version two'], ['lifebuoy', 'A lifebuoy from the city pool'], ['books', 'The tutoring workbooks'],
+      ['knight', 'A knight from the club set'], ['envelope', 'An application, sealed'], ['gear', 'A gear, for engineering'], ['bridge', 'A bridge, someday']],
+    student: [['frame', 'A photo of home'], ['gradcap', 'A graduation cap, nearly'], ['bus', 'A model of a city bus'], ['books', 'Twenty years of data, bound'],
+      ['mic', 'The debate microphone'], ['envelope', 'A cover letter, sealed'], ['briefcase', 'A first briefcase'], ['bridge', 'A bridge, for the city']],
+    pro: [['frame', 'A photo of home'], ['gradcap', 'An engineering cap'], ['pin', 'A pin from the routing map'], ['card', 'A payments card'],
+      ['blocks', 'Platform building blocks'], ['envelope', 'A letter, ready to send'], ['briefcase', 'A briefcase, for the next role'], ['key', 'The key to something of my own']],
+  };
+  const lead = { highschool: "I'm Noor. My story so far, one object at a time. The two under glass haven't happened yet.",
+    student: "I'm Noor. Here's what I'd put in a museum of my life so far, and two things I'm still working towards.",
+    pro: "I'm Noor. Ten years of work, as a collection you can pick up and turn over." };
+  for (const id in PHK_THEMES) { const t = PHK_THEMES[id]; t.text.lead = lead[id]; t.objects = objs[id]; }
+  for (const t of Object.values(PHK_THEMES)) t.text.s8d = t.text.s8d.replace('The dashed line is the plan', 'Still the plan');   // no dashed line in this design</script>
+<script src="../spec-kit.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="collection.js?v=7"></script>
+</body>
+</html>

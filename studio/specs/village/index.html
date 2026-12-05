@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-spec="village" data-kind="person">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sam Rivera</title>
+<meta name="robots" content="noindex">
+<!-- The Village: a CV portfolio you explore instead of scroll. An island village from above; every building is a part
+     of someone's story. Pick one and a little figure walks there and its story opens. The houses you've lived
+     through are lit; the next one is still in scaffolding; the goal is an island out at sea. Below the village, the
+     same CV as a plain list. Village modelled in Blender (tools/studio/build_village.py).
+     Written by Claude (Anthropic) for PHK Studio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#ff8a3d;--ink:#20242c;--paper:#fbf6ec;--body:#4a505c;--mute:#868c98;--line:rgba(32,36,44,.12);--night:#0d1424}
+*{box-sizing:border-box}
+html{background:var(--paper);overscroll-behavior-x:none}
+body{margin:0;color:var(--ink);font:400 17px/1.55 "Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+/* the village */
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#9cc6dd;-webkit-user-select:none;user-select:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no-3d .stage{height:auto;min-height:0;background:var(--paper)}
+.no-3d #gl,.no-3d .labels,.no-3d .hint,.no-3d .toggles{display:none}
+
+header{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,3vw,36px);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{font:700 22px "Fraunces";text-decoration:none;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.night .logo{color:#fff}
+.toggles{display:flex;gap:8px}
+.pillbtn{all:unset;cursor:pointer;font:800 13px "Nunito Sans";padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.88);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.12);display:flex;gap:7px;align-items:center}
+.pillbtn:hover{background:#fff}
+.pillbtn:focus-visible,.label:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.intro{position:absolute;left:clamp(16px,4vw,56px);top:clamp(80px,14vh,130px);z-index:4;max-width:min(460px,80vw);transition:opacity .5s,transform .5s}
+.intro .tag{display:inline-block;font:800 12px "Nunito Sans";letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;padding:5px 10px;border-radius:99px;margin-bottom:14px}
+.intro h1{font:700 clamp(44px,6.2vw,84px)/.95 "Fraunces";letter-spacing:-.02em;margin:0 0 14px;color:#fff;text-shadow:0 2px 30px rgba(10,20,40,.35)}
+.intro p{font-size:18px;margin:0;color:#fff;text-shadow:0 1px 14px rgba(10,20,40,.5);font-weight:600}
+.lit{margin-top:16px;display:inline-flex;gap:8px;align-items:center;font:800 13px "Nunito Sans";color:#fff;background:rgba(13,20,36,.55);padding:7px 12px;border-radius:99px;backdrop-filter:blur(6px)}
+.lit i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffc46b;box-shadow:0 0 10px #ffb347}
+.focus .intro{opacity:0;transform:translateY(-10px);pointer-events:none}
+
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;font:800 13px "Nunito Sans";color:#fff;background:rgba(13,20,36,.55);padding:9px 16px;border-radius:99px;backdrop-filter:blur(6px);white-space:nowrap;transition:opacity .4s}
+.focus .hint{opacity:0}
+
+/* a name tag over every building; they are the buttons */
+.labels{position:absolute;inset:0;z-index:3;pointer-events:none}
+.label{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;border:0;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 6px;border-radius:99px;
+  background:#fff;color:var(--ink);font:800 13px "Nunito Sans";box-shadow:0 6px 20px rgba(10,20,40,.18);white-space:nowrap;transform:translate(-50%,-100%);transition:opacity .3s,background .2s}
+.label b{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px}
+.label.plan{background:rgba(255,255,255,.75);border:2px dashed var(--accent)}
+.label.plan b{background:transparent;color:var(--accent);border:2px dashed var(--accent)}
+.label::after{content:'';position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);z-index:-1}
+.label.plan::after{display:none}
+.label:hover{background:var(--paper)}
+.label.off{opacity:0;pointer-events:none}
+
+/* the story card */
+.card{position:absolute;z-index:5;right:clamp(14px,3vw,40px);top:50%;width:min(420px,calc(100% - 28px));max-height:calc(100% - 120px);overflow:auto;
+  background:var(--paper);border-radius:22px;padding:24px 24px 18px;box-shadow:0 30px 80px rgba(10,20,40,.3);
+  transform:translate(30px,-50%);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);-webkit-user-select:text;user-select:text}
+.focus .card{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.card .top{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:800 12px "Nunito Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.card .n{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;letter-spacing:0}
+.card .st{margin-left:auto;padding:4px 9px;border-radius:99px;border:1.5px solid var(--line)}
+.card .st.now{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card .st.next{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.card h2{font:700 clamp(26px,2.4vw,32px)/1.1 "Fraunces";margin:0 0 10px}
+.card p{margin:0 0 14px;color:var(--body)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tags span{font:800 12px "Nunito Sans";padding:4px 10px;border-radius:99px;background:rgba(32,36,44,.06)}
+.more h4{font:800 12px "Nunito Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+.more ul{list-style:none;padding:0;margin:6px 0;font-size:15px;color:var(--body)}
+.more li{padding:6px 0;border-bottom:1px solid var(--line)}
+.more li::before{content:'●';color:var(--accent);font-size:9px;margin-right:9px;vertical-align:2px}
+.more li.row{display:flex;gap:12px}.more li.row::before{content:none}
+.more li.row span:first-child{flex:none;width:70px;font-weight:800;color:var(--mute)}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav button{all:unset;cursor:pointer;font:800 14px "Nunito Sans";padding:10px 14px;border-radius:99px;border:1.5px solid var(--line)}
+.nav button.p{background:var(--ink);color:#fff;border-color:var(--ink);margin-left:auto}
+.nav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* the classic CV below */
+.classic{max-width:880px;margin:0 auto;padding:90px 20px 40px}
+.classic>h2{font:700 clamp(34px,4vw,52px)/1 "Fraunces";margin:0 0 8px}
+.classic>p{color:var(--body);margin:0 0 36px}
+.entry{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.entry .k{font:800 12px "Nunito Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:6px}
+.entry .k em{display:block;font-style:normal;color:var(--accent);margin-top:4px}
+.entry h3{font:700 24px/1.15 "Fraunces";margin:0 0 6px}
+.entry p{margin:0 0 10px;color:var(--body)}
+.contact{max-width:880px;margin:0 auto;padding:60px 20px 120px;text-align:left}
+.contact h2{font:700 clamp(40px,5vw,64px)/1 "Fraunces";margin:0 0 12px}
+.contact p{color:var(--body);margin:0 0 24px;max-width:32em}
+.btn{display:inline-block;font:800 15px "Nunito Sans";text-decoration:none;padding:13px 20px;border-radius:99px;border:1.5px solid var(--line);margin:0 6px 8px 0}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+footer{display:flex;justify-content:space-between;padding:24px 20px 90px;max-width:880px;margin:0 auto;color:var(--mute);font-size:14px}
+
+@media (max-width:760px){
+  .card{right:10px;left:10px;width:auto;top:auto;bottom:10px;max-height:58%;transform:translate(0,30px)}
+  .focus .card{transform:none}
+  .label{font-size:11.5px;padding:4px 9px 4px 4px}.label b{width:19px;height:19px;font-size:11px}
+  .label span{display:none}
+  .entry{grid-template-columns:1fr;gap:6px}
+  .hint{bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){.card,.intro{transition:none}}
+</style>
+</head>
+<body>
+<section class="stage" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <header>
+    <a class="logo" href="#top" data-brand>Sam Rivera</a>
+    <div class="toggles"><button class="pillbtn" id="dn" type="button" aria-pressed="true">☾ Night</button><a class="pillbtn" href="#classic">☰ List view</a></div>
+  </header>
+  <div class="intro">
+    <div class="tag" data-t="tag"></div>
+    <h1 data-brand>Sam Rivera</h1>
+    <p data-t="lead"></p>
+    <div class="lit"><i></i><span id="litCount">6 of 8 houses lit</span></div>
+  </div>
+  <div class="labels" id="labels"></div>
+  <div class="hint">Pick a house to visit it</div>
+  <article class="card" id="card" aria-live="polite">
+    <div class="top"><span class="n" id="cN">1</span><span id="cK"></span><span class="st" id="cS"></span></div>
+    <h2 id="cH"></h2><p id="cP"></p><div class="tags" id="cG"></div><div class="more" id="cD"></div>
+    <div class="nav"><button type="button" id="back">← Back to the map</button><button type="button" class="p" id="next">Next house →</button></div>
+  </article>
+</section>
+
+<section class="classic" id="classic">
+  <h2>The classic version</h2>
+  <p>Everything in the village, as a plain list.</p>
+  <div id="list"></div>
+</section>
+<section class="contact" id="contact">
+  <h2 data-t="contact"></h2>
+  <p data-t="contactp"></p>
+  <a class="btn p" href="#contact">hello@yourname.com</a><a class="btn" href="#contact">Résumé (PDF) ↓</a><a class="btn" href="#contact">LinkedIn ↗</a>
+</section>
+<footer><span>© <span data-brand>Sam Rivera</span></span><span>Built with PHK Studio</span></footer>
+
+<script>
+/* the eight stops, as the plain list (the source of the cards too); 0-4 done, 5 now, 6-7 the plan */
+(() => {
+  const list = document.getElementById('list'), lab = document.getElementById('labels');
+  const st = i => i < 5 ? 'done' : i === 5 ? 'now' : 'next', name = { done: 'Done', now: 'Now', next: 'Next' };
+  for (let i = 1; i <= 8; i++) {
+    const s = st(i - 1);
+    list.insertAdjacentHTML('beforeend', `<article class="entry" id="e${i}" data-s="${s}"><div class="k"><span data-t="s${i}k"></span><em>${name[s]}</em></div>
+      <div><h3 data-t="s${i}h"></h3><p data-t="s${i}p"></p><div class="tags" data-t="s${i}g"></div><div class="more" data-t="s${i}d"></div></div></article>`);
+    lab.insertAdjacentHTML('beforeend', `<button type="button" class="label ${s === 'next' ? 'plan' : ''}" data-i="${i - 1}"><b>${i}</b><span data-t="s${i}n"></span></button>`);
+  }
+})();
+</script>
+<script src="../cv-themes.js"></script>
+<script>window.PHK_THEMES = PHK_CV('Sam Rivera', ['#ff8a3d', '#2fb67c', '#e0457b']);
+  // this design's own opening line for each version (draft copy)
+  Object.assign(PHK_THEMES.highschool.text, { lead: "I'm Sam. Every house here is a part of my story so far. The dark ones are still to come." });
+  Object.assign(PHK_THEMES.student.text, { lead: "I'm Sam. Walk around my village: every house is somewhere I've been, or somewhere I'm headed." });
+  Object.assign(PHK_THEMES.pro.text, { lead: "I'm Sam. Ten years of work, as a village you can walk through." });
+  for (const t of Object.values(PHK_THEMES)) t.text.s8d = t.text.s8d.replace('The dashed line is the plan', 'Still the plan');   // no dashed line in this design</script>
+<script src="../spec-kit.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="village.js?v=7"></script>
+</body>
+</html>

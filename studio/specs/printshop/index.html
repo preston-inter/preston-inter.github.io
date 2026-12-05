@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-spec="printshop" data-kind="artist or print shop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juniper Hale · Riso prints</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#ff48b0;--bg:#f3eee3;--ink:#1d1a17;--mute:#7a7268;--line:rgba(29,26,23,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 30px;gap:20px}
+.logo{font:800 22px "Fraunces",serif;letter-spacing:-.02em;text-decoration:none}
+.logo small{font:500 12px "Work Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-left:10px}
+.view{display:flex;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:4px}
+.view button{all:unset;cursor:pointer;padding:7px 16px;border-radius:99px;font:600 13px "Work Sans";transition:background .2s,color .2s}
+.view button.on{background:var(--ink);color:var(--bg)}
+.cart{all:unset;cursor:pointer;font:600 13px "Work Sans";border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:rgba(255,255,255,.7)}
+.cart b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;margin-left:6px;padding:0 5px;transition:transform .25s}
+.cart b.pop{transform:scale(1.35)}
+
+/* gallery: the 3D wall */
+.wall{position:relative;height:100vh;min-height:560px}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;left:30px;bottom:30px;z-index:2;max-width:560px;pointer-events:none;transition:opacity .4s}
+.cap h1{font:600 clamp(26px,2.8vw,40px)/1.05 "Fraunces",serif;letter-spacing:-.025em;margin:0 0 12px}
+.cap h1 em{font-style:italic;color:var(--accent)}
+.cap p{margin:0;color:#4b453e}
+.tip{position:absolute;right:30px;bottom:34px;z-index:2;font:500 12px "Work Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--mute);pointer-events:none;transition:opacity .4s}
+.label{position:fixed;z-index:15;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px "Work Sans";padding:6px 10px;border-radius:6px;opacity:0;transform:translate(-50%,-140%);transition:opacity .15s;white-space:nowrap}
+.label b{font-weight:600}
+.focus .cap,.focus .tip{opacity:0}
+
+/* the detail card for one print */
+.card{position:fixed;right:30px;top:50%;width:min(360px,calc(100vw - 40px));transform:translate(30px,-50%);opacity:0;pointer-events:none;z-index:16;
+  background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 30px 60px -30px rgba(29,26,23,.35);transition:opacity .35s,transform .35s}
+.card.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.card .x{all:unset;cursor:pointer;position:absolute;right:16px;top:14px;font-size:18px;color:var(--mute)}
+.card .no{font:500 12px "Work Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.card h2{font:600 34px/1.05 "Fraunces",serif;letter-spacing:-.02em;margin:8px 0 6px}
+.card .meta{color:var(--mute);font-size:14px;margin-bottom:18px}
+.card .sizes{display:flex;gap:8px;margin-bottom:16px}
+.card .sizes button{all:unset;cursor:pointer;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.card .sizes button b{display:block;font:600 18px "Fraunces",serif}
+.card .sizes button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card .left{font-size:14px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card .left i{flex:1;height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.card .left i::after{content:"";position:absolute;inset:0;width:var(--f,50%);background:var(--accent)}
+.add{all:unset;cursor:pointer;display:block;text-align:center;background:var(--ink);color:var(--bg);border-radius:99px;padding:14px;font-weight:600;transition:transform .2s}
+.add:hover{transform:translateY(-2px)}
+.card .nav2{display:flex;justify-content:space-between;margin-top:16px;font-size:14px}
+.card .nav2 button{all:unset;cursor:pointer;color:var(--mute)}.card .nav2 button:hover{color:var(--ink)}
+
+/* list: the same prints as a plain table */
+.list{display:none;padding:110px 30px 40px;max-width:1180px;margin:0 auto}
+.list-on .wall{display:none}.list-on .list{display:block}
+.list h1{font:600 clamp(34px,4.4vw,60px)/1 "Fraunces",serif;letter-spacing:-.025em;margin:0 0 30px}
+.row{display:grid;grid-template-columns:84px 1.6fr .7fr .9fr 1fr 110px;gap:20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row img{width:84px;height:84px;object-fit:cover;border-radius:4px;background:#e8e1d3}
+.row h3{margin:0;font:600 22px "Fraunces",serif;letter-spacing:-.015em}
+.row span{color:var(--mute);font-size:14px}
+.row .pr{font:600 18px "Fraunces",serif;color:var(--ink)}
+.row .add{padding:10px;font-size:14px}
+.row.head{font:500 12px "Work Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border-top:0;padding-bottom:8px}
+
+.about{max-width:1180px;margin:0 auto;padding:90px 30px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.about h2{font:600 clamp(30px,3.6vw,48px)/1.05 "Fraunces",serif;letter-spacing:-.02em;margin:0}
+.about p{margin:0 0 16px;color:#4b453e;font-size:18px}
+.info{max-width:1180px;margin:0 auto 90px;padding:0 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.info div{border-top:2px solid var(--ink);padding-top:16px}
+.info b{display:block;font:600 20px "Fraunces",serif;margin-bottom:6px}
+.info span{color:#4b453e;font-size:15px}
+footer{max-width:1180px;margin:0 auto;padding:26px 30px 110px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute);font-size:14px;flex-wrap:wrap;gap:10px}
+
+.no-3d .wall{display:none}.no-3d .list{display:block}.no-3d .view{display:none}
+
+@media (max-width:760px){
+  nav{padding:14px 16px}.logo{font-size:18px}.logo small{display:none}
+  .cap{left:18px;right:18px;bottom:26px}.tip{display:none}
+  .card{right:10px;left:10px;width:auto;top:auto;bottom:10px;transform:translateY(30px)}.card.on{transform:none}
+  .list{padding:90px 16px 30px}
+  .row{grid-template-columns:64px 1fr auto;gap:12px}.row img{width:64px;height:64px}.row>span:not(.pr),.row.head{display:none}.row .add{grid-column:2/4}
+  .about{grid-template-columns:1fr;gap:20px;padding:60px 16px}.info{grid-template-columns:1fr;padding:0 16px}
+  footer{padding:26px 16px 110px}
+}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#"><span data-brand>Juniper Hale</span><small>Riso prints</small></a>
+  <div class="view" role="tablist"><button type="button" class="on" data-v="gallery">Gallery</button><button type="button" data-v="list">List</button></div>
+  <button class="cart" type="button">Cart<b id="n">0</b></button></nav>
+
+<section class="wall" id="wall">
+  <canvas id="gl" aria-label="A wall of framed prints. Click one to see it up close."></canvas>
+  <div class="cap"><h1>Prints made in small runs, <em>by hand</em>, in my kitchen.</h1><p>Two-colour risograph prints on heavy recycled paper. When an edition sells out, it's gone.</p></div>
+  <div class="tip">Click a print to look closer</div>
+</section>
+<div class="label" id="label"></div>
+
+<aside class="card" id="card" aria-live="polite">
+  <button class="x" type="button" aria-label="Close">✕</button>
+  <div class="no" id="cNo"></div><h2 id="cT"></h2><div class="meta" id="cM"></div>
+  <div class="sizes" id="cS"></div>
+  <div class="left"><span id="cL"></span><i id="cBar"></i></div>
+  <button class="add" type="button" id="cAdd">Add to cart</button>
+  <div class="nav2"><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></div>
+</aside>
+
+<section class="list" id="list"><h1>All prints</h1>
+  <div class="row head"><span></span><span>Print</span><span>Year</span><span>Sizes</span><span>Edition</span><span></span></div>
+  <div id="rows"></div></section>
+
+<section class="about">
+  <h2>Hi, I'm <span data-brand>Juniper Hale</span>. I print with a secondhand riso called Gus.</h2>
+  <div><p>Each print is two or three layers of soy ink, one pass of the drum per colour, so no two are quite the same. Look closely and you'll find the places where the colours don't line up. I leave those in.</p>
+    <p>Most editions are 50. A few are 25 because I ran out of the pink.</p></div>
+</section>
+<div class="info">
+  <div><b>Ships in 3 days</b><span>Rolled in a tube, or flat between card for A4.</span></div>
+  <div><b>Free over $80</b><span>Anywhere in Canada. $9 flat to the US.</span></div>
+  <div><b>Frames, not included</b><span>The frames on the wall are just to show the size.</span></div>
+</div>
+<footer><span>© <span data-brand>Juniper Hale</span> · Halifax</span><span>Instagram · Newsletter · Wholesale</span></footer>
+
+<script src="../spec-kit.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import { THREE, stage, on, clamp, lerp, damp, narrow, thumb, rng, reduced } from '../spec-3d.js';
+
+const $ = s => document.querySelector(s);
+const PAPER = '#f4efe4', INK = { pink: '#ff48b0', blue: '#0078bf', yellow: '#ffe800', teal: '#00838a', orange: '#ff6c2f', green: '#00a95c' };
+const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || INK.pink;
+
+/* ---- the prints: drawn in code like two- and three-colour riso layers ---- */
+const PRINTS = [
+  { t: 'Low tide, 6am', y: 2026, w: 1.0, h: 1.3, x: -3.1, yy: .35, fr: 'oak', left: 12, of: 50, sizes: [['A4', 40], ['A3', 65]], art: lowTide },
+  { t: 'Night bus', y: 2025, w: 1.0, h: .75, x: -3.1, yy: -.85, fr: 'black', left: 31, of: 50, sizes: [['A4', 40], ['A3', 65]], art: nightBus },
+  { t: 'The long field', y: 2026, w: 1.2, h: 1.6, x: -1.75, yy: 0, fr: 'white', left: 4, of: 25, sizes: [['A3', 65], ['A2', 110]], art: longField },
+  { t: 'Two pears', y: 2024, w: .8, h: .8, x: -.25, yy: .75, fr: 'black', left: 19, of: 50, sizes: [['20cm', 30], ['30cm', 45]], art: pears },
+  { t: 'Fern study', y: 2025, w: .8, h: 1.0, x: -.25, yy: -.4, fr: 'oak', left: 40, of: 50, sizes: [['A4', 40], ['A3', 65]], art: fern },
+  { t: 'Heat', y: 2026, w: 1.4, h: 1.0, x: 1.2, yy: .45, fr: 'white', left: 9, of: 50, sizes: [['A3', 65], ['A2', 110]], art: heat },
+  { t: 'Harbour lights', y: 2025, w: .7, h: .9, x: .9, yy: -.75, fr: 'black', left: 22, of: 50, sizes: [['A5', 25], ['A4', 40]], art: harbour },
+  { t: 'Ridge line', y: 2026, w: .9, h: 1.2, x: 2.75, yy: 0, fr: 'oak', left: 0, of: 50, sizes: [['A4', 40], ['A3', 65]], art: ridge },
+];
+const FRAME_W = .045, MAT = .09;
+
+function sheet(w, h, seed) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), R = rng(seed);
+  g.fillStyle = PAPER; g.fillRect(0, 0, w, h);
+  g.globalCompositeOperation = 'multiply';
+  // each ink layer gets its own small misregistration, like a real drum pass
+  const layer = (col, fn) => { g.save(); g.translate((R() - .5) * w * .012, (R() - .5) * h * .012); g.fillStyle = g.strokeStyle = col; g.globalAlpha = .9; fn(); g.restore(); };
+  return { c, g, R, layer, w, h };
+}
+function grain(s) {
+  const { g, R, w, h } = s; g.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < w * h * .02; i++) { g.fillStyle = R() < .5 ? 'rgba(244,239,228,.55)' : 'rgba(29,26,23,.06)'; g.fillRect(R() * w, R() * h, 1.2, 1.2); }
+  return s.c;
+}
+const circ = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+function lowTide(W, H) { const s = sheet(W, H, 1), { g, w, h } = s;
+  s.layer(INK.yellow, () => circ(g, w * .62, h * .32, w * .2));
+  s.layer(INK.blue, () => { for (let i = 0; i < 14; i++) { const y = h * .5 + i * h * .035; g.fillRect(w * .08, y, w * .84, h * (.006 + i * .0016)); } });
+  s.layer(accent(), () => g.fillRect(w * .08, h * .08, w * .84, h * .42));
+  return grain(s); }
+function nightBus(W, H) { const s = sheet(W, H, 2), { g, w, h } = s;
+  s.layer(INK.blue, () => g.fillRect(0, 0, w, h));
+  s.layer(INK.yellow, () => { for (let i = 0; i < 7; i++) if (i !== 3) g.fillRect(w * (.08 + i * .125), h * .3, w * .09, h * .22); });
+  s.layer(accent(), () => { g.fillRect(w * .05, h * .62, w * .9, h * .04); circ(g, w * .22, h * .74, h * .08); circ(g, w * .78, h * .74, h * .08); });
+  return grain(s); }
+function longField(W, H) { const s = sheet(W, H, 3), { g, w, h, R } = s;
+  const hill = (col, y0, amp, f, ph) => s.layer(col, () => { g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 4) g.lineTo(x, h * y0 + Math.sin(x / w * f + ph) * h * amp); g.lineTo(w, h); g.fill(); });
+  s.layer(INK.yellow, () => circ(g, w * .3, h * .22, w * .14));
+  hill(INK.teal, .45, .04, 5, 1); hill(accent(), .6, .05, 4, 2); hill(INK.yellow, .76, .03, 7, 0); hill(INK.teal, .88, .02, 9, 3);
+  return grain(s); }
+function pears(W, H) { const s = sheet(W, H, 4), { g, w, h } = s;
+  s.layer(INK.blue, () => { g.beginPath(); g.ellipse(w * .5, h * .84, w * .42, h * .06, 0, 0, 7); g.fill(); });
+  [[.36, INK.yellow], [.64, INK.green]].forEach(([x, col]) => s.layer(col, () => { circ(g, w * x, h * .64, w * .17); circ(g, w * x, h * .43, w * .1); g.fillRect(w * x - 2, h * .26, 5, h * .08); }));
+  s.layer(accent(), () => circ(g, w * .64, h * .62, w * .08));
+  return grain(s); }
+function fern(W, H) { const s = sheet(W, H, 5), { g, w, h } = s;
+  s.layer(INK.teal, () => { for (let i = 0; i < 18; i++) { const t = i / 18, y = h * (.12 + t * .76), x = w * .5 + Math.sin(t * 3) * w * .06, L = w * (.32 - t * .14);
+    [-1, 1].forEach(sg => { g.save(); g.translate(x, y); g.rotate(sg * (.9 - t * .3)); g.beginPath(); g.ellipse(0, -L / 2, L * .14, L / 2, 0, 0, 7); g.fill(); g.restore(); }); } });
+  s.layer(INK.orange, () => g.fillRect(w * .1, h * .1, w * .8, h * .8 * .0 + h * .02));
+  s.layer(accent(), () => circ(g, w * .78, h * .2, w * .07));
+  return grain(s); }
+function heat(W, H) { const s = sheet(W, H, 6), { g, w, h } = s;
+  s.layer(INK.orange, () => circ(g, w * .42, h * .55, h * .38));
+  s.layer(accent(), () => circ(g, w * .6, h * .45, h * .3));
+  s.layer(INK.yellow, () => { for (let y = 0; y < h; y += 14) for (let x = 0; x < w; x += 14) circ(g, x, y, 4.2 * (1 - y / h)); });
+  return grain(s); }
+function harbour(W, H) { const s = sheet(W, H, 7), { g, w, h, R } = s;
+  s.layer(INK.blue, () => g.fillRect(0, 0, w, h));
+  s.layer(INK.yellow, () => { for (let i = 0; i < 9; i++) { const x = w * (.1 + i * .1), y = h * (.38 + (i % 3) * .02); circ(g, x, y, w * .018);
+    for (let k = 0; k < 7; k++) g.fillRect(x - w * .02 + R() * w * .01, h * .55 + k * h * .05, w * .03, h * .012); } });
+  s.layer(accent(), () => g.fillRect(0, h * .5, w, h * .012));
+  return grain(s); }
+function ridge(W, H) { const s = sheet(W, H, 8), { g, w, h } = s;
+  s.layer(accent(), () => circ(g, w * .5, h * .38, w * .22));
+  const tri = (col, cx, y0, ww) => s.layer(col, () => { g.beginPath(); g.moveTo(cx - ww, h); g.lineTo(cx, h * y0); g.lineTo(cx + ww, h); g.fill(); });
+  tri(INK.blue, w * .3, .42, w * .5); tri(INK.teal, w * .72, .5, w * .45); tri(INK.blue, w * .5, .68, w * .6);
+  return grain(s); }
+
+const art = PRINTS.map(p => {
+  const aw = p.w - 2 * (FRAME_W + MAT), ah = p.h - 2 * (FRAME_W + MAT), k = thumb ? 300 : 700;
+  return p.art(Math.round(k * aw / Math.max(aw, ah)), Math.round(k * ah / Math.max(aw, ah)));
+});
+
+/* ---- cart, card and list (plain DOM) ---- */
+let cartN = 0;
+const bump = () => { const b = $('#n'); b.textContent = ++cartN; b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 220); };
+const money = n => '$' + n;
+$('#rows').innerHTML = PRINTS.map((p, i) => `<div class="row"><img alt="" data-i="${i}"><h3>${p.t}</h3><span>${p.y}</span>
+  <span>${p.sizes.map(s => s[0]).join(' · ')}</span><span>${p.left ? `${p.left} of ${p.of} left` : 'Sold out'}</span>
+  <button class="add" type="button" ${p.left ? '' : 'disabled style="opacity:.35;cursor:default"'}>${p.left ? 'From ' + money(p.sizes[0][1]) : 'Sold out'}</button></div>`).join('');
+document.querySelectorAll('#rows img').forEach(im => im.src = art[+im.dataset.i].toDataURL('image/jpeg', .8));
+document.querySelectorAll('#rows .add').forEach(b => b.onclick = () => !b.disabled && bump());
+
+document.querySelectorAll('.view button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.view button').forEach(x => x.classList.toggle('on', x === b));
+  document.body.classList.toggle('list-on', b.dataset.v === 'list'); close(); scrollTo(0, 0);
+});
+
+let sel = -1, size = 0;
+function open(i) {
+  sel = i; size = 0; const p = PRINTS[i];
+  $('#cNo').textContent = `No. ${String(i + 1).padStart(2, '0')} · ${p.y}`; $('#cT').textContent = p.t;
+  $('#cM').textContent = `Riso print · ${p.of === 25 ? 'three' : 'two'} colours · edition of ${p.of}`;
+  $('#cS').innerHTML = p.sizes.map((s, k) => `<button type="button" class="${k ? '' : 'on'}" data-k="${k}">${s[0]}<b>${money(s[1])}</b></button>`).join('');
+  $('#cS').querySelectorAll('button').forEach(b => b.onclick = () => { size = +b.dataset.k; $('#cS').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+  $('#cL').textContent = p.left ? `${p.left} of ${p.of} left` : 'Sold out';
+  $('#cBar').style.setProperty('--f', (p.left / p.of * 100) + '%');
+  $('#cAdd').textContent = p.left ? 'Add to cart' : 'Sold out · join the waitlist';
+  $('#card').classList.add('on'); document.body.classList.add('focus');
+}
+function close() { sel = -1; $('#card').classList.remove('on'); document.body.classList.remove('focus'); }
+$('#card .x').onclick = close;
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (sel >= 0 && e.key === 'ArrowRight') open((sel + 1) % PRINTS.length); if (sel >= 0 && e.key === 'ArrowLeft') open((sel + PRINTS.length - 1) % PRINTS.length); });
+$('#next').onclick = () => open((sel + 1) % PRINTS.length);
+$('#prev').onclick = () => open((sel + PRINTS.length - 1) % PRINTS.length);
+$('#cAdd').onclick = () => { if (PRINTS[sel].left) bump(); };
+
+/* ---- the wall in 3D ---- */
+const S = stage(document.getElementById('gl'), { fov: 32, alpha: false, clear: 0xf3eee3 });
+if (S) {
+  const { scene, camera, renderer } = S;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+
+  const pc = document.createElement('canvas'); pc.width = pc.height = 256; const pg = pc.getContext('2d'), PR = rng(9);
+  pg.fillStyle = '#eee7da'; pg.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 9000; i++) { const v = 228 + PR() * 20 | 0; pg.fillStyle = `rgba(${v},${v - 6},${v - 16},.5)`; pg.fillRect(PR() * 256, PR() * 256, 2, 2); }
+  const pt = new THREE.CanvasTexture(pc); pt.wrapS = pt.wrapT = THREE.RepeatWrapping; pt.repeat.set(8, 4); pt.colorSpace = THREE.SRGBColorSpace;
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.MeshStandardMaterial({ map: pt, roughness: .95 }));
+  wall.position.set(0, .5, 0); wall.receiveShadow = true; scene.add(wall);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 10), new THREE.MeshStandardMaterial({ color: 0xb9946b, roughness: .7 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -2.1, 5); floor.receiveShadow = true; scene.add(floor);
+  const skirt = new THREE.Mesh(new THREE.BoxGeometry(30, .14, .03), new THREE.MeshStandardMaterial({ color: 0xf6f1e7, roughness: .6 })); skirt.position.set(0, -2.03, .015); scene.add(skirt);
+
+  const FR = { oak: new THREE.MeshStandardMaterial({ color: 0xc89b62, roughness: .55 }), black: new THREE.MeshStandardMaterial({ color: 0x1b1a19, roughness: .45 }),
+    white: new THREE.MeshStandardMaterial({ color: 0xf8f6f1, roughness: .5 }) };
+  const matM = new THREE.MeshStandardMaterial({ color: 0xfbf8f1, roughness: .9 });
+  const frames = PRINTS.map((p, i) => {
+    const g = new THREE.Group(); g.position.set(p.x, p.yy, .03); g.userData.i = i;
+    const d = .05, fm = FR[p.fr];
+    const bar = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), fm); m.position.set(x, y, 0); m.castShadow = true; g.add(m); };
+    bar(p.w, FRAME_W, 0, (p.h - FRAME_W) / 2); bar(p.w, FRAME_W, 0, -(p.h - FRAME_W) / 2);
+    bar(FRAME_W, p.h - 2 * FRAME_W, (p.w - FRAME_W) / 2, 0); bar(FRAME_W, p.h - 2 * FRAME_W, -(p.w - FRAME_W) / 2, 0);
+    const mat = new THREE.Mesh(new THREE.PlaneGeometry(p.w - 2 * FRAME_W, p.h - 2 * FRAME_W), matM); mat.position.z = -.005; mat.receiveShadow = true; g.add(mat);
+    const t = new THREE.CanvasTexture(art[i]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(p.w - 2 * (FRAME_W + MAT), p.h - 2 * (FRAME_W + MAT)), new THREE.MeshStandardMaterial({ map: t, roughness: .85 }));
+    pic.position.z = -.003; pic.receiveShadow = true; g.add(pic);
+    if (!p.left) {   // a small red dot, like a gallery "sold" sticker
+      const dot = new THREE.Mesh(new THREE.CircleGeometry(.035, 24), new THREE.MeshBasicMaterial({ color: 0xd62d2d })); dot.position.set(p.w / 2 + .07, -p.h / 2 + .04, -.02); g.add(dot);
+    }
+    g.userData.tex = t; g.userData.z = 0;
+    scene.add(g); return g;
+  });
+  on('accent', () => { PRINTS.forEach((p, i) => { art[i] = p.art(art[i].width, art[i].height); frames[i].userData.tex.image = art[i]; frames[i].userData.tex.needsUpdate = true; }); S.kick(); });
+
+  scene.add(new THREE.HemisphereLight(0xfff8ee, 0xb9946b, 1.1));
+  [-2.6, 0, 2.6].forEach(x => {
+    const s = new THREE.SpotLight(0xfff0dc, 26, 12, .55, .6, 1.4); s.position.set(x, 3.2, 2.6); s.target.position.set(x, -.2, 0);
+    s.castShadow = !thumb; s.shadow.mapSize.set(1024, 1024); s.shadow.bias = -.0003; s.shadow.radius = 4; scene.add(s, s.target);
+  });
+
+  /* camera: the whole wall, or one print up close */
+  const CENTER = new THREE.Vector3(-.2, 0, 0), WALL_W = 7.4, WALL_H = 2.9;
+  const fit = (w, h) => { const v = THREE.MathUtils.degToRad(camera.fov) / 2, hz = Math.atan(Math.tan(v) * camera.aspect); return Math.max(h / 2 / Math.tan(v), w / 2 / Math.tan(hz)); };
+  const cam = new THREE.Vector3(0, 0, 9), look = new THREE.Vector3();
+  const ray = new THREE.Raycaster(), label = $('#label'); let hover = -1;
+  const pick = () => { ray.setFromCamera(S.pointer, camera); const h = ray.intersectObjects(frames, true)[0]; let o = h && h.object; while (o && o.userData.i === undefined) o = o.parent; return o ? o.userData.i : -1; };
+  const gl = document.getElementById('gl');
+  gl.addEventListener('pointermove', e => {
+    hover = sel < 0 ? pick() : -1; gl.style.cursor = hover >= 0 || sel >= 0 ? 'pointer' : '';
+    if (hover >= 0) { const p = PRINTS[hover]; label.innerHTML = `<b>${p.t}</b> · from ${money(p.sizes[0][1])}${p.left ? '' : ' · sold out'}`; label.style.left = e.clientX + 'px'; label.style.top = e.clientY + 'px'; }
+    label.style.opacity = hover >= 0 ? 1 : 0;
+  });
+  gl.addEventListener('pointerleave', () => { hover = -1; label.style.opacity = 0; });
+  gl.addEventListener('click', () => { const i = pick(); if (i >= 0 && i !== sel) open(i); else close(); label.style.opacity = 0; S.kick(); });
+  ['#card', '.view'].forEach(q => $(q).addEventListener('click', () => S.kick()));
+  addEventListener('keydown', () => S.kick());
+
+  S.frame(({ dt, sm, t }) => {
+    const wide = !narrow();
+    if (sel >= 0) {
+      const p = PRINTS[sel], f = frames[sel];
+      const d = fit(p.w * (wide ? 1.9 : 1.15), p.h * (wide ? 1.35 : 1.9));
+      look.set(f.position.x + (wide ? p.w * .42 : 0), f.position.y - (wide ? 0 : p.h * .32), 0);
+      cam.set(look.x + sm.x * .08, look.y + sm.y * .05, d);
+    } else {
+      const d = fit(WALL_W * (wide ? 1.1 : 1.05), WALL_H * (wide ? 1.75 : 1.4));
+      look.set(CENTER.x, CENTER.y - (wide ? .62 : .5), 0);
+      cam.set(CENTER.x + sm.x * .45, CENTER.y - .1 + sm.y * .25, d);
+    }
+    const k = reduced || !S.started ? 1e3 : 3.2; S.started = true;
+    camera.position.x = damp(camera.position.x, cam.x, k, dt); camera.position.y = damp(camera.position.y, cam.y, k, dt); camera.position.z = damp(camera.position.z, cam.z, k, dt);
+    S.look = S.look || look.clone(); S.look.x = damp(S.look.x, look.x, k, dt); S.look.y = damp(S.look.y, look.y, k, dt);
+    camera.lookAt(S.look);
+    frames.forEach((f, i) => {
+      const lift = i === sel ? .12 : i === hover ? .07 : 0;
+      f.position.z = damp(f.position.z, .03 + lift, 8, dt);
+      f.rotation.z = damp(f.rotation.z, i === hover ? Math.sin(t * 2) * .006 : 0, 6, dt);
+    });
+  });
+}
+</script>
+</body>
+</html>

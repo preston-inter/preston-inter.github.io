@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-spec="realestate" data-kind="real estate project or venue" data-model="your real building">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Calder · Homes on Harbour Street</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#e0a458;--bg:#11151c;--ink:#f2efe9;--mute:#98a0ab;--line:rgba(242,239,233,.13)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 32px}
+.logo{font:400 24px "DM Serif Display",serif;text-decoration:none;letter-spacing:.01em}
+nav .r{display:flex;gap:26px;align-items:center;font-size:14px}
+nav .r a{text-decoration:none;opacity:.85}
+nav .r a.b{opacity:1;border:1px solid var(--ink);border-radius:99px;padding:8px 16px}
+
+.story{height:520vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(180deg,#1b2433 0%,#3a3644 52%,#7a5a52 82%,#b9805e 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.copy{position:absolute;left:32px;top:50%;transform:translateY(-50%);width:min(400px,36vw);z-index:2}
+.st{position:absolute;left:0;top:0;transform:translateY(-40%);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none}
+.st.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.st .k{font:500 12px "DM Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.st h1,.st h2{font:400 clamp(44px,5.6vw,84px)/.95 "DM Serif Display",serif;margin:0 0 18px;letter-spacing:-.01em}
+.st h2{font-size:clamp(34px,4vw,58px)}
+.st h1 em,.st h2 em{color:var(--accent)}
+.st p{color:#d5d0c8;font-size:17px;margin:0 0 18px}
+.specs{display:grid;grid-template-columns:repeat(4,auto);gap:4px 22px;margin:0 0 20px;justify-content:start}
+.specs b{font:400 30px "DM Serif Display",serif;display:block}
+.specs span{font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:#16120c;font-weight:700;border-radius:99px;padding:13px 22px;font-size:15px}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sun{margin:4px 0 20px}
+.sun label{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:8px}
+.sun label b{color:var(--ink);font-weight:500}
+.sun input{width:100%;accent-color:var(--accent)}
+.prog{position:absolute;right:32px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.prog span{display:flex;align-items:center;gap:10px;justify-content:flex-end;transition:color .3s}
+.prog span::after{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .3s}
+.prog span.on{color:var(--ink)}.prog span.on::after{background:var(--accent);border-color:var(--accent)}
+.tag{position:absolute;z-index:3;transform:translate(-50%,-50%);font-size:12px;font-weight:500;padding:5px 10px;border-radius:99px;background:rgba(17,21,28,.82);border:1px solid var(--line);white-space:nowrap;pointer-events:none;opacity:0}
+.tag.av{border-color:var(--accent);color:var(--accent)}
+
+section.homes{max-width:1180px;margin:0 auto;padding:110px 32px 50px}
+.sh h2{font:400 clamp(38px,4.6vw,64px)/1 "DM Serif Display",serif;margin:0 0 10px}
+.sh p{color:var(--mute);margin:0 0 34px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font:500 12px "DM Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 10px 12px;border-bottom:1px solid var(--line)}
+td{padding:18px 10px;border-bottom:1px solid var(--line)}
+td:first-child{font:400 24px "DM Serif Display",serif}
+td .s{font-size:13px;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--mute)}
+td .s.av{border-color:var(--accent);color:var(--accent)}
+tr.sold td{color:var(--mute)}
+.near{max-width:1180px;margin:0 auto;padding:60px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.near div{background:var(--bg);padding:26px 20px}
+.near b{font:400 40px/1 "DM Serif Display",serif;display:block;margin-bottom:6px}
+.near span{color:var(--mute);font-size:14px}
+.visit{max-width:1180px;margin:90px auto;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.visit h2{font:400 clamp(38px,4.6vw,64px)/1 "DM Serif Display",serif;margin:0 0 14px}
+.visit p{color:#d5d0c8;margin:0}
+form{display:grid;gap:10px}
+input,select{font:inherit;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+form button{font:700 15px "DM Sans";border:0;border-radius:99px;padding:14px;background:var(--accent);color:#16120c;cursor:pointer}
+footer{max-width:1180px;margin:0 auto;padding:26px 32px 110px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute);font-size:13px;flex-wrap:wrap;gap:12px}
+
+.no-3d .story{height:auto}.no-3d .stage{position:relative;height:auto;padding:110px 0 40px}
+.no-3d .copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:0 32px}
+.no-3d .st{position:relative;opacity:1;transform:none;margin-bottom:50px}.no-3d .prog,.no-3d #gl,.no-3d .sun{display:none}
+
+@media (max-width:760px){
+  nav{padding:16px 18px}nav .r a:not(.b){display:none}
+  .copy{left:18px;right:18px;width:auto;top:auto;bottom:30px;transform:none}
+  .st{top:auto;bottom:0;transform:translateY(12px)}.st.on{transform:none}
+  .st h1{font-size:48px}.st h2{font-size:34px}.st p{font-size:15px}
+  .specs{grid-template-columns:repeat(4,auto);gap:2px 14px}.specs b{font-size:22px}
+  .prog{display:none}
+  .stage::after{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(17,21,28,.94) 45%);z-index:1;pointer-events:none}
+  section.homes{padding:80px 18px 40px}table{font-size:14px}th:nth-child(4),td:nth-child(4),th:nth-child(3),td:nth-child(3){display:none}
+  .near{grid-template-columns:1fr 1fr;padding:0;margin:0 18px}
+  .visit{grid-template-columns:1fr;padding:0 18px;gap:24px}footer{padding:26px 18px 110px}
+}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#" data-brand>The Calder</a><div class="r"><a href="#homes">Homes</a><a href="#near">Neighbourhood</a><a class="b" href="#visit">Book a viewing</a></div></nav>
+
+<section class="story" id="story">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="copy">
+      <div class="st on"><div class="k">Harbour Street · opening spring 2027</div>
+        <h1><span data-brand>The Calder</span></h1>
+        <p>Forty-two homes on nine floors, two minutes from the water. Scroll to go inside.</p>
+        <a class="btn" href="#homes">See what's left</a></div>
+      <div class="st"><div class="k">Pick a floor</div>
+        <h2>Floor four has <em>two homes</em> left.</h2>
+        <p>Every floor has five homes and one shared terrace. The higher you go, the more of the harbour you get.</p></div>
+      <div class="st"><div class="k">Floor 4 · five homes</div>
+        <h2>Home 4B faces <em>south-west.</em></h2>
+        <div class="specs"><div><b>2</b><span>Bed</span></div><div><b>2</b><span>Bath</span></div><div><b>940</b><span>Sq ft</span></div><div><b>$689k</b><span>Price</span></div></div>
+        <p>A corner kitchen, a bedroom you can fit a desk in, and a balcony long enough for two chairs.</p></div>
+      <div class="st"><div class="k">Inside 4B</div>
+        <h2>See where the light lands.</h2>
+        <div class="sun"><label for="hour">Time of day <b id="hourT">6:30 pm</b></label><input id="hour" type="range" min="7" max="20" step=".25" value="18.5"></div>
+        <p>Morning sun reaches the kitchen by 9. In summer, the living room gets it until almost 8.</p>
+        <a class="btn" href="#visit">Book a viewing</a> <a class="btn g" href="#homes">Floor plans</a></div>
+    </div>
+    <div class="prog"><span class="on">Building</span><span>Floors</span><span>Plan</span><span>Inside</span></div>
+  </div>
+</section>
+
+<section class="homes" id="homes">
+  <div class="sh"><h2>Homes available</h2><p>Prices include parking for the 2 and 3 bedrooms. Storage lockers are $9,500.</p></div>
+  <table><thead><tr><th>Home</th><th>Layout</th><th>Size</th><th>Faces</th><th>Price</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<div class="near" id="near">
+  <div><b>2 min</b><span>walk to the ferry</span></div>
+  <div><b>6 min</b><span>to the market on Bell St</span></div>
+  <div><b>11 min</b><span>bike to downtown</span></div>
+  <div><b>1</b><span>very good bakery, downstairs</span></div>
+</div>
+
+<section class="visit" id="visit">
+  <div><h2>Come and stand in it.</h2><p>The show suite is open Thursday to Sunday, 11 to 5. Book a time and we'll have the coffee on.</p></div>
+  <form><input placeholder="Your name" aria-label="Your name"><input type="email" placeholder="Email" aria-label="Email">
+    <select aria-label="Interested in"><option>Interested in…</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option></select>
+    <button type="submit">Request a time</button></form>
+</section>
+<footer><span>© <span data-brand>The Calder</span> · 410 Harbour Street</span><span>Renderings are illustrative. Prices may change.</span></footer>
+
+<script src="../spec-kit.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { THREE, stage, accent, on, clamp, lerp, damp, smooth, narrow, thumb, through, rng, reduced, ownModel } from '../spec-3d.js';
+
+const UNITS = [
+  { id: '4A', lay: '1 bed · 1 bath', sq: 610, face: 'North-west', price: 489000, st: 'Sold', x0: -6, x1: -1.5, z0: .6, z1: 4 },
+  { id: '4B', lay: '2 bed · 2 bath', sq: 940, face: 'South-west', price: 689000, st: 'Available', x0: -1.5, x1: 3.5, z0: .6, z1: 4 },
+  { id: '4C', lay: 'Studio · 1 bath', sq: 420, face: 'West', price: 359000, st: 'Available', x0: 3.5, x1: 6, z0: .6, z1: 4 },
+  { id: '4D', lay: '2 bed · 1 bath', sq: 820, face: 'North', price: 612000, st: 'Reserved', x0: -6, x1: 0, z0: -4, z1: -.6 },
+  { id: '4E', lay: '3 bed · 2 bath', sq: 1180, face: 'East', price: 879000, st: 'Sold', x0: 0, x1: 6, z0: -4, z1: -.6 },
+];
+const money = n => '$' + n.toLocaleString('en-CA');
+document.getElementById('tb').innerHTML = UNITS.map(u => `<tr class="${u.st === 'Sold' ? 'sold' : ''}"><td>${u.id}</td><td>${u.lay}</td><td>${u.sq} sq ft</td><td>${u.face}</td>
+  <td>${u.st === 'Sold' ? '—' : money(u.price)}</td><td><span class="s ${u.st === 'Available' ? 'av' : ''}">${u.st}</span></td></tr>`).join('');
+
+const story = document.getElementById('story'), sts = [...document.querySelectorAll('.st')], prog = [...document.querySelectorAll('.prog span')];
+const hour = document.getElementById('hour'), hourT = document.getElementById('hourT');
+const fmtH = h => { const H = Math.floor(h), m = Math.round((h - H) * 60); return `${(H + 11) % 12 + 1}:${String(m).padStart(2, '0')} ${H < 12 ? 'am' : 'pm'}`; };
+hour.oninput = () => { hourT.textContent = fmtH(+hour.value); S && S.kick(); };
+let stIdx = 0;
+const setSt = i => { if (i === stIdx) return; stIdx = i; sts.forEach((e, k) => e.classList.toggle('on', k === i)); prog.forEach((e, k) => e.classList.toggle('on', k === i)); };
+
+const S = stage(document.getElementById('gl'), { fov: 30 });
+if (S) {
+  const { scene, camera, renderer } = S;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  const FL = 9, F = 3, W = 12, D = 8, R = rng(4);
+
+  const concrete = new THREE.MeshStandardMaterial({ color: 0xcfc8bd, roughness: .85 });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshStandardMaterial({ color: 0x2a2c30, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -.01; ground.receiveShadow = true; scene.add(ground);
+  const plaza = new THREE.Mesh(new THREE.PlaneGeometry(20, 14), new THREE.MeshStandardMaterial({ color: 0x77706a, roughness: .9 }));
+  plaza.rotation.x = -Math.PI / 2; plaza.receiveShadow = true; scene.add(plaza);
+  // a few street trees
+  const leaf = new THREE.MeshStandardMaterial({ color: 0x3e5a3c, roughness: .9 }), trunk = new THREE.MeshStandardMaterial({ color: 0x3b2f27 });
+  [[-8.5, 5.5], [-8.5, -1], [8.6, 5.8], [8.6, -.5], [-3, 6.6], [3.5, 6.6]].forEach(([x, z]) => {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(.06, .09, 1.2, 8), trunk); t.position.set(x, .6, z);
+    const c = new THREE.Mesh(new THREE.IcosahedronGeometry(.75, 1), leaf); c.position.set(x, 1.6, z); c.scale.y = 1.2; c.castShadow = true;
+    scene.add(t, c);
+  });
+
+  // window texture: a grid of panes, some lit warm, per floor
+  function windows(seed, lit) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'), r = rng(seed);
+    g.fillStyle = '#000'; g.fillRect(0, 0, 512, 64);
+    for (let i = 0; i < 16; i++) { const on = r() < lit; g.fillStyle = on ? `rgba(255,${180 + r() * 45 | 0},${110 + r() * 50 | 0},${.55 + r() * .35})` : 'rgba(60,80,110,.18)'; g.fillRect(i * 32 + 3, 6, 26, 52);
+      if (on && r() < .5) { g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(i * 32 + 3 + r() * 14, 6, 10, 52); } }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  const floors = [];
+  for (let i = 0; i < FL; i++) {
+    const g = new THREE.Group(); scene.add(g);
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(W + .3, .14, D + .3), concrete.clone()); slab.position.y = .07; slab.castShadow = slab.receiveShadow = true; g.add(slab);
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(W - .1, .86, D - .1), new THREE.MeshStandardMaterial({
+      color: 0x1d2a3a, roughness: .15, metalness: .6, emissive: 0xffffff, emissiveMap: windows(i + 1, i === 0 ? .8 : .28), emissiveIntensity: 1, transparent: true, opacity: .94 }));
+    glass.position.y = .57; glass.castShadow = true; g.add(glass);
+    // balcony strip on the south side
+    const bal = new THREE.Mesh(new THREE.BoxGeometry(W + .3, .05, .9), concrete); bal.position.set(0, .07, D / 2 + .55); bal.castShadow = true; g.add(bal);
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(W + .3, .32, .02), new THREE.MeshStandardMaterial({ color: 0x9fb3c8, transparent: true, opacity: .35, roughness: .1 })); rail.position.set(0, .28, D / 2 + 1); g.add(rail);
+    g.userData = { slab, glass, bal, rail };
+    floors.push(g);
+  }
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(W + .3, .18, D + .3), concrete); roof.castShadow = true; scene.add(roof);
+
+  /* ---- the plan of floor 4: unit floors, walls that grow up, furniture in 4B ---- */
+  const plan = new THREE.Group(); floors[F].add(plan); plan.position.y = .14;
+  const wallM = new THREE.MeshStandardMaterial({ color: 0xf3efe8, roughness: .8 });
+  const wood = new THREE.MeshStandardMaterial({ color: 0xc49a6c, roughness: .6 });
+  const unitTiles = UNITS.map(u => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(u.x1 - u.x0 - .06, u.z1 - u.z0 - .06), u.id === '4B' ? wood : new THREE.MeshStandardMaterial({ color: u.st === 'Sold' ? 0x6f6a64 : 0xa7a097, roughness: .9 }));
+    m.rotation.x = -Math.PI / 2; m.position.set((u.x0 + u.x1) / 2, .005, (u.z0 + u.z1) / 2); m.receiveShadow = true; plan.add(m); return m;
+  });
+  const walls = new THREE.Group(); plan.add(walls);
+  const wall = (x0, z0, x1, z1, h = .82, t = .07) => {
+    const L = Math.hypot(x1 - x0, z1 - z0), m = new THREE.Mesh(new THREE.BoxGeometry(L + t, h, t), wallM);
+    m.position.set((x0 + x1) / 2, h / 2, (z0 + z1) / 2); m.rotation.y = -Math.atan2(z1 - z0, x1 - x0); m.castShadow = m.receiveShadow = true; walls.add(m);
+  };
+  // outer walls (north side has windows, so it stays low), corridor, party walls
+  wall(-6, -4, 6, -4); wall(-6, -4, -6, 4); wall(6, -4, 6, 4); wall(-6, 4, 6, 4, .25);
+  wall(-6, .6, -2.2, .6); wall(-1.6, .6, 1.2, .6); wall(1.8, .6, 6, .6);
+  wall(-6, -.6, -2.5, -.6); wall(-1.9, -.6, 2.2, -.6); wall(2.8, -.6, 6, -.6);
+  wall(-1.5, .6, -1.5, 4); wall(3.5, .6, 3.5, 4); wall(0, -4, 0, -.6);
+  // inside 4B: bedroom wall with a doorway, bathroom box
+  wall(1.3, .6, 1.3, 1.9); wall(1.3, 2.6, 1.3, 4); wall(1.3, 1.9, 3.5, 1.9, .82);
+  wall(-1.5, 1.8, -.3, 1.8); wall(-.3, .6, -.3, 1.2);
+  const furn = new THREE.Group(); plan.add(furn);
+  const blk = (w, h, d, x, z, col, y = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: col, roughness: .8 })); m.position.set(x, y + h / 2, z); m.castShadow = m.receiveShadow = true; furn.add(m); return m; };
+  blk(1.5, .22, .5, -.2, 3.55, 0x6b7f8f); blk(1.5, .3, .12, -.2, 3.78, 0x6b7f8f);        // sofa
+  blk(.7, .12, .45, -.2, 2.8, 0x3b2f27);                                                  // coffee table
+  blk(.06, .02, 1.2, -.2, 2.8, 0xe8dccb, .005).scale.set(22, 1, 1.3);                      // rug
+  blk(1.0, .28, 1.2, 2.5, 3.2, 0xf3efe8); blk(1.0, .12, .3, 2.5, 3.7, 0xd9cfc0, .28);      // bed
+  blk(.6, .45, .35, 2.0, 2.15, 0x3b2f27);                                                  // desk
+  blk(1.6, .45, .32, .2, .85, 0xe6e0d6); blk(.7, .45, .4, .4, 1.6, 0xe6e0d6);              // kitchen counter + island
+  blk(.45, .38, .45, -1.2, 1.2, 0xbfc7cc);                                                  // bath
+  const balcony = new THREE.Group(); plan.add(balcony);
+  [0, 1].forEach(k => { const c = new THREE.Mesh(new THREE.BoxGeometry(.22, .25, .22), wood); c.position.set(.4 + k * .5, .125 - .07, 4.45); c.castShadow = true; balcony.add(c); });
+
+  // floating tags over each home
+  const tags = UNITS.map(u => { const e = document.createElement('div'); e.className = 'tag' + (u.st === 'Available' ? ' av' : ''); e.textContent = `${u.id} · ${u.st}`; document.querySelector('.stage').appendChild(e); return e; });
+  const tmp = new THREE.Vector3();
+
+  /* ---- light: a sun you can move with the slider, plus dusk fill ---- */
+  const hemi = new THREE.HemisphereLight(0xaec4e6, 0x3a2e28, .55); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffd2a0, 2.6); sun.castShadow = true; scene.add(sun, sun.target);
+  sun.shadow.mapSize.set(thumb ? 512 : 2048, thumb ? 512 : 2048); const sc = sun.shadow.camera; sc.left = sc.bottom = -11; sc.right = sc.top = 11; sc.near = 1; sc.far = 60; sun.shadow.bias = -.0004;
+  const warm = new THREE.Color(0xff9a52), noon = new THREE.Color(0xfff4e6);
+  function placeSun(h, fy) {
+    const a = (h - 6) / 14 * Math.PI, el = Math.sin(a);
+    sun.position.set(Math.cos(a) * -18 + 4, 2 + el * 16 + fy, 16); sun.target.position.set(0, fy, 0);
+    sun.color.copy(warm).lerp(noon, clamp(el * 1.6 - .2)); sun.intensity = .6 + 2.4 * clamp(el * 2);
+  }
+
+  /* the client's own building (?model=, or uploaded in the site builder) replaces the sample tower: the same
+     flight around and over it, without the sample's floor plan and unit tags, which wouldn't match it */
+  let own = null, modelReq = 0;
+  const fitBox = new THREE.Box3(new THREE.Vector3(-W / 2 - .15, 0, -D / 2 - .15), new THREE.Vector3(W / 2 + .15, FL + .2, D / 2 + .15));
+  async function useModel(url) {
+    const n = ++modelReq, m = url ? await ownModel(url, fitBox, { tall: 2 }) : null;
+    if (n !== modelReq) return;
+    if (own) scene.remove(own);
+    own = m; if (own) scene.add(own);
+    S.kick();
+  }
+  useModel(window.PHKSpec?.model);
+  addEventListener('spec:model', e => useModel(e.detail));
+
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  // on phones the copy sits low, so shift the picture up the screen
+  S.onResize((w, h) => { if (narrow()) camera.setViewOffset(w, h, 0, h * .2, w, h); else camera.clearViewOffset(); });
+  const P = new THREE.Vector3(), T = new THREE.Vector3(), Pc = V(20, 9, 22), Tc = V(0, 4, 0);
+  let started = false;
+  S.frame(({ t, dt, sm }) => {
+    const wide = !narrow();
+    const s = clamp(through(story) * 3.25, 0, 3);
+    setSt(s < .5 ? 0 : s < 1.5 ? 1 : s < 2.5 ? 2 : 3);
+    const e1 = smooth(s), e2 = smooth(s - 1), e3 = smooth(s - 2);
+    const gap = 1 + e1 * .75;
+    floors.forEach((g, i) => {
+      const up = i > F ? e2 * (9 + (i - F) * 2) : 0, fade = i > F ? 1 - e2 : i < F ? 1 - e2 * .55 : 1;
+      g.position.y = i * gap + up;
+      const u = g.userData; u.glass.material.opacity = (i === F ? 1 - e2 : .94) * fade; u.glass.visible = u.glass.material.opacity > .01;
+      u.slab.material.transparent = fade < 1; u.slab.material.opacity = fade; g.visible = fade > .01;
+      u.glass.material.emissiveIntensity = i === F ? 1.2 + e1 * (1 - e2) * 1.5 : 1.2;
+      u.slab.material.color.set(i === F && e1 > .05 && e2 < .95 ? accent('#e0a458') : 0xcfc8bd);
+    });
+    roof.position.y = FL * gap + e2 * 22 + .09; roof.visible = e2 < .95;
+    if (own) { floors.forEach(g => g.visible = false); roof.visible = false; }
+    const fy = F * gap;
+    plan.visible = e2 > .01; walls.scale.y = Math.max(.01, e2); furn.scale.y = Math.max(.01, e3 * .9 + e2 * .1); furn.visible = e2 > .5; balcony.visible = e3 > .2;
+    unitTiles.forEach((m, k) => { m.material.transparent = true; m.material.opacity = k === 1 ? 1 : 1 - e3 * .5; });
+    placeSun(+hour.value, fy);
+    hemi.intensity = .55 + e2 * .9;
+
+    // camera path: orbit the building → stand back for the stack → over the plan → into 4B
+    const orb = t * .05 * (1 - e1);
+    const K = [
+      [V(Math.sin(.75 + orb) * 31, 8, Math.cos(.75 + orb) * 31), V(0, 4.6, 0)],
+      [V(24, 13, 31), V(0, FL * 1.75 / 2 - .5, 0)],
+      [V(0, fy + 19, 8.5), V(0, fy, .4)],
+      [V(4.6, fy + 8.2, 8.6), V(.9, fy, 2.4)],
+    ];
+    const k = Math.max(0, Math.min(2, Math.floor(s) || 0)), f = smooth(s - k);
+    P.lerpVectors(K[k][0], K[k + 1][0], f); T.lerpVectors(K[k][1], K[k + 1][1], f);
+    if (!wide) P.sub(T).multiplyScalar(1.9 - e3 * .5).add(T);
+    else { const side = V(-1, 0, 0).applyAxisAngle(V(0, 1, 0), Math.atan2(P.x - T.x, P.z - T.z)); T.addScaledVector(side, 4.2 - e2 * 1.2 - e3 * 1.2); }
+    P.x += sm.x * .8; P.y += sm.y * .5;
+    const kk = started && !reduced ? 4 : 1e3; started = true;
+    Pc.x = damp(Pc.x, P.x, kk, dt); Pc.y = damp(Pc.y, P.y, kk, dt); Pc.z = damp(Pc.z, P.z, kk, dt);
+    Tc.x = damp(Tc.x, T.x, kk, dt); Tc.y = damp(Tc.y, T.y, kk, dt); Tc.z = damp(Tc.z, T.z, kk, dt);
+    camera.position.copy(Pc); camera.lookAt(Tc);
+
+    // tags over each home while the plan is in view
+    const tagA = own ? 0 : e2 * (1 - e3);
+    UNITS.forEach((u, i) => {
+      tmp.set((u.x0 + u.x1) / 2, .9, (u.z0 + u.z1) / 2); floors[F].localToWorld(tmp); tmp.project(camera);
+      tags[i].style.left = ((tmp.x + 1) / 2 * S.w) + 'px'; tags[i].style.top = ((1 - tmp.y) / 2 * S.h) + 'px'; tags[i].style.opacity = tagA;
+    });
+  });
+  on('accent', () => S.kick());
+}
+</script>
+</body>
+</html>

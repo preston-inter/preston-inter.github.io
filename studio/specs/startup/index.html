@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-spec="startup" data-kind="software startup">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halden · Plan the week your team actually has</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#5b5bf6;--ink:#0d0f1a;--body:#4a5068;--mute:#8b90a5;--line:#e7e8ef;--bg:#f7f7fb;--tint:#f0f0f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main{position:relative;z-index:1}
+.solid{background:#fff}
+em.s{font:italic 400 1.08em "Instrument Serif",serif;color:var(--accent)}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(247,247,251,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:64px;gap:40px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 40%,#fff));display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14.5px;flex:1}
+nav ul a{text-decoration:none;color:var(--body)}
+.b{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14.5px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.b.pri{background:var(--ink);color:#fff}
+.b.acc{background:var(--accent);color:#fff;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
+.b.sec{background:#fff;border:1px solid var(--line);color:var(--ink)}
+
+.hero{text-align:center;padding:80px 0 0;min-height:calc(100vh - 64px);position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px 5px 6px;font-size:13.5px;color:var(--body)}
+.pill b{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);border-radius:99px;padding:2px 8px;font-size:12px}
+.hero h1{font:600 clamp(42px,6vw,76px)/1.02 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.035em;margin:22px auto 18px;max-width:13em}
+.hero p{font-size:19px;color:var(--body);max-width:34em;margin:0 auto 28px}
+.hero .wrap::before{content:"";position:absolute;left:50%;top:-40px;width:900px;height:420px;transform:translateX(-50%);z-index:-1;background:radial-gradient(closest-side,rgba(247,247,251,.95),rgba(247,247,251,.7) 60%,transparent);pointer-events:none}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.meter{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13.5px;color:var(--body);box-shadow:0 10px 30px rgba(13,15,26,.06)}
+.meter b{color:var(--ink)}
+.meter i{width:9px;height:9px;border-radius:50%;background:#ff6b5b;transition:background .4s}
+.meter.ok i{background:#22c55e}
+
+.logos{border-top:1px solid var(--line);padding:36px 0;text-align:center}
+.logos p{font-size:13px;color:var(--mute);margin:0 0 18px}
+.logos .row{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;opacity:.55}
+.logos .row span{font-weight:700;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logos .row span::before{content:"";width:18px;height:18px;border-radius:var(--r,50%);background:var(--ink)}
+
+.bal{height:260vh}
+.bal .stick{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center}
+.bal .stick>.wrap{width:100%}
+.card{max-width:430px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 20px 60px rgba(13,15,26,.06)}
+.k{font-size:13px;font-weight:600;color:var(--accent)}
+h2{font:600 clamp(30px,4vw,48px)/1.06 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.03em;margin:8px 0 14px}
+.card ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;counter-reset:s}
+.card li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px;border-radius:12px;color:var(--mute);transition:.3s;counter-increment:s}
+.card li::before{content:counter(s);width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px;font-weight:700}
+.card li b{display:block;color:inherit}
+.card li.on{background:color-mix(in srgb,var(--accent) 7%,#fff);color:var(--ink)}
+.card li.on::before{background:var(--accent);border-color:var(--accent);color:#fff}
+
+section{padding:110px 0}
+.sh{text-align:center;max-width:640px;margin:0 auto 56px}
+.sh p{color:var(--body);font-size:17.5px;margin:0}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff;transition:box-shadow .3s,transform .3s}
+.f:hover{box-shadow:0 18px 50px rgba(13,15,26,.08);transform:translateY(-3px)}
+.f .ic{width:42px;height:42px;border-radius:11px;background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);display:grid;place-items:center;margin-bottom:18px}
+.f .ic svg{width:21px;height:21px}
+.f h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.f p{margin:0;color:var(--body);font-size:15px}
+
+.price{background:var(--tint)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto}
+.t{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.t.pop{border:2px solid var(--accent);position:relative}
+.t.pop::before{content:"Most popular";position:absolute;top:-12px;left:28px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.t h3{margin:0;font-size:17px}
+.t .amt{font:600 46px "Instrument Sans",system-ui,sans-serif;letter-spacing:-.04em;margin:12px 0 2px}
+.t .amt small{font-size:15px;color:var(--mute);font-weight:500;letter-spacing:0}
+.t .d{color:var(--body);font-size:14.5px;margin:0 0 20px}
+.t ul{list-style:none;margin:0 0 24px;padding:0;font-size:14.5px;display:grid;gap:9px}
+.t li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:9px}
+.t .b{margin-top:auto;justify-content:center}
+.final{text-align:center}
+.final .box{background:var(--ink);color:#fff;border-radius:24px;padding:80px 24px;position:relative;overflow:hidden}
+.final .box::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 55%,transparent),transparent)}
+.final h2,.final p,.final .cta{position:relative}
+.final p{color:#b8bdd0;font-size:18px;margin:0 0 28px}
+footer{padding:40px 0 100px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.no-3d #gl{display:none}
+
+@media (max-width:900px){
+  nav ul{display:none} nav .wrap{justify-content:space-between}
+  .feat,.tiers{grid-template-columns:1fr}
+  .bal .stick{align-items:flex-start;padding-top:20px}
+  .card{padding:20px}.card ol{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i data-initial>H</i><span data-brand>Halden</span></a>
+  <ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li></ul>
+  <a class="b sec" href="#">Log in</a><a class="b pri" href="#pricing">Start free</a>
+</div></nav>
+
+<header class="hero" id="hero"><div class="wrap">
+  <span class="pill"><b>New</b> Auto-balance: fix overbooked weeks in one click →</span>
+  <h1>Plan the week your team <em class="s">actually</em> has.</h1>
+  <p>Every block below is a real task. Red means someone's over capacity. <span data-brand>Halden</span> moves work to people with time, before Monday turns into a fire.</p>
+  <div class="cta"><button class="b acc" id="balanceBtn">✦ Try auto-balance</button><a class="b sec" href="#pricing">Start free for 14 days</a></div>
+</div>
+<div class="meter" id="meter"><i></i><span><b id="overN">4</b> people over capacity this week</span></div>
+</header>
+
+<div class="logos solid"><div class="wrap"><p>Your customers' logos go here</p>
+  <div class="row"><span>Northwind</span><span style="--r:4px">Lumen</span><span>Parcel</span><span style="--r:4px">Orbit&nbsp;Co</span><span>Fieldnote</span></div></div></div>
+
+<section class="bal" id="how" style="padding:0"><div class="stick"><div class="wrap">
+  <div class="card">
+    <div class="k">How it works</div><h2>Watch a week fix itself.</h2>
+    <p style="color:var(--body);margin:0">Keep scrolling. This is the same week, rebalanced.</p>
+    <ol id="steps">
+      <li class="on"><span><b>See real capacity</b>Calendars, time off and meetings come in, so each column shows the hours people actually have.</span></li>
+      <li><span><b>Spot the overload</b>Anything above the line is work that won't fit. Ava and Lea are drowning by Wednesday.</span></li>
+      <li><span><b>Auto-balance</b>Tasks move to teammates with room. You approve every move.</span></li>
+    </ol>
+  </div>
+</div></div></section>
+
+<section class="solid" id="features"><div class="wrap">
+  <div class="sh"><div class="k">Features</div><h2>Capacity, not just tasks.</h2><p>Most planning tools show what's due. <span data-brand>Halden</span> shows whether anyone actually has time to do it.</p></div>
+  <div class="feat">
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></div><h3>Real hours</h3><p>Meetings, time off and focus blocks come in automatically.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h3>Auto-balance</h3><p>One click suggests a fairer split. You approve every move.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Monday heads-up</h3><p>A short email with who's stretched and what's at risk.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Private by default</h3><p>Only busy/free is read. Meeting details stay yours.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Works with your stack</h3><p>Linear, Jira, Asana, Slack and both big calendars.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Forecasts</h3><p>See next month's crunch before it arrives.</p></div>
+  </div>
+</div></section>
+
+<section class="price" id="pricing"><div class="wrap">
+  <div class="sh"><div class="k">Pricing</div><h2>Simple, per-seat pricing.</h2><p>Free for small teams. Upgrade when the planning gets real.</p></div>
+  <div class="tiers">
+    <div class="t"><h3>Starter</h3><div class="amt">$0</div><p class="d">Up to 5 people</p><ul><li>Weekly capacity view</li><li>Google &amp; Outlook calendars</li><li>1 team</li></ul><a class="b sec" href="#">Start free</a></div>
+    <div class="t pop"><h3>Team</h3><div class="amt">$8<small> /seat/mo</small></div><p class="d">For growing teams</p><ul><li>Everything in Starter</li><li>Auto-balance</li><li>Unlimited teams</li><li>Task tool integrations</li></ul><a class="b acc" href="#">Start 14-day trial</a></div>
+    <div class="t"><h3>Business</h3><div class="amt">$14<small> /seat/mo</small></div><p class="d">For whole companies</p><ul><li>Everything in Team</li><li>SSO &amp; audit log</li><li>Forecasting</li><li>Priority support</li></ul><a class="b sec" href="#">Talk to us</a></div>
+  </div>
+</div></section>
+
+<section class="final solid"><div class="wrap"><div class="box">
+  <h2>Stop guessing who has time.</h2><p>Set up in five minutes. Your first plan is free.</p>
+  <div class="cta"><a class="b acc" href="#pricing">Start free</a><a class="b sec" href="#">Book a demo</a></div>
+</div></div></section>
+<footer class="solid"><div class="wrap"><span>© <span data-brand>Halden</span></span><span>Privacy · Terms · Status · Careers</span></div></footer>
+</main>
+
+<script src="../spec-kit.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { THREE, stage, accent, on, through, clamp, lerp, smooth, damp, narrow, thumb, rng } from '../spec-3d.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const hero = document.getElementById('hero'), bal = document.getElementById('how');
+const S = stage(document.getElementById('gl'), { activeWhen: [hero, bal], fov: 28 });
+
+/* ---- the week: 6 people × 5 days of tasks ---- */
+const PEOPLE = ['#ffb4a2', '#a2d2ff', '#cdb4db', '#b9fbc0', '#ffd6a5', '#9bf6ff'];
+const CAP = 8, U = 0.17;                     // 8 hours a day; height per hour
+const R = rng(42);
+const load = [[3, 5, 5, 4, 3], [2, 1, 1, 2, 1], [2, 3, 3, 3, 2], [4, 4, 4, 5, 3], [1, 2, 1, 1, 2], [3, 2, 2, 3, 3]]; // tasks per cell
+const tasks = [];
+load.forEach((row, p) => row.forEach((n, d) => {
+  for (let i = 0; i < n; i++) tasks.push({ p, d, h: 1 + Math.floor(R() * 3) + (p === 0 || p === 3 ? (R() < .5 ? 1 : 0) : 0) });
+}));
+// balanced plan: for each day, move tasks off anyone over capacity onto whoever has the most room
+const plan = tasks.map(t => t.p);
+for (let d = 0; d < 5; d++) {
+  const sum = p => tasks.reduce((s, t, i) => s + (t.d === d && plan[i] === p ? t.h : 0), 0);
+  for (let guard = 0; guard < 40; guard++) {
+    const over = [...Array(6).keys()].filter(p => sum(p) > CAP).sort((a, b) => sum(b) - sum(a))[0];
+    if (over === undefined) break;
+    const mine = tasks.map((t, i) => i).filter(i => tasks[i].d === d && plan[i] === over).sort((a, b) => tasks[a].h - tasks[b].h);
+    let moved1 = false;
+    for (const idx of mine) {
+      const to = [...Array(6).keys()].filter(p => p !== over).sort((a, b) => sum(a) - sum(b)).find(p => sum(p) + tasks[idx].h <= CAP);
+      if (to !== undefined) { plan[idx] = to; moved1 = true; break; }
+    }
+    if (!moved1) break;
+  }
+}
+const stackY = owner => {           // y bottom of each task when stacked by owner
+  const y = new Array(tasks.length), acc = {};
+  tasks.forEach((t, i) => { const k = owner[i] + ':' + t.d; y[i] = acc[k] || 0; acc[k] = (acc[k] || 0) + t.h; });
+  return y;
+};
+const yA = stackY(tasks.map(t => t.p)), yB = stackY(plan);
+const moved = tasks.map((t, i) => plan[i] !== t.p);
+const overCount = owner => { const s = {}; tasks.forEach((t, i) => { const k = owner[i] + ':' + t.d; s[k] = (s[k] || 0) + t.h; });
+  return new Set(Object.entries(s).filter(([, v]) => v > CAP).map(([k]) => k.split(':')[0])).size; };
+const OVER_A = overCount(tasks.map(t => t.p)), OVER_B = overCount(plan);
+
+/* hero button + step list + meter */
+let btn = 0, btnGoal = 0;
+document.getElementById('balanceBtn').onclick = e => { btnGoal = btnGoal ? 0 : 1; e.target.textContent = btnGoal ? '↺ Show the messy week' : '✦ Try auto-balance'; S && S.kick(); };
+const steps = [...document.querySelectorAll('#steps li')], meter = document.getElementById('meter'), overN = document.getElementById('overN');
+
+if (S) {
+  const { scene, camera, renderer } = S;
+  if (!thumb) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe0ee, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(6, 14, 8); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 }); sun.shadow.bias = -0.0005;
+  scene.add(sun);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.09 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  const world = new THREE.Group(); scene.add(world);
+  const geo = new RoundedBoxGeometry(1, 1, 1, 3, 0.08);
+  const mat = new THREE.MeshStandardMaterial({ roughness: .45, metalness: 0 });
+  const mesh = new THREE.InstancedMesh(geo, mat, tasks.length);
+  mesh.castShadow = true; mesh.receiveShadow = true; world.add(mesh);
+  const X = d => (d - 2) * 1.55, Z = p => (p - 2.5) * 1.3;
+  const colors = tasks.map(() => new THREE.Color());
+  const RED = new THREE.Color('#ff6b5b');
+  const base = PEOPLE.map(c => new THREE.Color(c));
+
+  // capacity line: a glass sheet at 8 hours
+  const capY = CAP * U;
+  const capMat = new THREE.MeshBasicMaterial({ color: accent('#5b5bf6'), transparent: true, opacity: .07, depthWrite: false, side: THREE.DoubleSide });
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 8.6), capMat); sheet.rotation.x = -Math.PI / 2; sheet.position.y = capY; world.add(sheet);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(sheet.geometry), new THREE.LineBasicMaterial({ color: accent('#5b5bf6'), transparent: true, opacity: .6 }));
+  edge.rotation.copy(sheet.rotation); edge.position.copy(sheet.position); world.add(edge);
+  // people markers
+  PEOPLE.forEach((c, p) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .1, 32), new THREE.MeshStandardMaterial({ color: c }));
+    m.position.set(X(-1) + .2, .05, Z(p)); m.castShadow = true; world.add(m);
+  });
+  on('accent', () => { const a = accent('#5b5bf6'); capMat.color.copy(a); edge.material.color.copy(a); S.kick(); });
+
+  const layout = (w, h) => {
+    const wide = w / h > 1.2;
+    S.wide = wide;
+  };
+  S.onResize(layout);
+  const dummy = new THREE.Object3D();
+  let shift = 0, lastStep = -1;
+
+  S.frame(({ t, dt, sm }) => {
+    btn = damp(btn, btnGoal, 2.2, dt);
+    const sp = through(bal);
+    const K = clamp(Math.max(btn, smooth((sp - .38) / .42)));
+    for (let i = 0; i < tasks.length; i++) {
+      const tk = tasks[i];
+      const delay = moved[i] ? (i % 7) * .045 : 0;
+      const k = smooth((K * 1.35 - delay) / .9);
+      const drop = thumb ? 1 : smooth((t - .15 - i * .012) / .55);
+      const pFrom = tk.p, pTo = plan[i];
+      const x = X(tk.d), z = lerp(Z(pFrom), Z(pTo), k);
+      const yb = lerp(yA[i], yB[i], k) * U + (moved[i] ? Math.sin(Math.PI * k) * 1.4 : 0) + (1 - drop) * 9;
+      const hgt = tk.h * U - .05;
+      dummy.position.set(x, yb + hgt / 2 + .025, z);
+      dummy.scale.set(1.25, hgt, 1.05);
+      dummy.rotation.set(0, moved[i] ? Math.sin(Math.PI * k) * .5 : 0, 0);
+      dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+      // red if the block pokes above capacity
+      const top = (lerp(yA[i], yB[i], k) + tk.h) * U;
+      const want = top > capY + .01 ? RED : base[k > .5 ? pTo : pFrom];
+      colors[i].lerp(want, 1 - Math.exp(-7 * dt));
+      mesh.setColorAt(i, colors[i]);
+    }
+    mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+
+    // UI: steps and meter
+    const step = K > .6 ? 2 : sp > .18 ? 1 : 0;
+    if (step !== lastStep) { steps.forEach((s, i) => s.classList.toggle('on', i === step)); lastStep = step; }
+    const n = Math.round(lerp(OVER_A, OVER_B, smooth((K - .3) / .5)));
+    overN.textContent = n; meter.classList.toggle('ok', n === 0);
+    meter.lastChild.lastChild.textContent = n === 1 ? ' person over capacity this week' : ' people over capacity this week';
+
+    // camera: isometric-ish, scene below the hero text; to the right in the sticky section
+    const inBal = smooth(sp * 4);
+    shift = damp(shift, S.wide ? inBal : 0, 4, dt);
+    const lowered = 1 - inBal;
+    camera.setViewOffset(S.w, S.h, -S.w * .22 * shift, -S.h * (narrow() ? .3 : .27) * lowered, S.w, S.h);
+    const az = .72 + sm.x * .12 + inBal * .15, r = narrow() ? 40 : 31;
+    camera.position.set(Math.sin(az) * r * .78, r * .62 - sm.y * 1.2, Math.cos(az) * r * .78);
+    camera.lookAt(0, 1.1, 0);
+  });
+}
+</script>
+</body>
+</html>

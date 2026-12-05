@@ -53,10 +53,10 @@
   "id": "web",
   "status": "done",
   "group": "What I’ve built",
-  "kicker": "Built · Website design",
+  "kicker": "Built · PHK Studio",
   "icon": "",
-  "title": "Websites, starting with this one.",
-  "text": "I design websites, starting with my own: a 3D night run down a mountain, coded with Claude. I want to turn this into a business.",
+  "title": "PHK Studio: websites that feel like a place.",
+  "text": "I design 3D websites, starting with this one. PHK Studio is where I’m turning that into a business: ready-made designs, custom builds and concept redesigns, all coded with Claude.",
   "tags": [
    "Dec 2026 →",
    "three.js",
@@ -66,15 +66,38 @@
   "projects": [
    {
     "title": "The Fall Line",
-    "kicker": "Dec 2026",
+    "kicker": "My site",
     "status": "live",
     "text": "This site: a 3D night run down a mountain. Every stop is something I’ve done.",
-    "page": "fallline"
+    "page": "fallline",
+    "img": "studio/thumbs/fall-800.jpg"
+   },
+   {
+    "title": "PHK Studio",
+    "kicker": "The studio",
+    "status": "new",
+    "text": "A workshop desk at night where every object is a section. Pick a design, see what it costs, start a site.",
+    "url": "studio/"
+   },
+   {
+    "title": "Whistler Blackcomb redesign",
+    "kicker": "Unofficial concept",
+    "status": "Dec 2026",
+    "text": "A resort site built from real elevation and map data. A design study, not affiliated with the resort.",
+    "url": "studio/concepts/whistler/",
+    "img": "studio/thumbs/wb-800.jpg"
+   },
+   {
+    "title": "Ready-made designs",
+    "kicker": "Spec designs",
+    "status": "Dec 2026",
+    "text": "3D designs for trades, cafés, photographers, startups and more, each one ready to make your own.",
+    "url": "studio/#specs"
    }
   ],
   "essays": [],
   "page": "",
-  "scene": "",
+  "scene": "studio",
   "side": "right"
  },
  {

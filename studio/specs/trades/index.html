@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-spec="trades" data-kind="trades business" data-model="your own house or a job you did">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northline Electric · Licensed electricians</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#ffc21a;--ink:#0f1216;--steel:#1a1f27;--mute:#9aa3af;--paper:#f3f4f6;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 "Archivo",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px;position:relative}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main{position:relative;z-index:1}
+.light{background:var(--paper);color:var(--ink)}
+.dark{background:var(--steel)}
+
+.top{background:var(--accent);color:var(--ink);font:700 13px "Archivo Narrow";text-transform:uppercase;letter-spacing:.06em;position:relative;z-index:11}
+.top .wrap{display:flex;justify-content:space-between;height:34px;align-items:center}
+nav{position:sticky;top:0;z-index:10;background:rgba(15,18,22,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:900 21px "Archivo";letter-spacing:-.01em}
+.logo i{width:40px;height:40px;background:var(--accent);color:var(--ink);display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);font-style:normal}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
+nav ul a{text-decoration:none;color:#cfd5dc}
+nav ul a:hover{color:var(--accent)}
+.call{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--ink);text-decoration:none;font:800 16px "Archivo";padding:13px 20px;border-radius:6px;border:0;cursor:pointer}
+.call svg{width:18px;height:18px}
+.ghost{display:inline-flex;align-items:center;padding:13px 20px;border:2px solid #fff;border-radius:6px;font-weight:800;text-decoration:none;background:rgba(15,18,22,.4)}
+
+.hero{min-height:calc(100vh - 104px);display:flex;align-items:center;padding:60px 0 80px}
+.hero>.wrap,.sticky>.wrap{width:100%}
+.hero .copy{max-width:560px;position:relative}
+.hero .copy::before{content:"";position:absolute;inset:-80px max(-120px, -6vw);z-index:-1;background:radial-gradient(closest-side,rgba(15,18,22,.85),rgba(15,18,22,.5) 60%,transparent);pointer-events:none}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);padding:7px 12px;border-radius:99px;font-size:13.5px;color:#cfd5dc;background:rgba(15,18,22,.6)}
+.tag i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+.hero h1{font:900 clamp(46px,6.4vw,88px)/.92 "Archivo";letter-spacing:-.03em;margin:22px 0 22px;text-transform:uppercase}
+.hero h1 span{color:var(--accent);text-shadow:0 0 30px color-mix(in srgb,var(--accent) 50%,transparent)}
+.hero p{font-size:19px;color:#cfd5dc;max-width:30em;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.status{position:absolute;right:28px;bottom:-40px;font:600 12px "Archivo Narrow";letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
+.status b{color:var(--accent)}
+
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats div{padding:30px 28px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats strong{display:block;font:900 40px "Archivo";letter-spacing:-.02em}
+.stats strong em{font-style:normal;color:var(--accent)}
+.stats span{color:var(--mute);font-size:14px}
+
+section{padding:100px 0}
+.kick{font:700 13px "Archivo Narrow";letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:3px;background:var(--accent)}
+.light .kick{color:#a57400}
+h2{font:900 clamp(34px,4.4vw,56px)/1 "Archivo";letter-spacing:-.025em;text-transform:uppercase;margin:12px 0 18px}
+
+.svc{min-height:150vh;padding:0}
+.svc .sticky{position:sticky;top:104px;min-height:calc(100vh - 104px);display:flex;align-items:center}
+.svcpanel{max-width:500px;background:rgba(15,18,22,.78);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:30px}
+.svcpanel>p{color:#cfd5dc;margin:0 0 20px}
+.list{display:grid;gap:6px}
+.list button{all:unset;cursor:pointer;display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:8px;border:1px solid transparent;transition:.2s}
+.list button svg{width:36px;height:36px;padding:8px;border-radius:6px;background:rgba(255,255,255,.06);color:#cfd5dc;transition:.2s}
+.list button b{display:block;font:800 17px "Archivo"}
+.list button small{color:var(--mute);font-size:14px}
+.list button i{font-style:normal;opacity:0;color:var(--accent);transition:.2s}
+.list button.on{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.list button.on svg{background:var(--accent);color:var(--ink)}
+.list button.on i{opacity:1}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps div{border-top:3px solid var(--accent);padding-top:20px}
+.steps div::before{counter-increment:s;content:"0" counter(s);font:900 46px "Archivo";color:rgba(255,255,255,.14);display:block;line-height:1}
+.steps h4{margin:10px 0 6px;font:800 19px "Archivo"}
+.steps p{margin:0;color:#aab3bf;font-size:15px}
+
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev div{background:#fff;border-radius:10px;padding:26px;border:1px solid #e5e7eb}
+.rev .st{color:#d99c00;letter-spacing:3px;margin-bottom:10px}
+.rev p{margin:0 0 16px;font-size:16px}
+.rev small{color:#5b6470;font-weight:600}
+.sample{font:600 11px "Archivo Narrow";letter-spacing:.12em;text-transform:uppercase;color:#9aa3af;margin:-6px 0 26px}
+
+.qwrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.towns span{border:1.5px solid #c9ced6;border-radius:99px;padding:8px 14px;font-weight:600;font-size:14.5px}
+.quote{background:#fff;color:var(--ink);border-radius:10px;padding:28px;box-shadow:0 30px 80px rgba(15,18,22,.15);border-top:6px solid var(--accent)}
+.quote h3{margin:0 0 4px;font:900 24px "Archivo";text-transform:uppercase}
+.quote p{margin:0 0 18px;color:#5b6470;font-size:14.5px}
+.quote label{display:block;font:700 12px "Archivo Narrow";letter-spacing:.08em;text-transform:uppercase;color:#5b6470;margin:12px 0 5px}
+.quote input,.quote select{width:100%;border:1.5px solid #d6dae0;border-radius:6px;padding:11px 12px;font:15px "Archivo";background:#fafbfc}
+.quote button{width:100%;margin-top:18px;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:15px;font:800 16px "Archivo";cursor:pointer}
+
+.band{background:var(--accent);color:var(--ink);padding:56px 0}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{margin:0;font-size:clamp(28px,3.4vw,44px)}
+.band .call{background:var(--ink);color:#fff;font-size:18px;padding:17px 26px}
+footer{background:var(--ink);color:var(--mute);padding:40px 0 100px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+
+.no-3d .hero{background:radial-gradient(700px 500px at 75% 50%,rgba(255,194,26,.12),transparent 70%)}
+.no-3d #gl{display:none}
+
+@media (max-width:900px){
+  nav ul,.top .hide{display:none}
+  .hero{align-items:flex-start;padding-top:40px;min-height:115vh}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .stats div{border-bottom:1px solid var(--line)}
+  .rev,.qwrap{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .svc .sticky{align-items:flex-end;padding-bottom:24px}
+  .svcpanel{padding:20px}
+  .list button small{display:none}
+  .call .t{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+<div class="top"><div class="wrap"><span data-t="top">⚡ 24/7 emergency service</span><span class="hide">Licensed · Bonded · Insured</span></div></div>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i data-initial>N</i><span data-brand>Northline Electric</span></a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#how">How it works</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#quote">Free quote</a></li></ul>
+  <a class="call" href="#quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="t">(555) 010-2040</span></a>
+</div></nav>
+
+<header class="hero" id="hero"><div class="wrap">
+  <div class="copy">
+    <span class="tag"><i></i><span data-t="tag">Booking this week · 3 slots left</span></span>
+    <h1 data-t="h1">Power done <span>right</span> the first time.</h1>
+    <p data-t="lede">Panel upgrades, EV chargers, renovations and repairs. Upfront prices, clean job sites, and a licensed electrician on every call.</p>
+    <div class="cta"><a class="call" href="#quote">Get a free quote</a><a class="ghost" href="#services" data-t="cta">See inside the walls ↓</a></div>
+  </div>
+  <div class="status" id="status"></div>
+</div></header>
+
+<div class="stats dark"><div class="wrap" data-t="stats">
+  <div><strong>15<em>+</em></strong><span>years in the trade</span></div>
+  <div><strong>2<em>hr</em></strong><span>call-back promise</span></div>
+  <div><strong>4.9<em>★</em></strong><span>average rating</span></div>
+  <div><strong>100<em>%</em></strong><span>work to code, inspected</span></div>
+</div></div>
+
+<section class="svc" id="services"><div class="sticky"><div class="wrap">
+  <div class="svcpanel">
+    <div class="kick">What we do</div><h2 data-t="svcH">See inside the walls.</h2>
+    <p data-t="svcP">Pick a service to see where we'd work.</p>
+    <div class="list" id="svcList" data-t="svcs">
+      <button data-svc="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h3"/></svg><span><b>Panel upgrades</b><small>100 to 200 amp, permits handled</small></span><i>→</i></button>
+      <button data-svc="ev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 18V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v10M3 18h14M15 10h2a2 2 0 0 1 2 2v3a1 1 0 0 0 2 0V8l-2-2"/></svg><span><b>EV chargers</b><small>Level 2 home charging in a day</small></span><i>→</i></button>
+      <button data-svc="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.5 1 2.5h6c0-1 .4-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b>Lighting</b><small>Pot lights, dimmers, outdoor</small></span><i>→</i></button>
+      <button data-svc="reno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg><span><b>Renovations</b><small>Kitchens, basements, additions</small></span><i>→</i></button>
+      <button data-svc="emerg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><span><b>Emergency repairs</b><small>Sparks, smells, no power. 24/7</small></span><i>→</i></button>
+      <button data-svc="insp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span><b>Inspections</b><small>For sales, insurance, peace of mind</small></span><i>→</i></button>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="dark" id="how"><div class="wrap">
+  <div class="kick">How it works</div><h2 style="margin-bottom:40px">Four steps. No surprises.</h2>
+  <div class="steps">
+    <div><h4>Call or book online</h4><p>Tell us what's going on. We call back within two hours.</p></div>
+    <div><h4>Free on-site quote</h4><p>A fixed price in writing before any work starts.</p></div>
+    <div><h4>Clean, safe work</h4><p data-t="clean">Floors covered, dust contained, power back the same day.</p></div>
+    <div><h4>Inspected &amp; guaranteed</h4><p>Permits closed out, plus a 2-year workmanship warranty.</p></div>
+  </div>
+</div></section>
+
+<section class="light" id="reviews"><div class="wrap">
+  <div class="kick">Reviews</div><h2>What neighbours say</h2>
+  <div class="sample">Sample reviews · your real Google reviews go here</div>
+  <div class="rev" data-t="reviews">
+    <div><div class="st">★★★★★</div><p>“Showed up on time, explained everything, and the price was exactly the quote.”</p><small>Sample customer · Panel upgrade</small></div>
+    <div><div class="st">★★★★★</div><p>“EV charger in before lunch. Cleaned up better than they found it.”</p><small>Sample customer · EV charger</small></div>
+    <div><div class="st">★★★★★</div><p>“Called at 10pm with a burning smell. They were here in 40 minutes.”</p><small>Sample customer · Emergency</small></div>
+  </div>
+</div></section>
+
+<section class="light" id="quote" style="padding-top:0"><div class="wrap qwrap">
+  <div><div class="kick">Service area</div><h2>Within 40 km, same week.</h2>
+    <p style="color:#5b6470;max-width:28em">Tell us what you need and we'll call back within two business hours with a time that works.</p>
+    <div class="towns"><span>Your Town</span><span>Northside</span><span>Lakeview</span><span>Riverside</span><span>Westbrook</span><span>Cedar Hill</span><span>+ nearby</span></div></div>
+  <form class="quote">
+    <h3>Free quote</h3><p>We'll call back within 2 business hours.</p>
+    <label for="q1">Name</label><input id="q1" placeholder="Jordan Smith">
+    <label for="q2">Phone</label><input id="q2" placeholder="(555) 000-0000">
+    <label for="q3">What do you need?</label>
+    <select id="q3" data-t="opts"><option>Panel upgrade</option><option>EV charger install</option><option>Lighting</option><option>Renovation wiring</option><option>Something else</option></select>
+    <button>Request my quote →</button>
+  </form>
+</div></section>
+
+<div class="band"><div class="wrap"><h2 data-t="band">Lights flickering? Let's fix it.</h2><a class="call" href="#quote">Book a visit →</a></div></div>
+<footer><div class="wrap"><span>© <span data-brand>Northline Electric</span> · <span data-t="licence">Licence #000000</span></span><span>Mon–Fri 7–6 · Emergencies 24/7</span></div></footer>
+</main>
+
+<script src="themes.js"></script>
+<script src="../spec-kit.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { THREE, stage, accent, on, enter, clamp, lerp, smooth, damp, narrow, thumb, dotTexture, ownModel } from '../spec-3d.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const hero = document.getElementById('hero'), svc = document.getElementById('services');
+const S = stage(document.getElementById('gl'), { activeWhen: [hero, svc], fov: 32 });
+
+/* services list: hover/click picks one; otherwise it cycles on its own */
+const list = document.getElementById('svcList');
+/* the buttons come from the theme (themes.js), so listen on the list; each button's data-mode says what the house shows */
+let svcOn = '', mode = 'all', heldUntil = 0;
+const btns = () => [...list.querySelectorAll('button[data-svc]')];
+function pick(id, hold) {
+  svcOn = id; if (hold) heldUntil = performance.now() + 7000;
+  btns().forEach(b => { b.classList.toggle('on', b.dataset.svc === id); if (b.dataset.svc === id) mode = b.dataset.mode || 'all'; });
+  S && S.kick();
+}
+for (const ev of ['mouseover', 'focusin', 'click'])
+  list.addEventListener(ev, e => { const b = e.target.closest('button[data-svc]'); if (b && (ev !== 'mouseover' || b.dataset.svc !== svcOn)) pick(b.dataset.svc, true); });
+let TH = window.PHKSpec?.theme || null;
+const first = () => btns()[0]?.dataset.svc || '';
+pick(first());
+
+if (S) {
+  const { scene, camera } = S;
+  const BG = 0x0f1216;
+  scene.fog = new THREE.Fog(BG, 22, 48);
+  scene.add(new THREE.HemisphereLight(0x8fa6c0, 0x0a0c10, 0.9));
+  const moon = new THREE.DirectionalLight(0xa9c2ff, 1.3); moon.position.set(-8, 12, 6); scene.add(moon);
+  const warm = new THREE.DirectionalLight(0xffc98a, 0.35); warm.position.set(6, 3, 10); scene.add(warm);
+
+  let A = accent('#ffc21a');
+  const grid = new THREE.GridHelper(70, 70, A.clone().multiplyScalar(0.5), 0x232b36);
+  grid.material.transparent = true; grid.material.opacity = 0.55; scene.add(grid);
+
+  const world = new THREE.Group(); scene.add(world);
+  const house = new THREE.Group(); world.add(house);
+
+  /* rooms (three.js coords: x right, y up, +z toward the street) */
+  const ROOMS = {
+    kitchen: [-1.5, 1.45, 1.1], living: [1.5, 1.45, 0], bed1: [-1.5, 3.75, .1], bed2: [1.5, 3.75, .1], garage: [-4.5, 1.5, 0], attic: [0, 5.3, .1],
+  };
+  const ORDER = ['kitchen', 'living', 'bed1', 'bed2', 'garage', 'attic'];
+  const GLASS_ROOM = { living2: 'living', bed2b: 'bed2' };
+  const lit = {}, goal = {};
+  ORDER.forEach(r => { lit[r] = 0; goal[r] = 0; });
+  const glassMats = {}, halos = [];
+  const halo = dotTexture(128);
+  const xrayMats = [], roofMats = [], utility = [], panelParts = [];
+  const panelGlow = new THREE.MeshBasicMaterial({ color: A.clone() });
+
+  new GLTFLoader().load('house.glb', g => {
+    g.scene.traverse(o => {
+      if (!o.isMesh) return;
+      const n = o.name;
+      if (n.startsWith('Glass_')) {
+        const key = n.slice(6), room = GLASS_ROOM[key] || key;
+        const m = glassMats[room] || (glassMats[room] = new THREE.MeshStandardMaterial({ color: 0x141920, emissive: 0xffd27a, emissiveIntensity: 0, roughness: .2 }));
+        o.material = m;
+        // a soft fake glow in front of each window
+        const box = new THREE.Box3().setFromObject(o), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: 0xffc670, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+        sp.position.copy(c); const s = Math.max(sz.x, sz.z, sz.y) * 2.6; sp.scale.set(s, s * .8, 1);
+        sp.userData.room = room; halos.push(sp); house.add(sp);
+      } else if (n === 'PanelWindow') {
+        o.material = panelGlow; panelParts.push(o);
+      } else {
+        o.material = o.material.clone();
+        o.material.transparent = true;
+        if (/^(RoofSlab|RidgeCap|GarageRoof)/.test(n)) roofMats.push(o.material); else xrayMats.push(o.material);
+      }
+      if (/^(Pole|Crossbar|Insulator|Transformer)/.test(n)) utility.push(o);
+      if (n === 'Panel') panelParts.push(o);
+    });
+    house.add(g.scene); defScene = g.scene;
+    // the space a client's own model is fitted into: the house itself, not the pole, trees or driveway
+    fitBox = new THREE.Box3();
+    g.scene.traverse(o => { if (o.isMesh && /^(Foundation|GroundFloor|UpperFloor|FloorBand|RoofSlab|RidgeCap|Gable|Garage|Chimney)/.test(o.name)) fitBox.expandByObject(o); });
+    restyle(); useModel(window.PHKSpec?.model); S.kick();
+  });
+
+  /* a client's own model (?model=, or uploaded in the site builder) stands in for the sample house */
+  let defScene = null, fitBox = null, own = null, ownMats = [], modelReq = 0;
+  async function useModel(url) {
+    if (!defScene) return;
+    const n = ++modelReq;
+    const m = url ? await ownModel(url, fitBox) : null;
+    if (n !== modelReq) return;                       // a newer choice came in while this one loaded
+    if (own) { house.remove(own); own = null; ownMats = []; }
+    if (m) {
+      m.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; ownMats.push(o.material); } });
+      own = m; house.add(m);
+    }
+    defScene.visible = !own; halos.forEach(h => h.visible = !own);
+    S.kick();
+  }
+  addEventListener('spec:model', e => useModel(e.detail));
+
+  /* wiring: tubes with a pulse running along them */
+  const wireMats = [];
+  function wire(points, room, r = .045) {
+    const path = new THREE.CurvePath();
+    for (let i = 0; i < points.length - 1; i++) path.add(new THREE.LineCurve3(new THREE.Vector3(...points[i]), new THREE.Vector3(...points[i + 1])));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uColor: { value: A.clone() }, uTime: { value: 0 }, uOn: { value: 0 }, uLen: { value: path.getLength() }, uSpeed: { value: 1.2 }, uVis: { value: 0 }, uW: { value: .22 } },
+      vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+      fragmentShader: `uniform vec3 uColor; uniform float uTime,uOn,uLen,uSpeed,uVis,uW; varying vec2 vUv;
+        void main(){ float p=smoothstep(1.-uW,1.,fract(vUv.x*uLen/1.6-uTime*uSpeed));
+          float b=(.12+uOn*(.35+p*2.2))*uVis; gl_FragColor=vec4(uColor*b,1.); }`,
+    });
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(24, points.length * 30), r, 6, false), mat);
+    mesh.userData.room = room; wireMats.push(mat); world.add(mesh);
+    return mat;
+  }
+  const PANEL = [-2.62, 1.35, 2.15];
+  const drop = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-9.6, 7.2, 1.2), new THREE.Vector3(-6.4, 4.2, .2), new THREE.Vector3(-3.05, 3.6, -1));
+  const dropMat = wire(drop.getPoints(24).map(v => v.toArray()), 'service', .035);
+  dropMat.uniforms.uVis.value = 1;
+  const feed = wire([[-3.05, 3.6, -1], [-2.85, 3.6, -1], [-2.85, .35, -1], [-2.85, .35, 2.0], [-2.62, .35, 2.0], PANEL], 'feed');
+  const runs = {
+    kitchen: [PANEL, [-2.62, .35, 2.0], [-1.5, .35, 2.0], [-1.5, .35, 1.1], ROOMS.kitchen],
+    living: [PANEL, [-2.62, .35, 2.0], [1.5, .35, 2.0], [1.5, .35, 0], ROOMS.living],
+    bed1: [PANEL, [-2.62, .35, 2.0], [-2.62, 2.75, 2.0], [-1.5, 2.75, 2.0], [-1.5, 2.75, .1], ROOMS.bed1],
+    bed2: [PANEL, [-2.62, .35, 2.0], [-2.62, 2.75, 2.0], [1.5, 2.75, 2.0], [1.5, 2.75, .1], ROOMS.bed2],
+    garage: [PANEL, [-2.62, .35, 2.0], [-3.4, .35, 2.0], [-4.5, .35, 2.0], [-4.5, .35, 0], ROOMS.garage],
+    attic: [PANEL, [-2.62, .35, 2.0], [-2.62, 4.9, 2.0], [0, 4.9, 2.0], [0, 4.9, .1], ROOMS.attic],
+  };
+  const runMats = {};
+  for (const r of ORDER) runMats[r] = wire(runs[r], r);
+
+  /* glowing room volumes, only seen in x-ray mode */
+  const roomBoxes = {};
+  const SIZES = { kitchen: [2.8, 2.2, 2.0], living: [2.8, 2.2, 4.2], bed1: [2.8, 2.0, 4.2], bed2: [2.8, 2.0, 4.2], garage: [2.8, 2.4, 4.2], attic: [3.2, 1.2, 3.0] };
+  for (const r of ORDER) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(...SIZES[r]), new THREE.MeshBasicMaterial({ color: A.clone(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    m.position.set(...ROOMS[r]); world.add(m); roomBoxes[r] = m;
+  }
+  /* inspection scan plane */
+  const scan = new THREE.Mesh(new THREE.PlaneGeometry(13, 7), new THREE.MeshBasicMaterial({ color: A.clone(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+  scan.rotation.x = -Math.PI / 2; scan.position.set(-1.5, 0, 0); world.add(scan);
+
+  /* what runs through the walls: electricity, water, air, or (roofers, renovators) nothing */
+  const FLOW = { wire: { w: .22, sp: 1.2, fast: 2.2 }, water: { w: .5, sp: 1.9, fast: 3 }, air: { w: .75, sp: .55, fast: .9 }, none: null };
+  let flow = FLOW.wire;
+  function restyle() {
+    const f = TH?.flow || 'wire'; flow = f in FLOW ? FLOW[f] : FLOW.wire;
+    utility.forEach(o => o.visible = f === 'wire');     // the pole and transformer only make sense for power
+    dropMat.visible = f === 'wire';                     // the overhead service drop, too
+    wireMats.forEach(m => { if (m !== dropMat) m.visible = !!flow; });
+    panelParts.forEach(o => o.visible = !!flow);         // the panel stands in for the meter or furnace
+    wireMats.forEach(m => m.uniforms.uW.value = flow ? flow.w : .22);
+    S.kick();
+  }
+  addEventListener('spec:theme', e => { TH = e.detail; pick(first()); restyle(); });
+  restyle();
+
+  on('accent', () => {
+    A = accent('#ffc21a');
+    wireMats.forEach(m => m.uniforms.uColor.value.copy(A));
+    Object.values(roomBoxes).forEach(b => b.material.color.copy(A));
+    scan.material.color.copy(A); panelGlow.color.copy(A);
+    S.kick();
+  });
+
+  const status = document.getElementById('status');
+  let lastCycle = 0, roofK = 0;
+  const target = new THREE.Vector3(-1.5, 2.3, 0);
+  const layout = (w, h) => {
+    const wide = w / h > 1.2;
+    camera.setViewOffset(w, h, wide ? -w * 0.25 : 0, wide ? -h * 0.04 : -h * 0.18, w, h);
+  };
+  S.onResize(layout);
+
+  S.frame(({ t, dt, sm }) => {
+    const hp = clamp(scrollY / Math.max(1, hero.offsetHeight));
+    const x = smooth(enter(svc) * 1.5 - 0.35);        // x-ray amount
+    const now = performance.now();
+
+    // auto-cycle services while the section is on screen
+    if (x > .6 && now > heldUntil && now - lastCycle > 2600) {
+      const ids = btns().map(b => b.dataset.svc);
+      if (ids.length) pick(ids[(ids.indexOf(svcOn) + 1) % ids.length]); lastCycle = now;
+    }
+
+    // power-on intro, then service focus
+    const intro = thumb ? 9 : t;
+    const service = smooth((intro - .3) / .8);
+    dropMat.uniforms.uOn.value = service;
+    const fed = smooth((intro - 1.0) / .4);
+    for (let i = 0; i < ORDER.length; i++) {
+      const r = ORDER[i];
+      let g = smooth((intro - 1.3 - i * .32) / .25);
+      if (x > .3) {
+        if (mode === 'flicker') g = Math.sin(t * 31 + i * 7.3) * Math.sin(t * 13 + i) > .1 ? 1 : .08;
+        else if (mode === 'scan') g = .45;
+        else if (mode === 'all') g = .7;
+        else if (mode === 'roof') g = .12;
+        else g = r === mode.slice(6) ? 1 : .12;
+      }
+      goal[r] = g;
+      lit[r] = mode === 'flicker' && x > .3 ? g : damp(lit[r], g, 8, dt);
+      const m = runMats[r];
+      m.uniforms.uOn.value = Math.min(fed, lit[r]); m.uniforms.uVis.value = flow ? x : 0; m.uniforms.uTime.value = t;
+      m.uniforms.uSpeed.value = flow ? (mode === 'all' && x > .3 ? flow.fast : flow.sp) : 0;
+      if (glassMats[r]) glassMats[r].emissiveIntensity = lit[r] * 2.4;
+      roomBoxes[r].material.opacity = lit[r] * .2 * x;
+    }
+    halos.forEach(h => h.material.opacity = lit[h.userData.room] * .55 * (1 - x * .5));
+    feed.uniforms.uOn.value = fed; feed.uniforms.uVis.value = flow ? x : 0; feed.uniforms.uTime.value = t;
+    if (flow) feed.uniforms.uSpeed.value = flow.sp;
+    dropMat.uniforms.uTime.value = t;
+    panelGlow.color.copy(A).multiplyScalar(.3 + fed * (mode === 'all' && x > .3 ? 1.2 + Math.sin(t * 8) * .3 : .8));
+    const xo = 1 - x * .8;
+    xrayMats.forEach(m => { m.opacity = xo; m.depthWrite = xo > .9; });
+    ownMats.forEach(m => { m.opacity = Math.max(xo, .35); m.depthWrite = xo > .9; });
+    // roof work: the roof stays solid and lights up in the accent; otherwise it goes see-through with the walls
+    roofK = damp(roofK, mode === 'roof' && x > .3 ? 1 : 0, 5, dt);
+    const ro = lerp(xo, 1, roofK);
+    roofMats.forEach(m => { m.opacity = ro; m.depthWrite = ro > .9; m.emissive.copy(A); m.emissiveIntensity = roofK * (.35 + Math.sin(t * 2.4) * .12); });
+    scan.material.opacity = mode === 'scan' ? x * .28 : damp(scan.material.opacity, 0, 6, dt);
+    scan.position.y = (Math.sin(t * 1.3) * .5 + .5) * 6.6;
+    const st = fed > .5 ? (TH?.text?.on || 'Power <b>●</b> on') : (TH?.text?.off || 'Power <b style="color:#6b7280">●</b> connecting');
+    if (status && status.innerHTML !== st) status.innerHTML = st;
+
+    // camera orbit
+    const az = .62 + hp * .35 + x * .25 + sm.x * .12;
+    const el = .3 - sm.y * .05 + x * .08;
+    const r = lerp(narrow() ? 30 : 26, narrow() ? 26 : 23, x);
+    camera.position.set(target.x + Math.sin(az) * Math.cos(el) * r, target.y + Math.sin(el) * r, target.z + Math.cos(az) * Math.cos(el) * r);
+    camera.lookAt(target);
+  });
+}
+</script>
+</body>
+</html>

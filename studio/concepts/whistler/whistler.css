@@ -1,0 +1,267 @@
+/* Whistler Blackcomb concept: styled after the resort's design language
+   (red #bf2c37, heavy uppercase Montserrat headings, light Prompt body, square buttons, slanted grey panels). */
+:root{--red:#bf2c37;--red-d:#9c242d;--ink:#333;--grey:#545454;--mute:#666;--line:#dbdbdc;--panel:#eee;--dark:#4d4d4f;--yellow:#f6d33c;--head:'Montserrat',sans-serif;--body:'Prompt',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:300 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:900;text-transform:uppercase;letter-spacing:.01em;margin:0}
+.red{color:var(--red)}
+.center{text-align:center}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.no-3d #gl{display:none}
+.no-3d .hero,.no-3d #story,.no-3d #mountain{background:linear-gradient(180deg,#2f6fc0,#bcd8f1 70%,#f4f7fb)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:800 12.5px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:15px 26px;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.dark:hover{background:#2f2f31}
+.btn.yellow{background:var(--yellow);color:#000;min-width:200px}
+.btn.yellow:hover{background:#ffde4d}
+
+/* top: notice bar + header */
+.topgrp{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+.promo{background:var(--red);color:#fff;display:flex;align-items:center;gap:18px;padding:0 20px 0 56px;height:38px;font:500 13.5px var(--body);letter-spacing:.02em}
+.promo span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promo b{font-weight:700;text-transform:uppercase}
+.promo a{font-weight:700;text-decoration:none;white-space:nowrap;border-left:1px solid rgba(255,255,255,.4);padding-left:18px}
+.promo button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.nopromo .promo{display:none}
+.hdr{height:74px;display:flex;align-items:center;gap:36px;padding:0 44px;background:linear-gradient(rgba(10,20,34,.45),rgba(10,20,34,0));color:#fff;transition:background .3s,height .3s}
+.solid .hdr{background:var(--red);height:64px}
+.wm{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;padding-right:26px;border-right:1px solid rgba(255,255,255,.5)}
+.wm b{font:900 19px/1 var(--head);text-transform:uppercase;letter-spacing:.02em}
+.wm span{font:600 9.5px/1 var(--head);text-transform:uppercase;letter-spacing:.42em;margin-top:5px}
+.nav{display:flex;gap:30px;align-items:center}
+.nav a{font:400 14px/1.15 var(--body);text-decoration:none;opacity:.95}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.util{margin-left:auto;display:flex;align-items:center;gap:22px;font:400 14px var(--body)}
+.util svg{width:22px;height:22px;display:block}
+.wx{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:400}
+.wx svg{width:28px;height:28px}
+.wx sup{font-size:11px}
+.util a{display:flex;align-items:center;gap:7px;text-decoration:none}
+.sign svg{width:17px;height:17px}
+
+/* labels pinned to 3D points */
+.labels{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;opacity:0;transition:opacity .45s;text-align:center;white-space:nowrap;will-change:transform;color:#fff}
+.lbl b{display:block;font:800 12.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 10px rgba(5,15,30,.6)}
+.lbl small{display:block;font:400 11.5px var(--body);margin-top:3px;text-shadow:0 1px 8px rgba(5,15,30,.7)}
+.lbl::after{content:'';display:block;width:1px;height:24px;margin:6px auto 0;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0))}
+
+main{position:relative;z-index:2;pointer-events:none}
+main>*{pointer-events:auto}   /* the 3D sections (hero, story, map) opt out below, so drags and pinches over them reach the canvas */
+
+/* hero */
+.hero{height:100vh;min-height:620px;position:relative;pointer-events:none}
+.hero::before{content:'';position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(0deg,rgba(8,18,32,.62),rgba(8,18,32,.28) 50%,rgba(8,18,32,0))}
+.hcard{pointer-events:auto;position:absolute;right:6vw;top:150px;width:330px;background:#fff;padding:26px 26px 28px;box-shadow:0 18px 40px rgba(10,20,34,.25)}
+.hcard::after{content:'';position:absolute;left:14px;right:-10px;bottom:-16px;height:40px;background:#d3d7dc;transform:skewY(-4deg);z-index:-1}
+.hk{font:500 13px var(--body);text-transform:uppercase;letter-spacing:.03em;color:#222}
+.hk.w{color:#fff;text-shadow:0 1px 10px rgba(5,15,30,.6)}
+.hcard h2{color:var(--red);font-size:34px;line-height:1.02;margin:8px 0 12px}
+.hcard p{font-size:14.5px;margin:0 0 20px;color:var(--grey)}
+.hcard .btn{width:100%}
+.hcopy{position:absolute;left:44px;bottom:80px;color:#fff}
+.hero h1{font-size:clamp(44px,6.6vw,96px);line-height:.92;margin:10px 0 22px;text-shadow:0 4px 30px rgba(5,15,30,.45)}
+.scrollcue{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;font:700 12px var(--head);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;text-shadow:0 1px 10px rgba(5,15,30,.6)}
+.scrollcue i{width:30px;height:30px;border:2px solid #fff;border-radius:50%;position:relative}
+.scrollcue i::after{content:'';position:absolute;left:50%;top:8px;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateX(-50%) rotate(45deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{top:11px}}
+
+/* booking */
+.book{background:#fff;position:relative;padding:60px 44px 70px}
+.bwrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:50px;align-items:start}
+.bl h2{font-size:38px;line-height:1.02;margin-bottom:16px}
+.bl p{margin:0;font-size:15px;color:var(--grey)}
+.tabs{display:flex;gap:0}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:112px;background:#fff;border:0;border-left:1px solid var(--line);font:500 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#333;cursor:pointer}
+.tabs button:first-child{border-left:0}
+.tabs button svg{width:34px;height:34px;color:#4d4d4f}
+.tabs button.on{background:var(--dark);color:#fff}
+.tabs button.on svg{color:#fff}
+.tabs button:hover:not(.on){background:#f4f4f4}
+.choose{display:flex;gap:22px;align-items:flex-end;margin-top:24px}
+.choose label{display:block;font:500 12px var(--body);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.choose select{appearance:none;-webkit-appearance:none;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center/13px;color:#fff;border:0;font:800 12.5px var(--head);letter-spacing:.04em;text-transform:uppercase;padding:15px 44px 15px 16px;min-width:300px;cursor:pointer}
+.lk{display:inline-block;margin:16px 0 0 342px;color:var(--red);font:500 14px var(--body);text-decoration:none}
+
+/* the descent */
+#story{position:relative;pointer-events:none}
+.beat{height:130vh;padding:0 6vw;display:flex;align-items:flex-start}
+/* section heights follow the trip: drop in, the alpine, the gondola, the long run through the trees, the village */
+.beat:nth-child(1){height:100vh}.beat:nth-child(2){height:125vh}.beat:nth-child(3){height:150vh}.beat:nth-child(4){height:510vh}.beat:nth-child(5){height:190vh}
+.beat.right{justify-content:flex-end}
+.card{pointer-events:auto;position:sticky;top:30vh;width:min(400px,100%);background:#fff;padding:28px 30px 30px;box-shadow:0 18px 40px rgba(10,20,34,.22)}
+.card::after{content:'';position:absolute;left:14px;right:-10px;bottom:-14px;height:36px;background:rgba(211,215,220,.9);transform:skewY(-3deg);z-index:-1}
+.ck{font:600 12.5px var(--body);text-transform:uppercase;letter-spacing:.06em;color:#000}
+.card h2{color:var(--red);font-size:31px;line-height:1.02;margin:8px 0 12px}
+.card p{margin:0;font-size:15px;color:var(--grey)}
+.card .btn{margin-top:20px}
+.stats4{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:6px}
+.stats4 b{display:block;font:900 34px/1 var(--head);color:#222}
+.stats4 span{font-size:13.5px;color:var(--mute)}
+
+/* trail map */
+#mountain{height:100vh;position:relative;pointer-events:none}
+/* the map controls: labels and buttons never highlight when a click-drag slips across them; the status figures still can */
+.panel .seg,.panel .grp>span,.panel .zoom,.panel .ck,#tip{-webkit-user-select:none;user-select:none}
+.panel{pointer-events:auto;position:absolute;left:44px;top:130px;width:360px;max-height:calc(100% - 150px);overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:24px 24px 20px;box-shadow:0 18px 40px rgba(10,20,34,.22)}
+.panel h2{color:var(--red);font-size:28px;line-height:1.02;margin:8px 0 8px}
+.sm{font-size:14px;color:var(--grey);margin:0 0 6px}
+.grp{margin-top:16px}
+.grp>span{display:flex;justify-content:space-between;font:500 11.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#000;margin-bottom:8px}
+.grp>span b{font-family:var(--head);font-weight:800;letter-spacing:.04em}
+.seg{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line)}
+.seg button{flex:1;font:500 12px var(--body);letter-spacing:.04em;color:#333;background:#fff;border:0;border-left:1px solid var(--line);padding:9px 6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--dark);color:#fff}
+.seg i{width:9px;height:9px;display:inline-block}
+.seg i.g{background:#22a45d;border-radius:50%}.seg i.b{background:#1f6fd1}.seg i.x{background:#111;transform:rotate(45deg)}
+.seg button.on i.x{background:#fff}
+input[type=range]{width:100%;accent-color:var(--red)}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.status dt{font:500 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.status dd{margin:2px 0 0;font:900 18px var(--head);color:#222}
+.status dd.warn{color:var(--red)}
+.hint{position:absolute;right:44px;bottom:36px;font:700 11.5px var(--head);letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(5,15,30,.6)}
+.tip{position:fixed;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .15s;background:#fff;color:#222;box-shadow:0 10px 24px rgba(10,20,34,.25);padding:9px 12px;font:400 13px var(--body);white-space:nowrap}
+.tip b{display:block;font:900 14px var(--head);text-transform:uppercase;color:var(--red)}
+.tip i{display:inline-block;width:8px;height:8px;margin-right:6px}
+
+/* activities */
+.acts{background:#fff;padding:80px 0 60px;position:relative}
+.acts h2{font-size:42px}
+.sub{text-align:center;font:500 13.5px var(--body);text-transform:uppercase;letter-spacing:.02em;margin-top:6px}
+.sub a{color:var(--red);text-decoration:none;display:block}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--red);margin:18px auto 34px;max-width:620px}
+.rule i{flex:1;height:2px;background:var(--red)}
+.rule svg{width:40px;height:16px}
+.car{position:relative;max-width:1280px;margin:0 auto;padding:0 60px}
+.track{display:flex;gap:16px;justify-content:center;align-items:center;min-height:430px}
+.act{flex:0 0 220px;background:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(10,20,34,.14);transition:flex-basis .4s,transform .4s,background .4s;overflow:hidden}
+.act .img{height:200px;background:#c9d6e3 center/cover;transition:height .4s}
+.act .t{padding:16px 18px 18px}
+.act h3{font-size:15px;color:var(--red);line-height:1.15}
+.act p{display:none;font-size:13.5px;margin:8px 0 12px}
+.act span{display:none;font:600 13.5px var(--body)}
+.act.on{flex-basis:300px;background:var(--red);color:#fff;transform:translateY(-6px)}
+.act.on .img{height:240px}
+.act.on h3{color:#fff;font-size:19px}
+.act.on p,.act.on span{display:block}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;font-size:42px;line-height:1;color:#333;cursor:pointer;z-index:2}
+.arr.l{left:8px}.arr.r{right:8px}
+.cnt{text-align:center;font:500 14px var(--body);margin-top:20px}
+
+/* stats */
+.stats{position:relative;padding:110px 44px 120px;background:#fff}
+.stats::before{content:'';position:absolute;inset:40px 0 30px;background:var(--panel);clip-path:polygon(0 6%,100% 0,100% 94%,0 100%)}
+.swrap{position:relative;max-width:1100px;margin:0 auto}
+.ck.dark{color:#000}
+.stats h2{font-size:42px;margin:6px 0 30px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff}
+.sgrid div{padding:24px 26px;border:1px solid var(--line);margin:-1px 0 0 -1px}
+.sgrid span{display:block;font:500 12px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.sgrid b{font:900 34px/1.1 var(--head);color:var(--red)}
+.terrain{margin-top:26px}
+.tb{display:flex;height:14px}
+.tb i{display:block}
+.tl{display:flex;margin-top:8px;font:500 12.5px var(--body);color:#222}
+
+/* footer */
+.foot{background:#333;color:#ddd;padding:56px 44px 40px}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1100px;margin:0 auto}
+.fcols h4{font:800 13px var(--head);text-transform:uppercase;letter-spacing:.1em;color:#fff;margin:0 0 12px}
+.fcols a{display:block;font-size:14.5px;text-decoration:none;color:#ccc;margin:6px 0}
+.fcols a:hover{color:#fff}
+.legal{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid #4a4a4a;font-size:13px;color:#aaa}
+.legal b{color:#fff}
+
+@media (max-width:980px){
+  .nav{display:none}
+  .bwrap{grid-template-columns:1fr;gap:24px}
+  .lk{margin-left:0}
+}
+/* tablets and small laptops: a 400px card would sit over the middle of the frame, where the subject is, so pin it to a lower corner */
+@media (min-width:761px) and (max-width:1100px){
+  .beat{align-items:flex-end}
+  .card{top:auto;bottom:40px;margin-bottom:40px}
+}
+@media (max-width:760px){
+  .promo{padding:0 10px;height:auto;min-height:38px;font-size:12px;gap:10px}
+  .promo span{white-space:normal;text-align:left;padding:6px 0}
+  .promo a{display:none}
+  .hdr{padding:0 16px;height:60px}
+  .util .wx,.util .sign{display:none}
+  .hcard{left:16px;right:16px;top:auto;bottom:24px;width:auto;padding:18px}
+  .hcard h2{font-size:26px}
+  .hcard p{display:none}
+  .hcopy{left:16px;right:16px;top:130px;bottom:auto}
+  .book{padding:40px 16px 50px}
+  .bl h2{font-size:28px}
+  .tabs button{height:86px;font-size:10px;letter-spacing:.06em}
+  .tabs button svg{width:26px;height:26px}
+  .choose{flex-direction:column;align-items:stretch}
+  .choose select{min-width:0;width:100%}
+  .beat{padding:0 16px;align-items:flex-end}
+  .beat.right{justify-content:flex-start}
+  .card{top:auto;bottom:40px;margin-bottom:40px;padding:20px 22px 22px}
+  .card h2{font-size:24px}
+  .panel{left:12px;right:12px;top:auto;bottom:16px;width:auto;padding:16px}
+  .panel h2,.panel .sm,.hint{display:none}
+  .acts h2,.stats h2{font-size:30px}
+  .car{padding:0}
+  .track{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 20px;min-height:0}
+  .act{flex-basis:250px;scroll-snap-align:center}
+  .act .img{height:170px}
+  .act p,.act span{display:block}
+  .act.on{transform:none}
+  .arr{display:none}
+  .stats{padding:80px 16px}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .sgrid b{font-size:24px}
+  .tl{font-size:10.5px}
+  .fcols{grid-template-columns:1fr}
+  .foot{padding:40px 16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scrollcue i::after{animation:none}}
+
+/* trail map extras */
+.panel .grp .zoom{display:flex;gap:6px;margin-top:8px}
+.panel .grp .zoom button{width:36px;height:32px;border:1px solid #c9c9c9;background:#fff;font:600 18px/1 var(--head);color:var(--dark);cursor:pointer}
+.panel .grp .zoom button:hover{background:var(--dark);color:#fff}
+.panel .osm{margin:12px 0 0;font:400 11px/1.4 var(--body);color:#777}
+.panel .osm a{color:inherit}
+
+@media (max-width:760px){
+  .panel .sm,.panel .grp:has(#focus){display:none}
+  .panel .grp{margin-top:10px}
+  .panel h2{font-size:22px}
+}
+/* short landscape screens (phones on their side): a slimmer header and compact cards pinned low in a corner,
+   so the card fits under the header and the scene still shows beside it */
+@media (max-height:520px) and (min-width:561px){
+  .hdr,.solid .hdr{height:52px}
+  .beat{align-items:flex-end;padding:0 3vw}
+  .card{top:auto;bottom:10px;margin-bottom:10px;width:min(340px,44vw);padding:12px 16px 14px}
+  .card::after{bottom:-8px;height:20px}
+  .ck{font-size:10.5px}
+  .card h2{font-size:18px;margin:3px 0 5px}
+  .card p{font-size:12px;line-height:1.4}
+  .card .btn{margin-top:8px;padding:9px 14px;font-size:10.5px}
+  .stats4{grid-template-columns:repeat(4,auto);gap:4px 12px}
+  .stats4 b{font-size:18px}
+  .stats4 span{font-size:10px;line-height:1.2;display:block}
+  .hero{min-height:0}
+  .hcard{top:auto;bottom:18px;right:3vw;width:min(300px,40vw);padding:12px 16px 14px}
+  .hcard::after{bottom:-8px;height:20px}
+  .hcard h2{font-size:20px;margin:3px 0 5px}
+  .hcard p{font-size:12px;line-height:1.4;margin:0 0 10px}
+  .hcard .btn{padding:9px 14px;font-size:10.5px}
+  .hcopy{left:3vw;bottom:18px}
+  .hero h1{font-size:34px;margin:6px 0 12px}
+  .panel{left:3vw;top:98px;width:min(320px,42vw);max-height:calc(100% - 108px);padding:12px 14px}
+  .panel h2,.panel .sm,.hint{display:none}
+  .panel .grp{margin-top:8px}
+}

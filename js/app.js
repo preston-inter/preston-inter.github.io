@@ -1,6 +1,7 @@
 try{ await Promise.race([Promise.all(['400','600','700','800'].map(w=>document.fonts.load(w+' 40px Manrope'))),new Promise(r=>setTimeout(r,2500))]); }catch(e){}
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -29,7 +30,8 @@ const SID_FOG=(CHECKPOINTS.find(c=>c.scene==='fog'&&c.status!=='goal')||{}).id;
   await Promise.all([...want].map(async k=>{ let r=DRAFT?await fetch('content/draft/pages/'+k+'.html'):null; if(!r||!r.ok) r=await fetch('content/pages/'+k+'.html'); if(r.ok) CASES[k]=await r.text(); })); }
 // the checkpoint list (content/checkpoints.json) in the shape the scene code uses
 const essayRow=k=>`<button class="essay" data-essay="${k}"><div class="tag${ESSAYS[k].own?' own':''}">${ESSAYS[k].tag} · ${ESSAYS[k].status}</div><div class="t">${ESSAYS[k].t}<span>READ →</span></div></button>`;
-const projRow=pr=>`<${pr.page?'button':'div'} class="essay proj${pr.page?'':' soon'}"${pr.page?` data-page="${pr.page}"`:''}><div class="tag">${pr.kicker||'Project'}${pr.status?' · '+pr.status:''}</div><div class="t">${pr.title}<span>${pr.page?'OPEN →':''}</span></div>${pr.text?`<div class="pt">${pr.text}</div>`:''}</${pr.page?'button':'div'}>`;
+const projRow=pr=>{ const tag=pr.url?'a':pr.page?'button':'div', at=pr.url?` href="${pr.url}"${/^https?:/.test(pr.url)?' target="_blank" rel="noopener"':''}`:pr.page?` data-page="${pr.page}"`:'';
+  return `<${tag} class="essay proj${pr.page||pr.url?'':' soon'}"${at}>${pr.img?`<img class="pi" data-src="${pr.img}" alt="">`:''}<div class="tag">${pr.kicker||'Project'}${pr.status?' · '+pr.status:''}</div><div class="t">${pr.title}<span>${pr.url?'VISIT →':pr.page?'OPEN →':''}</span></div>${pr.text?`<div class="pt">${pr.text}</div>`:''}</${tag}>`; };
 const STOPS=CHECKPOINTS.map((c,i)=>({id:c.id, n:String(i+1).padStart(2,'0'), side:c.side, k:(c.icon?`<img src="${c.icon}" alt="">`:'')+c.kicker, t:c.title, p:c.text, m:c.tags||[],
   d:(c.essays||[]).map(essayRow).join('')+(c.projects||[]).map(projRow).join('')+(c.details||''), case:CASES[c.page]?c.page:undefined, caseLabel:(c.pageLabel||'Open case study').toUpperCase(), goal:c.status==='goal'||undefined, focus:c.id===SID_FOG||undefined, shots:c.scene==='photos'||undefined, essays:!!(c.essays&&c.essays.length), group:c.group||''}));
 const S=id=>STOPS.find(s=>s.id===id);
@@ -105,8 +107,37 @@ function closeCase(){ if(caseStack.length>1){ caseStack.pop(); const k=caseStack
 caseX.onclick=closeCase; addEventListener('keydown',e=>{ if(e.key==='Escape') closeCase(); });
 
 /* ================= live 3D: a trail map you ski down (v8) ================= */
+/* reader */
+const reader=document.getElementById('reader'), rb=document.getElementById('readerBody');
+function openReader(k){const e=ESSAYS[k]; const K=Object.keys(ESSAYS), ix=K.indexOf(k), pv=K[(ix+K.length-1)%K.length], nx=K[(ix+1)%K.length];
+  rb.innerHTML=`<div class="rk" style="color:${e.own?'var(--lamp)':'var(--track)'}">${e.tag} · ${e.status}</div><h2>${e.t}</h2>${e.dek?`<p class="dek">${e.dek}</p>`:''}${e.ans?`<div class="ans"><span>Short answer</span>${e.ans}</div>`:''}${e.body}<h4>Economics I used</h4><div class="chips">${e.chips.map(c=>`<span>${c}</span>`).join('')}</div><div class="note">${e.note}</div>
+   <nav class="rnav"><button data-e="${pv}">← ${ESSAYS[pv].t}</button><button data-e="${nx}">${ESSAYS[nx].t} →</button></nav>`;
+  rb.querySelectorAll('.rnav button').forEach(b=>b.onclick=()=>openReader(b.dataset.e)); rb.closest('.doc').scrollTop=0; reader.classList.add('on');}
+const closeReader=()=>reader.classList.remove('on');
+document.getElementById('readerX').onclick=closeReader; reader.onclick=e=>{if(e.target===reader)closeReader();}; addEventListener('keydown',e=>{if(e.key==='Escape')closeReader();});
+{ const art=s=>`<article id="l-${s.id}"><div class="ak">${s.n} · ${s.k.replace(/<img[^>]*>/,'')}</div><h2>${s.t}</h2><p class="lp">${s.p}</p><div class="lm">${s.m.join(' · ')}</div><div class="detail">${s.d}</div>${s.case?`<button class="more case" data-case="${s.case}">${s.caseLabel}</button>`:''}</article>`;
+  const G=[]; STOPS.filter(s=>!s.goal).forEach(s=>{ const g=s.group||'More'; let e=G.find(x=>x[0]===g); if(!e) G.push(e=[g,[]]); e[1].push(s.id); });
+  const goals=STOPS.filter(s=>s.goal);
+  const goalsArt=`<article id="l-goals" class="goals"><div class="ak">${goals.length?goals[0].n+(goals.length>1?"–"+goals[goals.length-1].n:""):""} · The plan</div><h2>Where the line goes.</h2><p class="lp">The dashed part of the route. A plan, not a promise.</p><div class="detail"><ul>${goals.map(g=>`<li class="row"><span>${g.k}</span><span><b>${g.t}</b>${g.p}</span></li>`).join('')}</ul></div></article>`;
+  document.getElementById('listIn').innerHTML=`<header class="lhead"><div class="kick">High school student · Builder · Photographer · Future economist</div><h1>Preston Hawkins Kavanagh</h1><p class="lede">I grew up in a small town outside Ottawa and live in Riyadh now. I build software, write about economics and shoot sports, and I’m heading toward international economics and policy. This is the plain reading version of the mountain.</p><nav class="toc">${G.map(([g,ids])=>`<button data-go="l-${ids[0]}">${g}</button>`).join('')}<button data-go="l-contact">Contact</button></nav></header>`+G.map(([g,ids])=>`<div class="grp">${g}</div>`+ids.map(id=>art(S(id))).join('')+(g==='Now and next'?goalsArt:'')).join(''); }
+document.querySelectorAll('#list [data-case]').forEach(b=>b.onclick=()=>openCase(b.dataset.case));
+document.querySelectorAll('#list .detail [data-page]').forEach(b=>b.onclick=()=>openCase(b.dataset.page));
+document.querySelectorAll('#list [data-essay]').forEach(b=>b.onclick=()=>openReader(b.dataset.essay));
+const list=document.getElementById('list'), lb=document.getElementById('listBtn');
+document.getElementById('listIn').insertAdjacentHTML('beforeend','<div class="grp">Contact</div><article id="l-contact"><h2>Find me here.</h2><p class="lp">No public email yet. Message me on Instagram, or find the projects below.</p><div class="links" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px">'+[...document.querySelectorAll('#end .links a')].map(a=>a.outerHTML).join('')+'</div></article>');
+document.querySelectorAll('#list [data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
+document.getElementById('endTop').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+const setList=on=>{ list.classList.toggle('on',on); lb.classList.toggle('on',on); lb.textContent=on?'← BACK TO THE LINE':'LIST VIEW'; };
+lb.onclick=()=>setList(!list.classList.contains('on'));
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&list.classList.contains('on')&&!document.querySelector('#case.on,#reader.on')) setList(false); },true);
+
+/* no WebGL (or it fails to start): the plain list is the whole site */
+const NO3D=(()=>{ if(document.documentElement.classList.contains('no-3d')) return true; try{ const c=document.createElement('canvas'); return !(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return true; } })();
+const goPlain=()=>{ document.documentElement.classList.add('no-3d'); document.getElementById('loading')?.remove(); setList(true); document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;}); };
+if(NO3D){ goPlain(); await new Promise(()=>{}); }
+const tick=()=>new Promise(r=>setTimeout(r,0));   /* yield between build steps so no single task blocks for long */
 const canvas=document.getElementById('gl');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+let renderer; try{ renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'}); }catch(e){ goPlain(); await new Promise(()=>{}); }
 let DPR_MAX=Math.min(devicePixelRatio,1.5), dpr=Math.min(devicePixelRatio,1.25); renderer.setPixelRatio(dpr); renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.3; renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -131,6 +162,7 @@ const LX=px=>(px-1200)/100, LZ=py=>py/100, PX=x=>x*100+1200, PY=z=>z*100;
 const sm=(a,b,t)=>{t=clamp((t-a)/(b-a),0,1);return t*t*(3-2*t);};
 const easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 
+await tick();
 /* ---------- the land ---------- */
 // AutoTrade: the equity curve is a natural ridge you ride along
 const CHX0=CH.x0-40, CHX1=CH.x1+40, CHY0=CH.y0-260, CHY1=CH.y1+260;
@@ -185,6 +217,7 @@ const heightAt=(x,z)=>H(PX(x),PY(z));
 { const n=1400, p=new Float32Array(n*3); for(let i=0;i<n;i++){ const th=Math.random()*Math.PI*2, ph=Math.random()*Math.PI*.42; const R=600; p[i*3]=R*Math.sin(ph)*Math.cos(th); p[i*3+1]=R*Math.cos(ph)+40; p[i*3+2]=R*Math.sin(ph)*Math.sin(th)-150; }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(p,3)); scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xcfe0ff,size:1.4,sizeAttenuation:false,fog:false,transparent:true,opacity:.8}))); }
 
+await tick();
 /* ---------- the line ---------- */
 const flat=new THREE.CatmullRomCurve3(W.map(([x,y])=>new THREE.Vector3(LX(x),0,LZ(y))),false,'centripetal');
 const NSMP=2600, flatPts=flat.getSpacedPoints(NSMP), NP=flatPts.length;
@@ -253,6 +286,7 @@ const fracA=L=>clamp(L/LA,0,1), fracB=L=>clamp((L-LA)/(total-LA),0,1);
   if(rp.length>4){ const rc=new THREE.CatmullRomCurve3(rp); scene.add(new THREE.Mesh(new THREE.TubeGeometry(rc,rp.length*4,.025,5,false),new THREE.MeshStandardMaterial({color:0xe0702e,roughness:.6})));
     const stakeM=new THREE.MeshStandardMaterial({color:0x9aa4b2,metalness:.7,roughness:.35}); rp.forEach((p,i)=>{ if(i%5) return; const st=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.1,6),stakeM); st.position.set(p.x,p.y-.45,p.z); scene.add(st); }); } }
 
+await tick();
 /* ---------- features ---------- */
 const white=new THREE.MeshStandardMaterial({color:0x7f93ad,flatShading:true,roughness:.8}), steel=new THREE.MeshStandardMaterial({color:0xb7c0cc,metalness:.85,roughness:.25}), railM=new THREE.MeshStandardMaterial({color:0xf2c14e,metalness:.5,roughness:.35,emissive:0x3a2a00});
 const snowFeat=new THREE.MeshStandardMaterial({color:0xeef3fa,roughness:.95,emissive:0x0b1220}); const edgeM=new THREE.LineBasicMaterial({color:0x4d86ff,transparent:true,opacity:.75});
@@ -380,30 +414,44 @@ SIG.forEach(([k,,,, ,c])=>{ const [px,py]=chartPts[k]; const x=LX(px), z=LZ(py)-
     const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),up?eUp:eDn); e.position.copy(body.position); e.rotation.y=rot; cg.add(e);
     const wick=new THREE.Mesh(new THREE.BoxGeometry(.03,h+.5,.03),up?upM:dnM); wick.position.copy(body.position); cg.add(wick); scene.add(cg); REVEAL.push([cg,Lof(bx,by)-.3,.6]); }
 }
+/* Blender scenery (tools/fallline/build_fallline.py): pine, log lodge, PHK Studio hut. Fronts face -Z in the file, so they turn to face the camera. */
+const GLTF=new GLTFLoader(); { const dr=new DRACOLoader(); dr.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/'); GLTF.setDRACOLoader(dr); }
+const FL=(await GLTF.loadAsync('assets/fallline.glb')).scene; FL.updateMatrixWorld(true);
+const model=(n,ry=Math.PI)=>{ const g=FL.getObjectByName(n).clone(true); g.position.set(0,0,0); g.rotation.set(0,ry,0); g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); return g; };
+const groundUnder=(x,z,pts)=>Math.min(...pts.map(([dx,dz])=>heightAt(x+dx,z+dz)));
 /* lodge at "Now": off the line, cleared, lit */
-const LODGE={x:LX(stopAt[SID.lodge][0])-6.5, z:LZ(stopAt[SID.lodge][1])+1.5};
-{ const parts=[[0,0,3.6],[4.8,1.4,2.6]]; const clear=()=>{ let mn=1e9; for(let i=Math.max(0,iNowS-260);i<Math.min(NP,iNowS+260);i++){ const q=flatPts[i]; for(const [dx,dz,r] of parts){ mn=Math.min(mn,Math.hypot(q.x-(LODGE.x+dx),q.z-(LODGE.z+dz))-r); } } return mn; };
+const LODGE={x:LX(stopAt[SID.lodge][0])-4.2, z:LZ(stopAt[SID.lodge][1])+4.5};
+{ const parts=[[0,0,4],[-.9,5.3,2.6]]; const clear=()=>{ let mn=1e9; for(let i=Math.max(0,iNowS-260);i<Math.min(NP,iNowS+260);i++){ const q=flatPts[i]; for(const [dx,dz,r] of parts){ mn=Math.min(mn,Math.hypot(q.x-(LODGE.x+dx),q.z-(LODGE.z+dz))-r); } } return mn; };
   for(let k=0;k<40&&clear()<1.6;k++){ LODGE.x-=.35; LODGE.z+=.12; } }
-{ const wallM=new THREE.MeshStandardMaterial({color:0x5a3f2e,flatShading:true,roughness:.9}), roofM=new THREE.MeshStandardMaterial({color:0xdfe6ef,flatShading:true}), winM=new THREE.MeshBasicMaterial({color:0xffc477});
-  [[0,0,5,2.8,3.6],[4.8,1.4,3,2.2,2.8]].forEach(([dx,dz,w,hh,d])=>{ const g=new THREE.Group();
-    const wall=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),wallM); wall.position.y=hh/2; wall.castShadow=true; g.add(wall);
-    const roof=new THREE.Mesh(new THREE.CylinderGeometry(0,Math.hypot(w,d)*.62,1.9,4,1),roofM); roof.position.y=hh+.95; roof.rotation.y=Math.PI/4; roof.scale.set(w/Math.hypot(w,d)*1.42,1,d/Math.hypot(w,d)*1.42); roof.castShadow=true; g.add(roof);
-    for(let k=-1;k<=1;k++){ const win=new THREE.Mesh(new THREE.PlaneGeometry(.62,.62),winM); win.position.set(k*w/3.2,hh*.55,d/2+.01); g.add(win); }
-    const x=LODGE.x+dx, z=LODGE.z+dz; g.position.set(x,heightAt(x,z)-.1,z); scene.add(g); });
-  const glow=new THREE.PointLight(0xffb066,30,16,1.5); glow.position.set(LODGE.x+2,heightAt(LODGE.x,LODGE.z)+3,LODGE.z+3.5); GLOWS.push(glow);
+{ const g=model('Lodge',-Math.PI/2); const foot=[[-2.4,-3.4],[2.4,-3.4],[-2.4,3.4],[2.4,3.4],[-2.5,7],[.7,7]];   /* porch faces the rider (+x), the wing runs downhill */
+  g.position.set(LODGE.x,groundUnder(LODGE.x,LODGE.z,foot)-.15,LODGE.z); scene.add(g);
+  const glow=new THREE.PointLight(0xffb066,30,16,1.5); glow.position.set(LODGE.x+4.2,heightAt(LODGE.x,LODGE.z)+2.6,LODGE.z); GLOWS.push(glow);
 }
+/* PHK Studio hut: beside the checkpoint with scene "studio", off the line, glass front lit */
+const SID_STUDIO=(CHECKPOINTS.find(c=>c.scene==='studio'&&c.status!=='goal')||{}).id; let HUT=null;
+if(SID_STUDIO&&stopAt[SID_STUDIO]){ const [sx,sy]=stopAt[SID_STUDIO]; const iS=idxPx(sx,sy);
+  const tan=flatPts[Math.min(NP-1,iS+8)].clone().sub(flatPts[Math.max(0,iS-8)]).normalize(), nrm=new THREE.Vector3(-tan.z,0,tan.x);
+  const clearAt=(x,z)=>{ let mn=1e9; for(let i=Math.max(0,iS-300);i<Math.min(NP,iS+300);i++){ const q=flatPts[i]; mn=Math.min(mn,Math.hypot(q.x-x,q.z-z)); } return mn; };
+  let best=null; const pref=(S(SID_STUDIO).side==='right'?-1:1)*Math.sign(nrm.x||1);   /* the camera looks back uphill, so screen-left is -x: keep the hut out from under the panel */
+  for(const sd of [pref,-pref]){ for(let d=5;d<16;d+=.5){ const x=flatPts[iS].x+nrm.x*d*sd, z=flatPts[iS].z+nrm.z*d*sd-1; if(clearAt(x,z)>3.6){ best={x,z,d}; break; } } if(best) break; }
+  if(best){ HUT=best; const g=model('StudioHut'); const foot=[[-2.3,-1.9],[2.3,-1.9],[-2.3,2.3],[2.3,2.3]];
+    g.position.set(HUT.x,groundUnder(HUT.x,HUT.z,foot)-.1,HUT.z); scene.add(g);
+    g.traverse(o=>{ if(!o.isMesh) return; if(o.material.name==='Glass'){ o.material.depthWrite=false; o.renderOrder=2; } if(!/^HutShell/.test(o.name)) o.castShadow=false; });
+    const glow=new THREE.PointLight(0xffb066,9,10,1.6); glow.position.set(HUT.x,g.position.y+1.4,HUT.z+2.2); GLOWS.push(glow); } }
 
+
+await tick();
 /* ---------- glades, forest, rocks ---------- */
 const block=new Set(); const ck=(x,z)=>Math.round(x/1.2)*10000+Math.round(z/1.2);
 flatPts.forEach((p,i)=>{ if(i%2) return; for(let a=-3;a<=3;a++) for(let b=-3;b<=3;b++) block.add(ck(p.x+a*.8,p.z+b*.8)); });
 const blockRect=(x0,x1,z0,z1)=>{ for(let x=x0;x<=x1;x+=.6) for(let z=z0;z<=z1;z+=.6) block.add(ck(x,z)); };
 blockRect(LAPTOP.x0-5,LAPTOP.x1+5,LAPTOP.z-7,LAPTOP.z+6);
-blockRect(LODGE.x-5,LODGE.x+10,LODGE.z-4,LODGE.z+7);
+blockRect(LODGE.x-5,LODGE.x+6,LODGE.z-5,LODGE.z+10);
+if(HUT) blockRect(HUT.x-4,HUT.x+4,HUT.z-4,HUT.z+5);
 blockRect(LX(1250),LX(3200),LZ(7050+DN),LZ(7450+DN)+7);
 blockRect(pts3[F.j0].x-6,pts3[F.jLand].x+6,pts3[F.jLip].z-5,pts3[F.jLip].z+6);
 blockRect(LX(CH.x0)-2,LX(CH.x1)+2,LZ(CH.y0)-1.5,LZ(CH.y1)+1.5);
-{ const foliage=new THREE.ConeGeometry(1,1,12,2); foliage.translate(0,.5,0);
-  const treeMatF=new THREE.MeshStandardMaterial({color:0x2f5e4f,roughness:.85}), snowCap=new THREE.MeshStandardMaterial({color:0xe6edf6,roughness:.8}), trunkM=new THREE.MeshStandardMaterial({color:0x2a1e18,roughness:1});
+{
   const spots=[]; let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
   for(let x=-44;x<48;x+=1.25) for(let z=-10;z<98;z+=1.25){
     const jx=x+(rnd()-.5)*1.1, jz=z+(rnd()-.5)*1.1; const h=heightAt(jx,jz); if(h<.3||h>40.5) continue; if(peakH(PX(jx),PY(jz))>h-.5&&h>10&&rnd()>.12*(1-sm(10,20,h))) continue;
@@ -412,14 +460,12 @@ blockRect(LX(CH.x0)-2,LX(CH.x1)+2,LZ(CH.y0)-1.5,LZ(CH.y1)+1.5);
     const dens = (nearRoute ? .3+.4*glade : .55+.35*glade)*(h>33?.55:1);
     if(rnd()>dens || block.has(ck(jx,jz))) continue;
     spots.push([jx,h,jz,(.6+rnd()*.65)*(h>30?.8:1),rnd()*6]); }
-  const n=spots.length; const tiers=[[1.6,2.1,0],[1.25,1.8,1.1],[.85,1.5,2.1]];
-  const meshes=tiers.map(()=>new THREE.InstancedMesh(foliage,treeMatF,n)), caps=new THREE.InstancedMesh(foliage,snowCap,n), trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.16,1,5).translate(0,.5,0),trunkM,n);
-  const m=new THREE.Matrix4(), q=new THREE.Quaternion(), e=new THREE.Euler();
-  spots.forEach(([x,h,z,s,r],i)=>{ q.setFromEuler(e.set(0,r,0));
-    trunks.setMatrixAt(i,m.compose(new THREE.Vector3(x,h-.1,z),q,new THREE.Vector3(s,s*.9,s)));
-    tiers.forEach(([rad,ht,y0],k)=>meshes[k].setMatrixAt(i,m.compose(new THREE.Vector3(x,h+.5*s+y0*s,z),q,new THREE.Vector3(rad*s,ht*s,rad*s))));
-    caps.setMatrixAt(i,m.compose(new THREE.Vector3(x,h+.5*s+2.45*s,z),q,new THREE.Vector3(.62*s,1.05*s,.62*s))); });
-  [...meshes,caps,trunks].forEach(o=>{o.castShadow=true; o.receiveShadow=true; scene.add(o);});
+  const n=spots.length, pine=FL.getObjectByName('Pine'), parts=[]; pine.traverse(o=>{ if(o.isMesh) parts.push(o); });
+  const m=new THREE.Matrix4(), q=new THREE.Quaternion(), e=new THREE.Euler(), loc=new THREE.Matrix4();
+  parts.forEach(pt=>{ loc.copy(pine.matrixWorld).invert().multiply(pt.matrixWorld);
+    const im=new THREE.InstancedMesh(pt.geometry,pt.material,n);
+    spots.forEach(([x,h,z,s,r],i)=>{ q.setFromEuler(e.set(0,r,0)); im.setMatrixAt(i,m.compose(new THREE.Vector3(x,h-.15,z),q,new THREE.Vector3(s,s*(.92+.16*((r*7)%1)),s)).multiply(loc)); });
+    im.castShadow=true; im.receiveShadow=pt.name!=='Bark'; scene.add(im); });
 }
 { const mkRock=sd=>{ const g=new THREE.IcosahedronGeometry(1,1), p=g.attributes.position, v=new THREE.Vector3();
     for(let i=0;i<p.count;i++){ v.fromBufferAttribute(p,i); const n=hash2(Math.round(v.x*97)+sd*13,Math.round(v.y*89)+Math.round(v.z*71)); v.multiplyScalar(.72+.5*n); v.y=Math.max(v.y*.75,-.3); p.setXYZ(i,v.x,v.y,v.z); }
@@ -441,7 +487,7 @@ blockRect(LX(CH.x0)-2,LX(CH.x1)+2,LZ(CH.y0)-1.5,LZ(CH.y1)+1.5);
   const m=new THREE.Matrix4(); for(let i=0;i<n;i++){ const p=a.clone().lerp(b,i/n); m.makeTranslation(p.x,heightAt(p.x,p.z)+.06,p.z); im.setMatrixAt(i,m);} scene.add(im); }
 
 /* ---------- the rider: jointed, so it can actually ski ---------- */
-const riderG=(await new GLTFLoader().loadAsync('assets/rider.glb')).scene;
+const riderG=(await GLTF.loadAsync('assets/rider.glb')).scene;
 const SK_S=1.62; riderG.scale.setScalar(SK_S);
 const skier=new THREE.Group(); const pose=new THREE.Group(); skier.add(pose); pose.add(riderG); scene.add(skier);
 riderG.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.layers.set(1); } }); camera.layers.enable(1); moon.shadow.camera.layers.enable(1);
@@ -497,6 +543,7 @@ function reach(s,target){ const sh=RJ['Shoulder'+s], el=RJ['Elbow'+s], wr=RJ['Wr
     jn.quaternion.copy(_q2.invert().multiply(_qd.multiply(_q1))); jn.updateMatrixWorld(true); } } const wallDir=new THREE.Vector3(0,0,-1), CLIMB_PITCH=.2; const _hp=new THREE.Vector3(), _hd=new THREE.Vector3(), _up=new THREE.Vector3(0,-1,0), _sq=new THREE.Quaternion(), _sqi=new THREE.Quaternion(), _bt=new THREE.Vector3(); const veil={style:{setProperty:veilSet}}, endEl=document.getElementById('end');
 const rim=new THREE.Object3D();
 
+await tick();
 /* ---------- labels ---------- */
 const labelsEl=document.getElementById('labels'); const LABELS=[];
 function label(x,z,html,cls='',yAbs,range=null){ const el=document.createElement('div'); el.className='lbl '+cls; el.innerHTML=html; labelsEl.append(el);
@@ -543,30 +590,7 @@ STOPS.forEach(s=>{
   panels.append(pn); s.pn=pn; s.btn=btn; s.open=false;
 });
 
-/* reader */
-const reader=document.getElementById('reader'), rb=document.getElementById('readerBody');
-function openReader(k){const e=ESSAYS[k]; const K=Object.keys(ESSAYS), ix=K.indexOf(k), pv=K[(ix+K.length-1)%K.length], nx=K[(ix+1)%K.length];
-  rb.innerHTML=`<div class="rk" style="color:${e.own?'var(--lamp)':'var(--track)'}">${e.tag} · ${e.status}</div><h2>${e.t}</h2>${e.dek?`<p class="dek">${e.dek}</p>`:''}${e.ans?`<div class="ans"><span>Short answer</span>${e.ans}</div>`:''}${e.body}<h4>Economics I used</h4><div class="chips">${e.chips.map(c=>`<span>${c}</span>`).join('')}</div><div class="note">${e.note}</div>
-   <nav class="rnav"><button data-e="${pv}">← ${ESSAYS[pv].t}</button><button data-e="${nx}">${ESSAYS[nx].t} →</button></nav>`;
-  rb.querySelectorAll('.rnav button').forEach(b=>b.onclick=()=>openReader(b.dataset.e)); rb.closest('.doc').scrollTop=0; reader.classList.add('on');}
-const closeReader=()=>reader.classList.remove('on');
-document.getElementById('readerX').onclick=closeReader; reader.onclick=e=>{if(e.target===reader)closeReader();}; addEventListener('keydown',e=>{if(e.key==='Escape')closeReader();});
-{ const art=s=>`<article id="l-${s.id}"><div class="ak">${s.n} · ${s.k.replace(/<img[^>]*>/,'')}</div><h2>${s.t}</h2><p class="lp">${s.p}</p><div class="lm">${s.m.join(' · ')}</div><div class="detail">${s.d}</div>${s.case?`<button class="more case" data-case="${s.case}">${s.caseLabel}</button>`:''}</article>`;
-  const G=[]; STOPS.filter(s=>!s.goal).forEach(s=>{ const g=s.group||'More'; let e=G.find(x=>x[0]===g); if(!e) G.push(e=[g,[]]); e[1].push(s.id); });
-  const goals=STOPS.filter(s=>s.goal);
-  const goalsArt=`<article id="l-goals" class="goals"><div class="ak">${goals.length?goals[0].n+(goals.length>1?"–"+goals[goals.length-1].n:""):""} · The plan</div><h2>Where the line goes.</h2><p class="lp">The dashed part of the route. A plan, not a promise.</p><div class="detail"><ul>${goals.map(g=>`<li class="row"><span>${g.k}</span><span><b>${g.t}</b>${g.p}</span></li>`).join('')}</ul></div></article>`;
-  document.getElementById('listIn').innerHTML=`<header class="lhead"><div class="kick">High school student · Builder · Photographer · Future economist</div><h1>Preston Hawkins Kavanagh</h1><p class="lede">I grew up in a small town outside Ottawa and live in Riyadh now. I build software, write about economics and shoot sports, and I’m heading toward international economics and policy. This is the plain reading version of the mountain.</p><nav class="toc">${G.map(([g,ids])=>`<button data-go="l-${ids[0]}">${g}</button>`).join('')}<button data-go="l-contact">Contact</button></nav></header>`+G.map(([g,ids])=>`<div class="grp">${g}</div>`+ids.map(id=>art(S(id))).join('')+(g==='Now and next'?goalsArt:'')).join(''); }
-document.querySelectorAll('#list [data-case]').forEach(b=>b.onclick=()=>openCase(b.dataset.case));
-document.querySelectorAll('#list .detail [data-page]').forEach(b=>b.onclick=()=>openCase(b.dataset.page));
-document.querySelectorAll('#list [data-essay]').forEach(b=>b.onclick=()=>openReader(b.dataset.essay));
-const list=document.getElementById('list'), lb=document.getElementById('listBtn');
-document.getElementById('listIn').insertAdjacentHTML('beforeend','<div class="grp">Contact</div><article id="l-contact"><h2>Find me here.</h2><p class="lp">No public email yet. Message me on Instagram, or find the projects below.</p><div class="links" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px">'+[...document.querySelectorAll('#end .links a')].map(a=>a.outerHTML).join('')+'</div></article>');
-document.querySelectorAll('#list [data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
-document.getElementById('endTop').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
-const setList=on=>{ list.classList.toggle('on',on); lb.classList.toggle('on',on); lb.textContent=on?'← BACK TO THE LINE':'LIST VIEW'; };
-lb.onclick=()=>setList(!list.classList.contains('on'));
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&list.classList.contains('on')&&!document.querySelector('#case.on,#reader.on')) setList(false); },true);
-
+await tick();
 /* ---------- pacing: slow at stops and features, quicker between ---------- */
 const KPX=62, PACE=[]; let acc=0;
 const slowAt=[...STOPS.map(s=>s.L)], featR=[[LDeck0-3,LDeck1+3],[LJ0-2,LJE+3],[LK0-2,LR1+3],[LC0,LC1]];
@@ -759,8 +783,8 @@ function snow(){sx.clearRect(0,0,innerWidth,innerHeight); const h=snowBoost; con
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 addEventListener('resize',()=>{ renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); sizeSpacer(); rs(); });
+{ const hid=[]; scene.traverse(o=>{ if(!o.visible){ hid.push(o); o.visible=true; } }); try{ await renderer.compileAsync(scene,camera); renderer.initTexture(HS.tex); }catch(e){} hid.forEach(o=>o.visible=false); }
 document.getElementById('loading').remove();
-{ const hid=[]; scene.traverse(o=>{ if(!o.visible){ hid.push(o); o.visible=true; } }); try{ renderer.compile(scene,camera); renderer.initTexture(HS.tex); }catch(e){} hid.forEach(o=>o.visible=false); }
 rs(); snow(); requestAnimationFrame(frame);
 setTimeout(()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;}),2500);
 

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-spec="photographer" data-kind="photographer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mara Lind · Photography</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#e3c79a;--bg:#0b0b0b;--ink:#f2efe9;--mute:#8a867f;--line:rgba(242,239,233,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Inter",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main{position:relative;z-index:1}
+.solid{background:var(--bg)}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:24px 36px;mix-blend-mode:difference;color:#fff}
+.name{font:500 22px "Cormorant Garamond",serif;letter-spacing:.02em}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+
+.reel{height:230vh;position:relative}
+.reel .stick{position:sticky;top:0;height:100vh;pointer-events:none}
+.cap{position:absolute;left:36px;right:36px;bottom:36px;display:flex;justify-content:space-between;align-items:end;gap:20px;mix-blend-mode:difference;color:#fff}
+.cap h1{font:400 clamp(52px,8.5vw,132px)/.88 "Cormorant Garamond",serif;margin:0;letter-spacing:-.02em}
+.cap h1 i{color:var(--accent)}
+.cap p{max-width:20em;margin:0;text-align:right;color:#d8d3cb}
+.hint{position:absolute;left:50%;top:92px;transform:translateX(-50%);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);transition:opacity .5s}
+.reel.drag{cursor:grabbing}
+.reel{cursor:grab;-webkit-user-select:none;user-select:none}   /* the reel is a drag surface: its words never highlight */
+.reel.hov{cursor:zoom-in}
+
+.intro{padding:140px 36px 90px;max-width:1100px;margin:0 auto}
+.intro p{font:400 clamp(26px,3.2vw,42px)/1.25 "Cormorant Garamond",serif;margin:0}
+.intro p b{font-weight:400;color:var(--accent);font-style:italic}
+
+.filters{display:flex;gap:6px;justify-content:center;margin:0 0 30px;flex-wrap:wrap;padding:0 20px}
+.filters button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;border:1px solid var(--line);border-radius:99px;color:var(--mute);transition:.2s}
+.filters button.on,.filters button:hover{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.grid{columns:3 320px;column-gap:14px;padding:0 36px;perspective:1200px}
+.grid figure{margin:0 0 14px;break-inside:avoid;position:relative;overflow:hidden;cursor:zoom-in;background:#151515;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.grid img{width:100%;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.grid figure:hover img{transform:scale(1.04)}
+.grid figcaption{position:absolute;left:14px;bottom:12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:.4s}
+.grid figure:hover figcaption{opacity:1;transform:none}
+.grid figure.hide{display:none}
+
+.svc{padding:140px 36px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:60px}
+.svc h2{font:400 54px/1 "Cormorant Garamond",serif;margin:0}
+.rows div{display:grid;grid-template-columns:60px 1fr auto;gap:20px;padding:26px 0;border-top:1px solid var(--line);align-items:baseline}
+.rows div:last-child{border-bottom:1px solid var(--line)}
+.rows span{color:var(--mute);font-size:12px;letter-spacing:.14em}
+.rows h3{font:400 30px "Cormorant Garamond",serif;margin:0 0 4px}
+.rows p{margin:0;color:var(--mute)}
+.rows b{font-weight:400;color:var(--accent);white-space:nowrap}
+
+.contact{text-align:center;padding:120px 36px 140px;border-top:1px solid var(--line)}
+.contact .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.contact a.big{display:inline-block;font:400 clamp(40px,7vw,100px)/1 "Cormorant Garamond",serif;margin:20px 0;border-bottom:1px solid var(--line);padding-bottom:10px;transition:color .3s}
+.contact a.big:hover{color:var(--accent)}
+.contact .soc{display:flex;gap:26px;justify-content:center;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,5,.96);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+.lb.on{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}}
+.lb img{max-width:100%;max-height:92vh;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.92) translateY(20px);opacity:0}}
+.lb button{all:unset;position:absolute;top:50%;font-size:34px;color:#fff;padding:20px;cursor:pointer;opacity:.6}
+.lb .p{left:10px}.lb .n{right:10px}
+
+.no-3d #gl{display:none}
+.no-3d .reel{height:100vh;background:url(img/reel.jpg) center/cover}
+
+@media (max-width:760px){
+  nav{padding:18px 20px} nav ul{gap:16px}
+  .cap{flex-direction:column;align-items:start;left:20px;right:20px}.cap p{text-align:left}
+  .grid{padding:0 12px}.svc{grid-template-columns:1fr;padding:90px 20px}
+  .rows div{grid-template-columns:1fr}.intro{padding:90px 20px 60px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><a class="name" href="#" data-brand>Mara Lind</a><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<main>
+<section class="reel" id="reel"><div class="stick">
+  <div class="hint" id="hint">Drag to spin · click a photo · scroll to step out</div>
+  <div class="cap" data-t="cap"><h1>Light, people,<br><i>held still.</i></h1><p>Portrait, travel and everyday photography. People, places and the small moments in between.</p></div>
+</div></section>
+
+<div class="solid">
+<div class="intro"><p data-t="intro">I'm <b data-brand>Mara Lind</b>, a photographer who follows the light: a face by a window, a lake under fog, a street in the rain. I care about the quiet second just before anyone notices the camera.</p></div>
+
+<div id="work">
+  <div class="filters" data-t="filters"><button class="on" data-f="all">All</button><button data-f="portraits">Portraits</button><button data-f="places">Places</button><button data-f="moments">Moments</button></div>
+  <div class="grid" id="grid" data-t="grid">
+    <figure data-cat="places"><img loading="lazy" src="img/m01.jpg" alt="A turquoise lake below misty mountains"><figcaption>Places · 01</figcaption></figure>
+    <figure data-cat="portraits"><img loading="lazy" src="img/m02.jpg" alt="A woman with curly hair in warm window light"><figcaption>Portraits · 02</figcaption></figure>
+    <figure data-cat="moments"><img loading="lazy" src="img/m03.jpg" alt="Three people with umbrellas crossing a wet street"><figcaption>Moments · 03</figcaption></figure>
+    <figure data-cat="places"><img loading="lazy" src="img/m04.jpg" alt="Pine trees fading into fog"><figcaption>Places · 04</figcaption></figure>
+    <figure data-cat="places"><img loading="lazy" src="img/m05.jpg" alt="A small white house on an orange hill under a blue sky"><figcaption>Places · 05</figcaption></figure>
+    <figure data-cat="portraits"><img loading="lazy" src="img/m06.jpg" alt="A woman holding a red book in a field at sunset"><figcaption>Portraits · 06</figcaption></figure>
+    <figure data-cat="moments"><img loading="lazy" src="img/m07.jpg" alt="A pink umbrella on a busy city street"><figcaption>Moments · 07</figcaption></figure>
+    <figure data-cat="portraits"><img loading="lazy" src="img/m08.jpg" alt="A black and white portrait of a woman"><figcaption>Portraits · 08</figcaption></figure>
+  </div>
+</div>
+
+<section class="svc" id="services">
+  <h2>Ways to<br>work together</h2>
+  <div class="rows" data-t="svcs">
+    <div><span>01</span><div><h3>Portraits</h3><p>An hour on location or in natural light at home, 20+ edited images within a week.</p></div><b>from $180</b></div>
+    <div><span>02</span><div><h3>Weddings &amp; events</h3><p>Candid coverage from the first look to the last dance.</p></div><b>from $900</b></div>
+    <div><span>03</span><div><h3>Brands &amp; travel</h3><p>Places, products and campaigns. Photo and short video.</p></div><b>quote</b></div>
+  </div>
+</section>
+
+<section class="contact" id="contact"><div class="k" data-t="book">Booking spring and summer</div>
+  <a class="big" href="#contact">hello@yourname.com</a>
+  <div class="soc"><span>Instagram</span><span>Vimeo</span><span>Based in Your City</span></div></section>
+</div>
+</main>
+
+<div class="lb" id="lb"><button class="p" aria-label="Previous">‹</button><img alt=""><button class="n" aria-label="Next">›</button></div>
+
+<script>
+/* lightbox + filters + tilt (plain DOM, shared with the 3D ring) */
+window.LB = (() => {
+  const grid = document.getElementById('grid'), lb = document.getElementById('lb'), img = lb.querySelector('img');
+  const figs = () => [...grid.querySelectorAll('figure')];
+  let list = [], i = 0;
+  const vis = () => figs().filter(f => !f.classList.contains('hide')).map(f => f.querySelector('img').src);
+  const show = (srcs, n) => { list = srcs; i = (n + list.length) % list.length; img.src = list[i]; lb.classList.add('on'); };
+  grid.addEventListener('click', e => { const f = e.target.closest('figure'); if (!f) return; const v = vis(); show(v, v.indexOf(f.querySelector('img').src)); });
+  lb.onclick = e => { if (e.target === lb || e.target === img) lb.classList.remove('on'); };
+  lb.querySelector('.p').onclick = e => { e.stopPropagation(); show(list, i - 1); };
+  lb.querySelector('.n').onclick = e => { e.stopPropagation(); show(list, i + 1); };
+  addEventListener('keydown', e => { if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowLeft') show(list, i - 1); if (e.key === 'ArrowRight') show(list, i + 1); });
+  document.querySelector('.filters').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return;
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    figs().forEach(f => f.classList.toggle('hide', b.dataset.f !== 'all' && f.dataset.cat !== b.dataset.f));
+  });
+  grid.addEventListener('mousemove', e => { const f = e.target.closest('figure'); if (!f) return; const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    f.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; });
+  grid.addEventListener('mouseout', e => { const f = e.target.closest('figure'); if (f && !f.contains(e.relatedTarget)) f.style.transform = ''; });
+  return { show };
+})();
+</script>
+<script src="themes.js"></script>
+<script src="../spec-kit.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { THREE, stage, accent, on, through, clamp, lerp, smooth, damp, narrow, thumb } from '../spec-3d.js';
+
+const reel = document.getElementById('reel');
+const S = stage(document.getElementById('gl'), { activeWhen: [reel], fov: 62, clear: 0x0b0b0b });
+// nine slots, always these shapes; a theme (themes.js) picks the folder they come from
+const SLOTS = [['reel', 1.5], ['m01', 1.25], ['m02', .8], ['m03', 1.25], ['m04', .5625], ['m05', 1.25], ['m06', .8], ['m07', .8], ['m08', .8]];
+const folder = () => window.PHKSpec?.theme?.photos || 'img/';
+let PHOTOS = SLOTS.map(([f, a]) => [folder() + f + '.jpg', a]);
+
+if (S) {
+  const { scene, camera } = S;
+  const ring = new THREE.Group(); scene.add(ring);
+  const loader = new THREE.TextureLoader();
+  const H = 2.5, GAP = .35;
+  const list = [...PHOTOS, ...PHOTOS];
+  const total = list.reduce((s, [, a]) => s + H * a + GAP, 0);
+  const R = total / (Math.PI * 2);
+  const planes = [];
+  const vert = `uniform float uBend, uHover; varying vec2 vUv;
+    void main(){ vUv=uv; vec3 p=position;
+      p.z += sin(uv.x*3.14159)*uBend*.9 + sin(uv.y*3.14159)*sin(uv.x*3.14159)*uHover*.18;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`;
+  const frag = `uniform sampler2D uTex; uniform float uBend, uHover, uLight, uLoaded; varying vec2 vUv;
+    void main(){ float s=abs(uBend)*.012+uHover*.003;
+      vec3 c=vec3(texture2D(uTex,vUv+vec2(s,0.)).r, texture2D(uTex,vUv).g, texture2D(uTex,vUv-vec2(s,0.)).b);
+      c*=uLight*mix(.85,1.08,uHover); c=mix(vec3(.08),c,uLoaded);
+      gl_FragColor=vec4(c,1.);
+      #include <colorspace_fragment>
+    }`;
+  let a0 = 0;
+  list.forEach(([src, asp], i) => {
+    const w = H * asp, mid = a0 + (w / 2) / R;
+    a0 += (w + GAP) / R;
+    const u = { uTex: { value: null }, uBend: { value: 0 }, uHover: { value: 0 }, uLight: { value: 1 }, uLoaded: { value: 0 } };
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, H, 32, 16), new THREE.ShaderMaterial({ uniforms: u, vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide }));
+    m.position.set(Math.sin(mid) * R, (i % 2 ? .35 : -.35), -Math.cos(mid) * R);
+    m.lookAt(0, m.position.y, 0);
+    m.userData = { src, i, u, hov: 0 };
+    ring.add(m); planes.push(m);
+  });
+  const textures = () => planes.forEach(m => {
+    const src = PHOTOS[m.userData.i % PHOTOS.length][0], u = m.userData.u; m.userData.src = src;
+    loader.load(src, tex => { if (m.userData.src !== src) return; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+      u.uTex.value?.dispose?.(); u.uTex.value = tex; u.uLoaded.value = 1; S.kick(); });
+  });
+  textures();
+  addEventListener('spec:theme', () => { PHOTOS = SLOTS.map(([f, a]) => [folder() + f + '.jpg', a]); textures(); });
+  // a thin accent ring under the photos
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(R, .012, 6, 200), new THREE.MeshBasicMaterial({ color: accent('#e3c79a'), transparent: true, opacity: 0 }));
+  halo.rotation.x = Math.PI / 2; halo.position.y = -H / 2 - .7; scene.add(halo);
+  on('accent', () => { halo.material.color.copy(accent('#e3c79a')); S.kick(); });
+
+  /* drag to spin, click to open */
+  let rot = 0, drag = 0, dragV = 0, dragging = false, lastX = 0, moved = 0, prevRot = 0, vel = 0, hovered = null;
+  reel.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { e.preventDefault(); getSelection()?.removeAllRanges(); }   // a drag never highlights text
+    dragging = true; lastX = e.clientX; moved = 0; reel.classList.add('drag'); S.kick(); });
+  addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); dragV = dx * .004; drag += dragV; S.kick(); });
+  addEventListener('pointerup', () => { if (dragging && moved < 6 && hovered) LB.show(PHOTOS.map(p => p[0]).map(s => new URL(s, location.href).href), hovered.userData.i % PHOTOS.length); dragging = false; reel.classList.remove('drag'); });
+
+  const ray = new THREE.Raycaster(), fwd = new THREE.Vector3(), dir = new THREE.Vector3(), wp = new THREE.Vector3();
+  const hint = document.getElementById('hint');
+  S.frame(({ t, dt, sm, pointer }) => {
+    const hp = smooth(through(reel) * 1.15);
+    if (!dragging) { dragV *= Math.exp(-2.5 * dt); drag += dragV; }
+    rot = t * .045 + drag + hp * 1.4;
+    ring.rotation.y = rot;
+    vel = damp(vel, (rot - prevRot) / Math.max(dt, .001), 6, dt); prevRot = rot;
+    const bend = clamp(vel * .55, -1.2, 1.2);
+
+    // camera: inside the ring → stepping out above it
+    const cz = lerp(0, narrow() ? 26 : 20, hp), cy = lerp(0, 6.5, hp);
+    camera.position.set(sm.x * .4 * (1 - hp), cy - sm.y * .25, cz);
+    camera.lookAt(sm.x * 1.2 * (1 - hp), lerp(sm.y * .4, -.6, hp), lerp(-10, 0, hp));
+    camera.fov = lerp(narrow() ? 78 : 62, 42, hp); camera.updateProjectionMatrix();
+    halo.material.opacity = hp;
+
+    // hover
+    hovered = null;
+    if (pointer.inside && !dragging && document.elementFromPoint && hp < .95) {
+      ray.setFromCamera(pointer, camera);
+      const hit = ray.intersectObjects(planes, false)[0];
+      if (hit) hovered = hit.object;
+    }
+    reel.classList.toggle('hov', !!hovered);
+    camera.getWorldDirection(fwd);
+    for (const m of planes) {
+      const u = m.userData.u;
+      m.userData.hov = damp(m.userData.hov, m === hovered ? 1 : 0, 8, dt);
+      u.uHover.value = m.userData.hov; u.uBend.value = bend;
+      m.getWorldPosition(wp); dir.copy(wp).sub(camera.position).normalize();
+      u.uLight.value = lerp(.25, 1, smooth((fwd.dot(dir) + .1) / .9) * (1 - hp) + hp);
+    }
+    hint.style.opacity = hp > .1 ? 0 : 1;
+  });
+}
+</script>
+</body>
+</html>

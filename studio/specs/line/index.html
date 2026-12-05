@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-spec="line" data-kind="person">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jordan Reyes</title>
+<meta name="robots" content="noindex">
+<!-- The Line: a CV portfolio. Your life as a metro line through a city at night: every stop is something you've done,
+     the train waits at "now", and the track after it is still being built (the plan). The city, stations, crane and
+     train are modelled in Blender (tools/studio/build_line.py). Written by Claude (Anthropic) for PHK Studio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Overpass+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#ffb000;--bg:#05070d;--ink:#f3f1ea;--body:#b9bcc6;--mute:#7b8090;--card:rgba(8,10,18,.82);--line:rgba(243,241,234,.12)}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;overscroll-behavior-x:none}
+body{margin:0;color:var(--ink);font:400 17px/1.55 "Overpass",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.no-3d #gl{display:none}
+main,header,footer{position:relative;z-index:2}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,4vw,44px);z-index:5;
+  background:linear-gradient(rgba(5,7,13,.85),rgba(5,7,13,0))}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font:900 13px "Overpass";color:#05070d;font-style:normal}
+.status{font:600 12px "Overpass Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--body);display:flex;align-items:center;gap:8px}
+.status::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+nav a{font:600 13px "Overpass Mono";text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--body);margin-left:22px}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,6vw,80px) 13vh;position:relative}
+.hero::before{content:'';position:absolute;inset:-10vh 0 -30vh;background:radial-gradient(70% 60% at 20% 80%,rgba(5,7,13,.78),rgba(5,7,13,0) 70%);pointer-events:none;z-index:-1}
+.tag{font:600 13px "Overpass Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.hero h1{font:900 clamp(56px,11vw,168px)/.86 "Overpass";letter-spacing:-.045em;margin:0 0 22px;max-width:9em}
+.lead{font-size:clamp(18px,1.8vw,23px);max-width:28em;color:var(--body);margin:0}
+.ride{margin-top:34px;font:600 12px "Overpass Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
+.ride b{display:inline-block;width:22px;height:34px;border:2px solid var(--mute);border-radius:12px;position:relative}
+.ride b::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:8px;border-radius:2px;background:var(--accent);transform:translateX(-50%);animation:sc 1.6s infinite}
+@keyframes sc{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* the stops */
+.stop{min-height:115vh;display:flex;align-items:center;padding:0 clamp(18px,6vw,80px)}
+.stop.r{justify-content:flex-end;padding-right:calc(clamp(18px,6vw,80px) + 150px)}   /* clear of the line map */
+.card{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.sign{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.dot{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;border:5px solid var(--accent);display:grid;place-items:center;font:900 15px "Overpass";color:#05070d}
+.next .dot{background:transparent;border-style:dashed;color:var(--ink)}
+.sign .k{font:600 12px "Overpass Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--body)}
+.pill{margin-left:auto;font:700 11px "Overpass Mono";letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.now .pill{background:var(--accent);color:#05070d;border-color:var(--accent)}
+.next .pill{border-style:dashed;color:var(--body)}
+.card h2{font:800 clamp(26px,2.6vw,34px)/1.08 "Overpass";letter-spacing:-.025em;margin:0 0 12px}
+.card p{margin:0 0 16px;color:var(--body)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tags span{font:600 12px "Overpass Mono";padding:4px 9px;border-radius:6px;background:rgba(243,241,234,.07);color:var(--ink)}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font:700 12px "Overpass Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--accent);list-style:none;display:flex;align-items:center;gap:8px;padding:4px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:16px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details h4{font:700 12px "Overpass Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+details ul{list-style:none;padding:0;margin:8px 0 6px;color:var(--body);font-size:15px}
+details li{padding:5px 0;border-bottom:1px solid rgba(243,241,234,.06)}
+details li::before{content:'—';color:var(--accent);margin-right:8px}
+details li.row{display:flex;gap:14px}
+details li.row::before{content:none}
+details li.row span:first-child{flex:none;width:72px;font:600 13px "Overpass Mono";color:var(--mute);padding-top:2px}
+
+/* the line map: a metro diagram of the whole route */
+.map{position:fixed;right:clamp(14px,2.6vw,36px);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:0;
+  opacity:0;transition:opacity .4s;pointer-events:none}
+.map.on{opacity:1;pointer-events:auto}
+.map a{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:34px;text-decoration:none;font:600 11.5px "Overpass Mono";letter-spacing:.06em;
+  text-transform:uppercase;color:var(--mute);position:relative}
+.map a i{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--accent);background:var(--bg);position:relative;z-index:1;transition:transform .2s}
+.map a::after{content:'';position:absolute;right:5px;top:24px;width:4px;height:34px;background:var(--accent)}
+.map a:last-child::after{display:none}
+.map a.plan::after,.map a.now::after{background:repeating-linear-gradient(var(--accent) 0 5px,transparent 5px 9px)}
+.map a.plan i{border-style:dashed}
+.map a.here{color:var(--ink)}
+.map a.here i{background:#fff;transform:scale(1.35)}
+.map a:hover{color:var(--ink)}
+
+/* contact */
+.end{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 clamp(18px,6vw,80px)}
+.end h2{font:900 clamp(44px,7vw,104px)/.9 "Overpass";letter-spacing:-.045em;margin:0 0 18px;max-width:10em}
+.end p{max-width:30em;color:var(--body);font-size:19px;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 14px "Overpass";text-decoration:none;padding:14px 20px;border-radius:99px;border:1px solid var(--line);background:rgba(8,10,18,.6)}
+.btn.p{background:var(--accent);color:#05070d;border-color:var(--accent)}
+footer{display:flex;justify-content:space-between;gap:20px;padding:24px clamp(18px,6vw,80px) 90px;color:var(--mute);font:500 12px "Overpass Mono";letter-spacing:.04em}
+
+/* without 3D: the stops become a plain metro diagram */
+.no-3d .route{border-left:6px solid var(--accent);margin-left:clamp(26px,6vw,90px);padding-left:0}
+.no-3d .stop{min-height:0;padding:30px 20px;justify-content:flex-start}
+.no-3d .map{display:none}
+
+@media (max-width:760px){
+  header{padding:14px 16px}
+  nav{display:none}
+  .status{display:none}
+  .logo span{white-space:nowrap}
+  .hero{padding-bottom:16vh}
+  .stop,.stop.r{align-items:flex-end;justify-content:center;padding:0 12px 12vh;min-height:125vh}
+  .card{padding:20px 18px 14px}
+  .map{top:64px;right:auto;left:50%;transform:translateX(-50%);flex-direction:row}
+  .map a{height:auto;width:30px;justify-content:center;font-size:0}
+  .map a span{display:none}
+  .map a::after{right:auto;left:22px;top:5px;width:26px;height:4px}
+  .map a.plan::after,.map a.now::after{background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 9px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ride b::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#top"><i data-initial>J</i><span data-brand>Jordan Reyes</span></a>
+  <span class="status" data-t="status"></span>
+  <nav><a href="#route">The line</a><a href="#contact">Contact</a></nav>
+</header>
+
+<nav class="map" id="map" aria-label="Stops on the line"></nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="tag" data-t="tag"></div>
+  <h1 data-brand>Jordan Reyes</h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="ride"><b></b>Scroll to ride the line</div>
+</section>
+
+<section class="route" id="route"></section>
+
+<section class="end" id="contact">
+  <h2 data-t="contact"></h2>
+  <p data-t="contactp"></p>
+  <div class="btns"><a class="btn p" href="#contact">hello@yourname.com</a><a class="btn" href="#contact">Résumé (PDF) ↓</a><a class="btn" href="#contact">LinkedIn ↗</a></div>
+</section>
+</main>
+<footer><span>© <span data-brand>Jordan Reyes</span></span><span>Built with PHK Studio</span></footer>
+
+<script>
+/* the eight stops are built here, so their text can come from the theme; 0-4 done, 5 now, 6-7 the plan */
+(() => {
+  const route = document.getElementById('route'), map = document.getElementById('map');
+  const state = i => i < 5 ? 'done' : i === 5 ? 'now' : 'next';
+  const label = { done: 'Done', now: 'Now', next: 'Next' };
+  for (let i = 1; i <= 8; i++) {
+    const s = state(i - 1);
+    route.insertAdjacentHTML('beforeend', `<article class="stop ${s} ${i % 2 ? '' : 'r'}" id="stop${i}" data-i="${i - 1}"><div class="card">
+      <div class="sign"><span class="dot">${i}</span><span class="k" data-t="s${i}k"></span><span class="pill">${label[s]}</span></div>
+      <h2 data-t="s${i}h"></h2><p data-t="s${i}p"></p><div class="tags" data-t="s${i}g"></div>
+      <details><summary>More</summary><div data-t="s${i}d"></div></details></div></article>`);
+    map.insertAdjacentHTML('beforeend', `<a href="#stop${i}" class="${s === 'next' ? 'plan' : s}"><span data-t="s${i}n"></span><i></i></a>`);
+  }
+})();
+</script>
+<script src="../cv-themes.js"></script>
+<script>window.PHK_THEMES = PHK_CV('Jordan Reyes');</script>
+<script src="../spec-kit.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="line.js?v=7"></script>
+</body>
+</html>
